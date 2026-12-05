@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T19:59:43.607001Z",
-  "count": 266,
+  "updated": "2026-12-05T20:01:55.277301Z",
+  "count": 268,
   "stages": [
     {
       "slug": "prep1",
@@ -1687,6 +1687,18 @@
       "desc": "الفصل الدراسي الأول 2026/2027"
     },
     {
+      "id": "pdfs-sec1-notes-geel-2000-language-schools-english-secondary-1-term-1-pdf",
+      "title": "Geel 2000 Language Schools - English - Secondary 1 - Term 1",
+      "stage": "sec1",
+      "section": "notes",
+      "file": "pdfs/sec1/notes/Geel 2000 Language Schools - English - Secondary 1 - Term 1.pdf",
+      "ref": null,
+      "pages": 83,
+      "size": 8196917,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
       "id": "pdfs-sec1-notes-geel-2000-language-schools-english-أولى-ثانوي-ت1-pdf",
       "title": "Geel 2000 Language Schools English - أولى ثانوي ت1",
       "stage": "sec1",
@@ -2427,6 +2439,18 @@
       "ref": null,
       "pages": 55,
       "size": 8752639,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-sec2-notes-تاريخ-تانية-ثانوي-بكالوريا-الوحدة-الأولى-الدرس-الأول-مصر-بين-الماضي-والحاضر-pdf",
+      "title": "تاريخ تانية ثانوي بكالوريا - الوحدة الأولى الدرس الأول مصر بين الماضي والحاضر",
+      "stage": "sec2",
+      "section": "notes",
+      "file": "pdfs/sec2/notes/تاريخ تانية ثانوي بكالوريا - الوحدة الأولى الدرس الأول مصر بين الماضي والحاضر.pdf",
+      "ref": null,
+      "pages": 104,
+      "size": 28827921,
       "date": "2026-12-05",
       "desc": ""
     },
