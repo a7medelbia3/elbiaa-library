@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T01:12:24.423Z",
-  "count": 7,
+  "updated": "2026-12-05T01:17:24.485Z",
+  "count": 8,
   "stages": [
     {
       "slug": "prep1",
@@ -106,6 +106,17 @@
       "file": "pdfs/sec1/books/كتاب التدريبات اللغوية - نموذج تجريبي.pdf",
       "pages": 3,
       "size": 49822,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-sec2-exams-1-اختبار-الرفع-من-اللوحة-pdf",
+      "title": "1-اختبار الرفع من اللوحة",
+      "stage": "sec2",
+      "section": "exams",
+      "file": "pdfs/sec2/exams/1-اختبار الرفع من اللوحة.pdf",
+      "pages": 3,
+      "size": 49998,
       "date": "2026-12-05",
       "desc": ""
     },
