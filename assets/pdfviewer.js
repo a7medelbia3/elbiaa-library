@@ -47,7 +47,7 @@
 
   function mount(root, opt) {
     var S = {
-      loaded: 0, pdf: null, n: 0, zoom: 1, cur: 1, pages: [], base: null, destroyed: false,
+      loaded: 0, wins: [[0, 128 * 1024]], pdf: null, n: 0, zoom: 1, cur: 1, pages: [], base: null, destroyed: false,
       cw: 0, io: null, rendering: 0, queue: [], dpr: Math.min(window.devicePixelRatio || 1, 2)
     };
     root.classList.add('pv');
@@ -111,7 +111,10 @@
         var t = new lib.PDFDataRangeTransport(size, new Uint8Array(buf));
         // بنطلب نافذة أكبر من اللي PDF.js طلبه (768KB) عشان نقلّل عدد الرحلات للسيرفر — ده اللي بيبطّأ على النت الضعيف
         t.requestDataRange = function (b, e) {
+          // لو الجزء ده داخل نافذة اتطلبت قبل كده (لسه بتتحمّل أو وصلت) منطلبوش تاني
+          for (var i = 0; i < S.wins.length; i++) { if (b >= S.wins[i][0] && e <= S.wins[i][1]) return; }
           var end = Math.min(size, Math.max(e, b + 768 * 1024));
+          S.wins.push([b, end]);
           rangeFetch(b, end).then(function (ab) {
             S.loaded += ab.byteLength; showProgress();
             t.onDataRange(b, new Uint8Array(ab));
