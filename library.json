@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T14:08:29.378805Z",
-  "count": 135,
+  "updated": "2026-12-05T14:08:32.829688Z",
+  "count": 136,
   "stages": [
     {
       "slug": "prep1",
@@ -1140,6 +1140,17 @@
       "file": "pdfs/sec2/exams/نموذج الإجابة - اختبار الوحدة الأولى - البكالوريا - الترم الأول 2027.pdf",
       "pages": 2,
       "size": 263526,
+      "date": "2026-12-05",
+      "desc": "الفصل الدراسي الأول 2026/2027"
+    },
+    {
+      "id": "pdfs-sec2-notes-al-mawsoa-baccalaureate-unit-1-أ-حسام-محمد-الصف-الثاني-الثانوي-الترم-الأول-2027-pdf",
+      "title": "AL-MAWSOA Baccalaureate - Unit 1 - أ. حسام محمد - الصف الثاني الثانوي - الترم الأول 2027",
+      "stage": "sec2",
+      "section": "notes",
+      "file": "pdfs/sec2/notes/AL-MAWSOA Baccalaureate - Unit 1 - أ. حسام محمد - الصف الثاني الثانوي - الترم الأول 2027.pdf",
+      "pages": 6,
+      "size": 504228,
       "date": "2026-12-05",
       "desc": "الفصل الدراسي الأول 2026/2027"
     },
