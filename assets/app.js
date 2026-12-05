@@ -467,6 +467,59 @@ function renderSocial() {
   if (!el) return;
   el.innerHTML = SOCIAL.map(s => `<a href="${s.url}" target="_blank" rel="noopener" title="${esc(s.name)}" aria-label="${esc(s.name)}"><svg viewBox="0 0 24 24" aria-hidden="true">${s.svg}</svg></a>`).join('');
 }
+/* ---------- إضافة المكتبة لشاشة الهاتف (PWA — المسار الثانوي) ----------
+   التطبيق الرئيسي هو الـ APK (بيتحضّر منفصل). ده المسار البديل: الطريقة الوحيدة
+   على آيفون/آيباد، وخيار احتياطي لباقي الأجهزة. الزر بيظهر في الفوتر بس لما
+   التثبيت يكون متاح (أو على iOS دايمًا، لأن سفاري مبيديش حدث تثبيت). */
+let deferredInstall = null;
+const isIosDevice = () => /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const inStandaloneMode = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+function openInstallHelp() {
+  const d = $('#modal');
+  $('#modal-title').textContent = 'إضافة المكتبة لشاشة هاتفك';
+  $('#modal-body').innerHTML = isIosDevice()
+    ? `<p>عشان تفتح المكتبة كتطبيق على الآيفون أو الآيباد:</p>
+       <ol>
+         <li>اضغط زر <b>المشاركة</b> (المربع اللي فيه سهم لفوق) في سفاري.</li>
+         <li>اختار <b>«إضافة إلى الشاشة الرئيسية»</b> (Add to Home Screen).</li>
+         <li>اضغط <b>«إضافة»</b> — هتلاقي أيقونة «مكتبة القيصر» على شاشتك وتفتح منها مباشرة.</li>
+       </ol>`
+    : `<p>عشان تضيف المكتبة لشاشة هاتفك من غير تطبيق:</p>
+       <ol>
+         <li>افتح قائمة المتصفح (<b>⋮</b> في كروم).</li>
+         <li>اختار <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</li>
+         <li>هتلاقي أيقونة «مكتبة القيصر» على شاشتك وتفتح منها مباشرة.</li>
+       </ol>`;
+  d.showModal();
+}
+function setupInstall() {
+  const btn = $('#install-btn');
+  if (!btn) return;
+  if (inStandaloneMode()) { btn.hidden = true; return; }
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstall = e;
+    btn.hidden = false;
+  });
+  window.addEventListener('appinstalled', () => {
+    deferredInstall = null;
+    btn.hidden = true;
+    toast('تم تثبيت التطبيق — هتلاقيه على شاشتك');
+  });
+  if (isIosDevice()) btn.hidden = false; // iOS مبيسمعش حدث التثبيت — نظهر الزر دايمًا مع شرح
+  btn.addEventListener('click', async () => {
+    if (deferredInstall) {
+      deferredInstall.prompt();
+      try { await deferredInstall.userChoice; } catch (e) {}
+      deferredInstall = null;
+      btn.hidden = true;
+    } else {
+      openInstallHelp();
+    }
+  });
+}
+
 function openHowTo() {
   const d = $('#modal');
   $('#modal-title').textContent = 'إضافة ملفات للمكتبة';
@@ -533,6 +586,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#how-add').addEventListener('click', openHowTo);
   $('#modal-close').addEventListener('click', () => $('#modal').close());
   window.addEventListener('hashchange', route);
+  setupInstall();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   loadLibrary(false);
 });

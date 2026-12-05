@@ -1,10 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#17614F"/><stop offset="1" stop-color="#0B3A2E"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0E4A3C"/>
+      <stop offset="1" stop-color="#09382D"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="15" fill="url(#g)"/>
-  <rect x="3.5" y="3.5" width="57" height="57" rx="12.5" fill="none" stroke="#B98B4E" stroke-opacity=".65" stroke-width="2"/>
-  <text x="32" y="45" text-anchor="middle" font-family="Zain, Tahoma, 'Segoe UI', sans-serif" font-size="38" font-weight="700" fill="#D8B27A">ق</text>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <path d="M246 170 120 150v180l126 22z" fill="#FAF6ED"/>
+  <path d="M266 170l126-20v180l-126 22z" fill="#FAF6ED"/>
+  <g stroke="#D6CDBC" stroke-width="5" stroke-linecap="round">
+    <line x1="150" y1="182" x2="225" y2="196"/>
+    <line x1="150" y1="214" x2="225" y2="228"/>
+    <line x1="150" y1="246" x2="225" y2="260"/>
+    <line x1="150" y1="278" x2="225" y2="292"/>
+    <line x1="287" y1="196" x2="362" y2="182"/>
+    <line x1="287" y1="228" x2="362" y2="214"/>
+    <line x1="287" y1="260" x2="362" y2="246"/>
+    <line x1="287" y1="292" x2="362" y2="278"/>
+  </g>
+  <line x1="256" y1="168" x2="256" y2="354" stroke="#B4A88C" stroke-width="6"/>
+  <path d="M330 150h26v88l-13-14-13 14z" fill="#D4A72C"/>
 </svg>

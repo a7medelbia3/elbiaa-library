@@ -1,5 +1,5 @@
-const CACHE = 'qaisser-v6';
-const SHELL = ['./', './index.html', './assets/style.css', './assets/app.js', './icon.svg', './manifest.webmanifest'];
+const CACHE = 'qaisser-v7';
+const SHELL = ['./', './index.html', './assets/style.css', './assets/app.js', './manifest.webmanifest', './icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
