@@ -45,7 +45,7 @@
 
   function mount(root, opt) {
     var S = {
-      pdf: null, n: 0, zoom: 1, cur: 1, pages: [], base: null, destroyed: false,
+      loaded: 0, pdf: null, n: 0, zoom: 1, cur: 1, pages: [], base: null, destroyed: false,
       cw: 0, io: null, rendering: 0, queue: [], dpr: Math.min(window.devicePixelRatio || 1, 2)
     };
     root.classList.add('pv');
@@ -81,6 +81,11 @@
       statusEl.querySelector('.pv-msg').innerHTML = msg;
       statusEl.querySelector('.pv-spin').style.display = isErr ? 'none' : '';
     }
+    function showProgress() {
+      if (!S.waiting) return;
+      var mb = (S.loaded / 1048576).toFixed(1);
+      statusEl.querySelector('.pv-msg').textContent = 'جاري تحميل الملف… ' + mb + ' م.ب' + (opt.size ? ' من ' + (opt.size / 1048576).toFixed(0) : '');
+    }
     function fail(e) {
       if (S.destroyed) return;
       setStatus('تعذّر عرض الملف هنا.<br><a class="btn btn-primary btn-sm" href="' + esc(opt.downloadHref || opt.url) + '" download>تحميل الملف</a> <a class="btn btn-ghost btn-sm" href="' + esc(opt.url) + '" target="_blank" rel="noopener">فتح في نافذة</a>', true);
@@ -102,8 +107,11 @@
       return rangeFetch(0, first).then(function (buf) {
         if (buf.byteLength !== first) throw new Error('no range support');
         var t = new lib.PDFDataRangeTransport(size, new Uint8Array(buf));
+        // بنطلب نافذة أكبر من اللي PDF.js طلبه (768KB) عشان نقلّل عدد الرحلات للسيرفر — ده اللي بيبطّأ على النت الضعيف
         t.requestDataRange = function (b, e) {
-          rangeFetch(b, Math.min(e, size)).then(function (ab) {
+          var end = Math.min(size, Math.max(e, b + 768 * 1024));
+          rangeFetch(b, end).then(function (ab) {
+            S.loaded += ab.byteLength; showProgress();
             t.onDataRange(b, new Uint8Array(ab));
           }).catch(function (err) { fail(err); });
         };
@@ -315,6 +323,7 @@
     /* ---------- التشغيل ---------- */
     var t0 = performance.now();
     var openTimes = {};
+    S.waiting = true;
     loadLib().then(function (lib) {
       openTimes.lib = Math.round(performance.now() - t0);
       return makeSource(lib).then(function (src) {
@@ -337,13 +346,13 @@
           var p = { i: i, el: el, ratio: ratio, rendered: false, loading: false, visible: false };
           el._p = p; S.pages.push(p); pagesEl.appendChild(el);
         }
-        setStatus('');
+        setStatus('جاري تجهيز الصفحة الأولى…');
         layout();
         root._pv = { stats: function () { return { n: S.n, cur: S.cur, zoom: S.zoom, mode: S.mode, times: openTimes, rendered: S.pages.filter(function (p) { return p.rendered; }).length }; }, goTo: goTo, setZoom: setZoom };
         // أول صفحة ظهرت
         var chk = setInterval(function () {
           if (S.destroyed) return clearInterval(chk);
-          if (S.pages[0].rendered) { openTimes.firstPage = Math.round(performance.now() - t0); clearInterval(chk); }
+          if (S.pages[0].rendered) { S.waiting = false; setStatus(''); openTimes.firstPage = Math.round(performance.now() - t0); clearInterval(chk); }
         }, 50);
       });
     }).catch(fail);
