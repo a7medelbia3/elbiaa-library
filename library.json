@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T20:17:41.214914Z",
-  "count": 304,
+  "updated": "2026-12-05T20:19:17.097773Z",
+  "count": 313,
   "stages": [
     {
       "slug": "prep1",
@@ -151,6 +151,18 @@
       "desc": "الفصل الدراسي الثاني"
     },
     {
+      "id": "pdfs-prep1-exams-إجابات-نماذج-اختبارات-الأضواء-دراسات-اجتماعية-أولى-إعدادي-ترم-ثاني-pdf",
+      "title": "إجابات نماذج اختبارات الأضواء دراسات اجتماعية - أولى إعدادي ترم ثاني",
+      "stage": "prep1",
+      "section": "exams",
+      "file": "pdfs/prep1/exams/إجابات نماذج اختبارات الأضواء دراسات اجتماعية - أولى إعدادي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 6,
+      "size": 577985,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
       "id": "pdfs-prep1-exams-إجابات-نماذج-اختبارات-الأضواء-ساينس-أولى-إعدادي-ترم-ثاني-pdf",
       "title": "إجابات نماذج اختبارات الأضواء ساينس - أولى إعدادي ترم ثاني",
       "stage": "prep1",
@@ -195,6 +207,18 @@
       "ref": null,
       "pages": 63,
       "size": 3415269,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-prep1-homework-science-practical-sheet-geel-2000-prep-1-term-2-pdf",
+      "title": "Science Practical Sheet - Geel 2000 - Prep 1 - Term 2",
+      "stage": "prep1",
+      "section": "homework",
+      "file": "pdfs/prep1/homework/Science Practical Sheet - Geel 2000 - Prep 1 - Term 2.pdf",
+      "ref": null,
+      "pages": 4,
+      "size": 4710818,
       "date": "2026-12-05",
       "desc": ""
     },
@@ -679,6 +703,18 @@
       "desc": ""
     },
     {
+      "id": "pdfs-prep2-exams-exam-night-revision-english-10-exams-five-stars-prep-2-term-2-pdf",
+      "title": "Exam Night Revision English 10 Exams - Five Stars - Prep 2 Term 2",
+      "stage": "prep2",
+      "section": "exams",
+      "file": "pdfs/prep2/exams/Exam Night Revision English 10 Exams - Five Stars - Prep 2 Term 2.pdf",
+      "ref": null,
+      "pages": 5,
+      "size": 4229441,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
       "id": "pdfs-prep2-exams-امتحانات-الوحدة-الثانية-الترم-الأول-2027-pdf",
       "title": "امتحانات الوحدة الثانية - الترم الأول 2027",
       "stage": "prep2",
@@ -867,6 +903,18 @@
       "ref": null,
       "pages": 123,
       "size": 5546391,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-prep2-notes-دراسات-اجتماعية-أسئلة-الخرائط-تانية-إعدادي-ترم-ثاني-pdf",
+      "title": "دراسات اجتماعية أسئلة الخرائط - تانية إعدادي ترم ثاني",
+      "stage": "prep2",
+      "section": "notes",
+      "file": "pdfs/prep2/notes/دراسات اجتماعية أسئلة الخرائط - تانية إعدادي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 11,
+      "size": 1064388,
       "date": "2026-12-05",
       "desc": ""
     },
@@ -1107,6 +1155,18 @@
       "ref": null,
       "pages": 11,
       "size": 773457,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-prep2-reviews-science-final-revision-محمود-زكريا-تانية-إعدادي-ترم-ثاني-pdf",
+      "title": "Science Final Revision - محمود زكريا - تانية إعدادي ترم ثاني",
+      "stage": "prep2",
+      "section": "reviews",
+      "file": "pdfs/prep2/reviews/Science Final Revision - محمود زكريا - تانية إعدادي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 23,
+      "size": 1273049,
       "date": "2026-12-05",
       "desc": ""
     },
@@ -1363,6 +1423,18 @@
       "desc": ""
     },
     {
+      "id": "pdfs-prep3-notes-story-time-treasure-thieves-five-stars-english-prep-3-term-2-pdf",
+      "title": "Story Time Treasure Thieves - Five Stars - English Prep 3 Term 2",
+      "stage": "prep3",
+      "section": "notes",
+      "file": "pdfs/prep3/notes/Story Time Treasure Thieves - Five Stars - English Prep 3 Term 2.pdf",
+      "ref": null,
+      "pages": 3,
+      "size": 2296885,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
       "id": "pdfs-prep3-notes-superior-series-english-abdellbary-ali-تالتة-إعدادي-ت1-2027-pdf",
       "title": "Superior Series English - Abdellbary Ali - تالتة إعدادي ت1 2027",
       "stage": "prep3",
@@ -1395,6 +1467,18 @@
       "ref": null,
       "pages": 16,
       "size": 2808921,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-prep3-notes-أهم-الأسئلة-المتوقعة-في-الجبر-تالتة-إعدادي-ترم-ثاني-pdf",
+      "title": "أهم الأسئلة المتوقعة في الجبر - تالتة إعدادي ترم ثاني",
+      "stage": "prep3",
+      "section": "notes",
+      "file": "pdfs/prep3/notes/أهم الأسئلة المتوقعة في الجبر - تالتة إعدادي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 46,
+      "size": 18381460,
       "date": "2026-12-05",
       "desc": ""
     },
@@ -1493,6 +1577,18 @@
       "size": 12608595,
       "date": "2026-12-05",
       "desc": "سلسلة الرواد في الرياضيات للصف الثالث الإعدادي - إعداد إبراهيم عبد الفتاح"
+    },
+    {
+      "id": "pdfs-prep3-notes-كيمياء-علوم-تالتة-إعدادي-ملخص-الجدول-الدوري-ترم-ثاني-pdf",
+      "title": "كيمياء علوم تالتة إعدادي - ملخص الجدول الدوري - ترم ثاني",
+      "stage": "prep3",
+      "section": "notes",
+      "file": "pdfs/prep3/notes/كيمياء علوم تالتة إعدادي - ملخص الجدول الدوري - ترم ثاني.pdf",
+      "ref": null,
+      "pages": 24,
+      "size": 5655162,
+      "date": "2026-12-05",
+      "desc": ""
     },
     {
       "id": "pdfs-prep3-notes-لغة-إنجليزية-أ-محمود-جابر-الصف-الثالث-الإعدادي-الترم-الأول-2027-pdf",
@@ -3291,6 +3387,18 @@
       "ref": null,
       "pages": 228,
       "size": 7534063,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-sec3-notes-the-breeze-كلمات-شائعة-أمير-السرافي-تالتة-ثانوي-pdf",
+      "title": "The Breeze - كلمات شائعة - أمير السرافي - تالتة ثانوي",
+      "stage": "sec3",
+      "section": "notes",
+      "file": "pdfs/sec3/notes/The Breeze - كلمات شائعة - أمير السرافي - تالتة ثانوي.pdf",
+      "ref": null,
+      "pages": 29,
+      "size": 534510,
       "date": "2026-12-05",
       "desc": ""
     },
