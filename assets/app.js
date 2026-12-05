@@ -411,7 +411,10 @@ function openHowTo() {
   const d = $('#modal');
   $('#modal-title').textContent = 'إضافة ملفات للمكتبة';
   $('#modal-body').innerHTML = `
-    <p>المكتبة بتقرأ الملفات من مجلد <code>pdfs</code> في المستودع، وكل صف له مجلد وكل نوع له مجلد جواه:</p>
+    <p><a class="btn btn-primary" href="admin.html">افتح لوحة التحكم</a></p>
+    <p>من لوحة التحكم تختار الصف والنوع وترفع الـ PDF، وتعدّل العنوان أو تحذف ملف — كل ده من المتصفح من غير جيت هاب.</p>
+    <hr>
+    <p>ولو حبيت من جيت هاب مباشرة: المكتبة بتقرأ الملفات من مجلد <code>pdfs</code> في المستودع، وكل صف له مجلد وكل نوع له مجلد جواه:</p>
     <ol>
       <li>افتح المستودع على جيت هب → مجلد <code>pdfs</code> → مجلد الصف (مثال <code>sec1</code>).</li>
       <li>ادخل مجلد النوع (<code>notes</code> مذكرات، <code>books</code> كتب، <code>summaries</code> ملخصات، <code>exams</code> امتحانات) وارفع الـ PDF.</li>

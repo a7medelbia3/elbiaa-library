@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة التحكم | مكتبة القيصر</title>
+<meta name="theme-color" content="#0E4A3C">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zain:wght@300;400;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/admin.css">
+</head>
+<body class="adm">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html" aria-label="مكتبة القيصر">
+      <span class="brand-mark" aria-hidden="true">ق</span>
+      <span class="brand-text">
+        <span class="brand-name">لوحة التحكم</span>
+        <span class="brand-sub">مكتبة القيصر — إعداد مستر أحمد البياع</span>
+      </span>
+    </a>
+    <span class="spacer"></span>
+    <a class="head-link" href="index.html">المكتبة</a>
+    <button class="head-link" id="refresh-btn" type="button" hidden>تحديث</button>
+    <button class="head-link" id="logout-btn" type="button" hidden>خروج</button>
+  </div>
+</header>
+
+<main class="adm-main">
+
+  <!-- ===== تسجيل الدخول ===== -->
+  <section id="view-login" class="login-wrap" hidden>
+    <form class="acard login" id="login-form">
+      <div class="lock" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>
+      </div>
+      <h1>ادخل على لوحة التحكم</h1>
+      <p class="muted">الصق مفتاح الوصول (Token) بتاع حسابك على جيت هاب، وهيتحفظ على الجهاز ده بس.</p>
+      <label class="field">
+        <span>مفتاح الوصول</span>
+        <input id="token" type="password" dir="ltr" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="remember" checked>
+        <span>افتكرني على الجهاز ده</span>
+      </label>
+      <button class="btn btn-primary wide" id="login-btn" type="submit">دخول</button>
+      <p class="err" id="login-err" role="alert"></p>
+      <p class="tiny">المفتاح بيبدأ بـ <code>github_pat_</code> ومش بيتبعت لأي حد — بيتحفظ في المتصفح بس وبيتكلم مع جيت هاب على طول.</p>
+    </form>
+  </section>
+
+  <!-- ===== اللوحة ===== -->
+  <section id="view-app" hidden>
+    <div class="stats" id="stats"></div>
+
+    <div class="acard">
+      <h2 class="card-h">ارفع ملفات جديدة</h2>
+      <p class="muted small">اختار الصف والنوع، وبعدها الملفات. اسم الملف هو اللي هيظهر للطلبة، وتقدر تعدّله قبل الرفع.</p>
+
+      <div class="pickers">
+        <label class="field">
+          <span>الصف</span>
+          <select id="up-stage"></select>
+        </label>
+        <label class="field">
+          <span>النوع</span>
+          <select id="up-section"></select>
+        </label>
+      </div>
+
+      <div class="drop" id="drop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 16V4m0 0 4.5 4.5M12 4 7.5 8.5"/><path d="M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16"/></svg>
+        <button class="btn btn-soft" id="pick" type="button">اختار ملفات PDF</button>
+        <p class="tiny">أو اسحب الملفات هنا. أقصى حجم للملف 50 م.ب.</p>
+        <input type="file" id="file-input" accept="application/pdf,.pdf" multiple hidden>
+      </div>
+
+      <ul class="queue" id="queue"></ul>
+      <button class="btn btn-primary wide" id="do-upload" type="button" disabled>ارفع الملفات</button>
+      <p class="up-status" id="up-status" role="status"></p>
+    </div>
+
+    <div class="acard">
+      <div class="list-head">
+        <h2 class="card-h">الملفات في المكتبة (<span id="count">0</span>)</h2>
+      </div>
+      <div class="filters">
+        <input id="q" type="search" placeholder="ابحث باسم الملف…" aria-label="بحث">
+        <select id="stage-filter" aria-label="تصفية بالصف"></select>
+      </div>
+      <div id="files"></div>
+    </div>
+  </section>
+
+</main>
+
+<dialog class="modal" id="edit-dlg">
+  <form class="modal-body edit" method="dialog">
+    <h2 class="card-h">تعديل بيانات الملف</h2>
+    <input type="hidden" id="e-file">
+    <label class="field">
+      <span>العنوان اللي يظهر للطلبة</span>
+      <input id="e-title" type="text" required>
+    </label>
+    <label class="field">
+      <span>وصف قصير (اختياري)</span>
+      <textarea id="e-desc" rows="3"></textarea>
+    </label>
+    <div class="pickers">
+      <label class="field">
+        <span>الصف</span>
+        <select id="e-stage"></select>
+      </label>
+      <label class="field">
+        <span>النوع</span>
+        <select id="e-section"></select>
+      </label>
+    </div>
+    <p class="err" id="edit-err" role="alert"></p>
+    <div class="dlg-actions">
+      <button class="btn btn-ghost" id="edit-cancel" type="button">إلغاء</button>
+      <button class="btn btn-primary" id="edit-save" type="button">حفظ</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="assets/admin.js?v=1"></script>
+</body>
+</html>

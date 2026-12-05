@@ -1,4 +1,4 @@
-const CACHE = 'qaisser-v3';
+const CACHE = 'qaisser-v4';
 const SHELL = ['./', './index.html', './assets/style.css', './assets/app.js', './icon.svg', './manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
@@ -21,8 +21,13 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(r => { caches.open(CACHE).then(c => c.put('./index.html', r.clone())); return r; })
-      .catch(() => caches.match('./index.html')));
+    e.respondWith(fetch(req).then(r => {
+      // خزّن الصفحة الرئيسية بس — مش أي صفحة تانية (زي admin.html)
+      if (/(\/|\.html)$/.test(url.pathname) && !/admin\.html$/.test(url.pathname)) {
+        caches.open(CACHE).then(c => c.put('./index.html', r.clone()));
+      }
+      return r;
+    }).catch(() => caches.match('./index.html')));
     return;
   }
   e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => {
