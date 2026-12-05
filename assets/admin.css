@@ -1,4 +1,5 @@
 /* لوحة تحكم مكتبة القيصر — تنسيقات */
+[hidden]{display:none !important}
 
 .adm .adm-main{max-width:940px; margin:0 auto; padding:22px 16px 70px; position:relative; z-index:1}
 .adm .topbar-inner{gap:10px}

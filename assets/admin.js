@@ -384,6 +384,7 @@ function boot() {
       $('#view-login').hidden = true;
       $('#view-app').hidden = false;
       $('#logout-btn').hidden = false;
+      $('#refresh-btn').hidden = false;
       await refresh();
     } catch (e) {
       const m = e.status === 401
@@ -403,6 +404,7 @@ function boot() {
     $('#token').value = '';
     showLogin('');
     $('#logout-btn').hidden = true;
+    $('#refresh-btn').hidden = true;
   }
 
   /* ---- data ---- */
