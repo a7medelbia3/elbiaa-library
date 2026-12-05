@@ -422,6 +422,13 @@ function boot() {
     }
   }
 
+  function applyIndex(index) {
+    if (!index) return;
+    state.books = index.books || [];
+    renderFiles();
+    renderStats();
+  }
+
   function renderStats() {
     const n = state.books.length;
     const stages = new Set(state.books.map(b => b.stage)).size;
@@ -499,10 +506,10 @@ function boot() {
     $('#edit-save').disabled = true;
     $('#edit-err').textContent = '';
     try {
-      await saveEdits(state.gh, edits, { onStep: m => { $('#edit-err').textContent = m; } });
+      const res = await saveEdits(state.gh, edits, { onStep: m => { $('#edit-err').textContent = m; } });
       $('#edit-dlg').close();
       toast('تم حفظ التعديل');
-      await refresh(true);
+      applyIndex(res.index);
     } catch (e) {
       $('#edit-err').textContent = e.status === 401 ? 'انتهت صلاحية المفتاح.' : ('مش قادر أحفظ: ' + e.message);
     } finally {
@@ -525,9 +532,9 @@ function boot() {
     if (!b) return;
     toast('بحذف الملف…');
     try {
-      await deleteFiles(state.gh, [file]);
+      const res = await deleteFiles(state.gh, [file]);
+      applyIndex(res.index);
       toast('تم حذف الملف');
-      await refresh(true);
     } catch (e) {
       toast('مش قادر أحذف: ' + e.message, true);
     }
@@ -585,8 +592,8 @@ function boot() {
       state.queue = [];
       renderQueue();
       $('#up-status').innerHTML = `تم الرفع ✅ — <a href="${SITE}?v=${Date.now()}" target="_blank" rel="noopener">شوف الموقع</a> (بيظهر خلال دقيقة تقريبًا)`;
+      applyIndex(res.index);
       toast('تم رفع ' + items.length + ' ملف');
-      await refresh(true);
     } catch (e) {
       $('#up-status').textContent = e.status === 401 ? 'انتهت صلاحية المفتاح — دخّل مفتاح جديد.' : ('الرفع وقف: ' + e.message);
       toast('الرفع وقف', true);
