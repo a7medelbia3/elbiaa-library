@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T01:21:01.686Z",
-  "count": 6,
+  "updated": "2026-12-05T01:36:18.502Z",
+  "count": 7,
   "stages": [
     {
       "slug": "prep1",
@@ -95,6 +95,17 @@
       "file": "pdfs/sec1/books/كتاب التدريبات اللغوية - نموذج تجريبي.pdf",
       "pages": 3,
       "size": 49822,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-sec2-exams-1-admin-token-test-pdf",
+      "title": "1-admin-token-test",
+      "stage": "sec2",
+      "section": "exams",
+      "file": "pdfs/sec2/exams/1-admin-token-test.pdf",
+      "pages": 1,
+      "size": 1468,
       "date": "2026-12-05",
       "desc": ""
     },
