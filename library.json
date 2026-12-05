@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T20:04:46.981450Z",
-  "count": 269,
+  "updated": "2026-12-05T20:04:51.872447Z",
+  "count": 268,
   "stages": [
     {
       "slug": "prep1",
@@ -1167,18 +1167,6 @@
       "ref": null,
       "pages": 16,
       "size": 3177832,
-      "date": "2026-12-05",
-      "desc": ""
-    },
-    {
-      "id": "pdfs-prep3-notes-superior-series-لغة-إنجليزية-تالتة-إعدادي-ترم-أول-2027-عبد-العال-علي-pdf",
-      "title": "Superior Series - لغة إنجليزية - تالتة إعدادي ترم أول 2027 - عبد العال علي",
-      "stage": "prep3",
-      "section": "notes",
-      "file": "pdfs/prep3/notes/Superior Series - لغة إنجليزية - تالتة إعدادي ترم أول 2027 - عبد العال علي.pdf",
-      "ref": null,
-      "pages": 107,
-      "size": 21747685,
       "date": "2026-12-05",
       "desc": ""
     },
