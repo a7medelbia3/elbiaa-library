@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T20:22:03.778126Z",
-  "count": 317,
+  "updated": "2026-12-05T20:23:54.455277Z",
+  "count": 322,
   "stages": [
     {
       "slug": "prep1",
@@ -207,6 +207,18 @@
       "ref": null,
       "pages": 63,
       "size": 3415269,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-prep1-homework-science-performances-and-assessments-first-preparatory-second-term-2025-2026-pdf",
+      "title": "Science Performances and Assessments - First Preparatory - Second Term 2025-2026",
+      "stage": "prep1",
+      "section": "homework",
+      "file": "pdfs/prep1/homework/Science Performances and Assessments - First Preparatory - Second Term 2025-2026.pdf",
+      "ref": null,
+      "pages": 8,
+      "size": 3597373,
       "date": "2026-12-05",
       "desc": ""
     },
@@ -859,6 +871,18 @@
       "desc": ""
     },
     {
+      "id": "pdfs-prep2-notes-المتميز-في-الدراسات-الاجتماعية-المراجعة-النهائية-إسلام-عطية-تانية-إعدادي-pdf",
+      "title": "المتميز في الدراسات الاجتماعية المراجعة النهائية - إسلام عطية - تانية إعدادي",
+      "stage": "prep2",
+      "section": "notes",
+      "file": "pdfs/prep2/notes/المتميز في الدراسات الاجتماعية المراجعة النهائية - إسلام عطية - تانية إعدادي.pdf",
+      "ref": null,
+      "pages": 5,
+      "size": 1214156,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
       "id": "pdfs-prep2-notes-المتميز-في-الدراسات-الاجتماعية-بنك-الأسئلة-إسلام-عطية-تانية-إعدادي-pdf",
       "title": "المتميز في الدراسات الاجتماعية بنك الأسئلة - إسلام عطية - تانية إعدادي",
       "stage": "prep2",
@@ -867,6 +891,18 @@
       "ref": null,
       "pages": 7,
       "size": 1969104,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-prep2-notes-المنقذ-إنجليزي-أحمد-النونو-تانية-إعدادي-ترم-ثاني-pdf",
+      "title": "المنقذ إنجليزي - أحمد النونو - تانية إعدادي ترم ثاني",
+      "stage": "prep2",
+      "section": "notes",
+      "file": "pdfs/prep2/notes/المنقذ إنجليزي - أحمد النونو - تانية إعدادي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 11,
+      "size": 7246040,
       "date": "2026-12-05",
       "desc": ""
     },
@@ -1361,6 +1397,18 @@
       "size": 41104272,
       "date": "2026-12-05",
       "desc": "الفصل الدراسي الأول 2026/2027"
+    },
+    {
+      "id": "pdfs-prep3-exams-نماذج-امتحانات-الأضواء-النهائية-إنجليزي-تالتة-إعدادي-ترم-ثاني-pdf",
+      "title": "نماذج امتحانات الأضواء النهائية إنجليزي - تالتة إعدادي ترم ثاني",
+      "stage": "prep3",
+      "section": "exams",
+      "file": "pdfs/prep3/exams/نماذج امتحانات الأضواء النهائية إنجليزي - تالتة إعدادي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 52,
+      "size": 2197599,
+      "date": "2026-12-05",
+      "desc": ""
     },
     {
       "id": "pdfs-prep3-exams-نماذج-امتحانات-الأضواء-النهائية-دراسات-اجتماعية-تالتة-إعدادي-ترم-ثاني-pdf",
@@ -3579,6 +3627,18 @@
       "ref": null,
       "pages": 208,
       "size": 25608523,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-sec3-notes-قواعد-اللغة-الإنجليزية-تالتة-ثانوي-ترم-ثاني-pdf",
+      "title": "قواعد اللغة الإنجليزية - تالتة ثانوي ترم ثاني",
+      "stage": "sec3",
+      "section": "notes",
+      "file": "pdfs/sec3/notes/قواعد اللغة الإنجليزية - تالتة ثانوي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 73,
+      "size": 17644003,
       "date": "2026-12-05",
       "desc": ""
     },
