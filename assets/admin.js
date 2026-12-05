@@ -472,7 +472,7 @@ function boot() {
       </article>`).join('');
 
     $$('#files [data-act="edit"]').forEach(el => el.addEventListener('click', () => openEdit(el.dataset.file)));
-    $$('#files [data-act="del"]').forEach(el => el.addEventListener('click', () => onDelete(el.dataset.file)));
+    $$('#files [data-act="del"]').forEach(el => el.addEventListener('click', () => onDelete(el.dataset.file, el)));
   }
 
   /* ---- edit ---- */
@@ -510,10 +510,19 @@ function boot() {
     }
   }
 
-  async function onDelete(file) {
+  function onDelete(file, btn) {
+    if (btn && btn.dataset.confirm !== '1') {
+      btn.dataset.confirm = '1';
+      btn.textContent = 'تأكيد الحذف';
+      setTimeout(() => { if (btn.isConnected) { btn.dataset.confirm = '0'; btn.textContent = 'حذف'; } }, 6000);
+      return;
+    }
+    doDelete(file);
+  }
+
+  async function doDelete(file) {
     const b = state.books.find(x => x.file === file);
     if (!b) return;
-    if (!confirm('متأكد إنك عايز تحذف «' + b.title + '»؟ الملف هيتشال من المكتبة نهائي.')) return;
     toast('بحذف الملف…');
     try {
       await deleteFiles(state.gh, [file]);
