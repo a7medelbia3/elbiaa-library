@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T16:59:46.398950Z",
-  "count": 208,
+  "updated": "2026-12-05T17:03:23.329434Z",
+  "count": 215,
   "stages": [
     {
       "slug": "prep1",
@@ -113,6 +113,18 @@
       "size": 6782031,
       "date": "2026-12-05",
       "desc": "الفصل الدراسي الأول 2026/2027"
+    },
+    {
+      "id": "pdfs-prep1-books-كتاب-الرياضيات-الأول-الإعدادي-الترم-الأول-pdf",
+      "title": "كتاب الرياضيات - الأول الإعدادي - الترم الأول",
+      "stage": "prep1",
+      "section": "books",
+      "file": "pdfs/prep1/books/كتاب الرياضيات - الأول الإعدادي - الترم الأول.pdf",
+      "ref": null,
+      "pages": 121,
+      "size": 15921848,
+      "date": "2026-12-05",
+      "desc": ""
     },
     {
       "id": "pdfs-prep1-books-كتاب-الطالب-اللغة-العربية-مستر-رضا-نصار-الترم-الأول-2027-pdf",
@@ -471,6 +483,18 @@
       "ref": null,
       "pages": 130,
       "size": 23230464,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-prep2-books-كتاب-العلوم-الثاني-الإعدادي-الترم-الأول-2027-pdf",
+      "title": "كتاب العلوم - الثاني الإعدادي - الترم الأول 2027",
+      "stage": "prep2",
+      "section": "books",
+      "file": "pdfs/prep2/books/كتاب العلوم - الثاني الإعدادي - الترم الأول 2027.pdf",
+      "ref": null,
+      "pages": 106,
+      "size": 23187655,
       "date": "2026-12-05",
       "desc": ""
     },
@@ -867,6 +891,18 @@
       "ref": null,
       "pages": 109,
       "size": 28328329,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-prep3-books-كتاب-اللغة-الإنجليزية-الثالث-الإعدادي-الترم-الأول-pdf",
+      "title": "كتاب اللغة الإنجليزية - الثالث الإعدادي - الترم الأول",
+      "stage": "prep3",
+      "section": "books",
+      "file": "pdfs/prep3/books/كتاب اللغة الإنجليزية - الثالث الإعدادي - الترم الأول.pdf",
+      "ref": null,
+      "pages": 112,
+      "size": 15129406,
       "date": "2026-12-05",
       "desc": ""
     },
@@ -1615,6 +1651,18 @@
       "desc": "الفصل الدراسي الثاني 2025/2026"
     },
     {
+      "id": "pdfs-sec2-books-english-as-a-second-language-secondary-2-term-1-pdf",
+      "title": "English as a Second Language - Secondary 2 - Term 1",
+      "stage": "sec2",
+      "section": "books",
+      "file": "pdfs/sec2/books/English as a Second Language - Secondary 2 - Term 1.pdf",
+      "ref": null,
+      "pages": 105,
+      "size": 6833318,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
       "id": "pdfs-sec2-books-الأضواء-اللغة-العربية-الصف-الثاني-الثانوي-الترم-الثاني-2026-pdf",
       "title": "الأضواء - اللغة العربية - الصف الثاني الثانوي - الترم الثاني 2026",
       "stage": "sec2",
@@ -1719,6 +1767,18 @@
       "ref": null,
       "pages": 148,
       "size": 15390041,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-sec2-books-كتاب-اللغة-الإنجليزية-الثاني-الثانوي-الترم-الأول-2027-pdf",
+      "title": "كتاب اللغة الإنجليزية - الثاني الثانوي - الترم الأول 2027",
+      "stage": "sec2",
+      "section": "books",
+      "file": "pdfs/sec2/books/كتاب اللغة الإنجليزية - الثاني الثانوي - الترم الأول 2027.pdf",
+      "ref": null,
+      "pages": 166,
+      "size": 9041546,
       "date": "2026-12-05",
       "desc": ""
     },
@@ -2143,6 +2203,18 @@
       "desc": ""
     },
     {
+      "id": "pdfs-sec3-books-chemistry-general-secondary-certificate-term-1-pdf",
+      "title": "Chemistry - General Secondary Certificate - Term 1",
+      "stage": "sec3",
+      "section": "books",
+      "file": "pdfs/sec3/books/Chemistry - General Secondary Certificate - Term 1.pdf",
+      "ref": null,
+      "pages": 200,
+      "size": 9265263,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
       "id": "pdfs-sec3-books-english-student-s-book-year-three-term-1-2025-2026-pdf",
       "title": "English Student's Book - Year Three - Term 1 2025-2026",
       "stage": "sec3",
@@ -2223,6 +2295,18 @@
       "ref": null,
       "pages": 172,
       "size": 28537626,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-sec3-books-كتاب-التاريخ-الثالث-الثانوي-الترم-الأول-2027-pdf",
+      "title": "كتاب التاريخ - الثالث الثانوي - الترم الأول 2027",
+      "stage": "sec3",
+      "section": "books",
+      "file": "pdfs/sec3/books/كتاب التاريخ - الثالث الثانوي - الترم الأول 2027.pdf",
+      "ref": null,
+      "pages": 152,
+      "size": 9405757,
       "date": "2026-12-05",
       "desc": ""
     },
