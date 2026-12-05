@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T20:09:27.336583Z",
-  "count": 275,
+  "updated": "2026-12-05T20:11:45.594259Z",
+  "count": 281,
   "stages": [
     {
       "slug": "prep1",
@@ -1735,6 +1735,30 @@
       "desc": ""
     },
     {
+      "id": "pdfs-sec1-notes-الأجرومية-في-الجبر-وحساب-المثلثات-محمد-أدهم-أولى-ثانوي-pdf",
+      "title": "الأجرومية في الجبر وحساب المثلثات - محمد أدهم - أولى ثانوي",
+      "stage": "sec1",
+      "section": "notes",
+      "file": "pdfs/sec1/notes/الأجرومية في الجبر وحساب المثلثات - محمد أدهم - أولى ثانوي.pdf",
+      "ref": null,
+      "pages": 123,
+      "size": 21390942,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-sec1-notes-الأحياء-محمد-نور-الدين-أولى-ثانوي-ترم-أول-pdf",
+      "title": "الأحياء - محمد نور الدين - أولى ثانوي ترم أول",
+      "stage": "sec1",
+      "section": "notes",
+      "file": "pdfs/sec1/notes/الأحياء - محمد نور الدين - أولى ثانوي ترم أول.pdf",
+      "ref": null,
+      "pages": 21,
+      "size": 2479223,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
       "id": "pdfs-sec1-notes-الجبر-طلال-محمد-أحمد-أولى-ثانوي-ت1-pdf",
       "title": "الجبر - طلال محمد أحمد - أولى ثانوي ت1",
       "stage": "sec1",
@@ -3019,6 +3043,18 @@
       "desc": "الفصل الدراسي الأول"
     },
     {
+      "id": "pdfs-sec3-notes-einstein-in-physics-الفيزياء-الحديثة-تالتة-ثانوي-pdf",
+      "title": "EINSTEIN in Physics - الفيزياء الحديثة - تالتة ثانوي",
+      "stage": "sec3",
+      "section": "notes",
+      "file": "pdfs/sec3/notes/EINSTEIN in Physics - الفيزياء الحديثة - تالتة ثانوي.pdf",
+      "ref": null,
+      "pages": 228,
+      "size": 7534063,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
       "id": "pdfs-sec3-notes-unit-one-vocabulary-إنجليزي-ثالثة-ثانوي-pdf",
       "title": "Unit One Vocabulary - إنجليزي ثالثة ثانوي",
       "stage": "sec3",
@@ -3087,6 +3123,18 @@
       "ref": null,
       "pages": 66,
       "size": 2162409,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-sec3-notes-الوافي-في-الكيمياء-كتاب-الشرح-تالتة-ثانوي-pdf",
+      "title": "الوافي في الكيمياء - كتاب الشرح - تالتة ثانوي",
+      "stage": "sec3",
+      "section": "notes",
+      "file": "pdfs/sec3/notes/الوافي في الكيمياء - كتاب الشرح - تالتة ثانوي.pdf",
+      "ref": null,
+      "pages": 314,
+      "size": 15269551,
       "date": "2026-12-05",
       "desc": ""
     },
@@ -3235,6 +3283,18 @@
       "desc": ""
     },
     {
+      "id": "pdfs-sec3-reviews-spicy-physics-مراجعة-نهائية-بسكوته-فؤاد-تالتة-ثانوي-pdf",
+      "title": "Spicy Physics مراجعة نهائية - بسكوته فؤاد - تالتة ثانوي",
+      "stage": "sec3",
+      "section": "reviews",
+      "file": "pdfs/sec3/reviews/Spicy Physics مراجعة نهائية - بسكوته فؤاد - تالتة ثانوي.pdf",
+      "ref": null,
+      "pages": 46,
+      "size": 19985926,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
       "id": "pdfs-sec3-reviews-الأضواء-gem-إجابات-الأسئلة-الإضافية-الجزء-الأول-ثالثة-ثانوي-2027-pdf",
       "title": "الأضواء Gem - إجابات الأسئلة الإضافية الجزء الأول - ثالثة ثانوي 2027",
       "stage": "sec3",
@@ -3281,6 +3341,18 @@
       "size": 81602302,
       "date": "2026-12-05",
       "desc": "الفصل الدراسي الثاني 2025/2026"
+    },
+    {
+      "id": "pdfs-sec3-reviews-عملاق-الكيمياء-مراجعة-ليلة-الامتحان-تالتة-ثانوي-pdf",
+      "title": "عملاق الكيمياء مراجعة ليلة الامتحان - تالتة ثانوي",
+      "stage": "sec3",
+      "section": "reviews",
+      "file": "pdfs/sec3/reviews/عملاق الكيمياء مراجعة ليلة الامتحان - تالتة ثانوي.pdf",
+      "ref": null,
+      "pages": 48,
+      "size": 15741508,
+      "date": "2026-12-05",
+      "desc": ""
     },
     {
       "id": "pdfs-sec3-reviews-مراجعة-الترم-الأول-vocabulary-and-structure-تالتة-ثانوي-مستر-جلال-pdf",
