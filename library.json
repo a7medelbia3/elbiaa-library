@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T19:22:56.249356Z",
-  "count": 242,
+  "updated": "2026-12-05T19:24:42.252620Z",
+  "count": 247,
   "stages": [
     {
       "slug": "prep1",
@@ -1039,6 +1039,18 @@
       "desc": ""
     },
     {
+      "id": "pdfs-prep3-exams-first-term-exam-prep-3-nile-egyptian-schools-pdf",
+      "title": "First Term Exam - Prep 3 - Nile Egyptian Schools",
+      "stage": "prep3",
+      "section": "exams",
+      "file": "pdfs/prep3/exams/First Term Exam - Prep 3 - Nile Egyptian Schools.pdf",
+      "ref": null,
+      "pages": 6,
+      "size": 598273,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
       "id": "pdfs-prep3-exams-النماذج-الاسترشادية-الشاملة-اللغة-العربية-الصف-الثالث-الإعدادي-الترم-الأول-2027-pdf",
       "title": "النماذج الاسترشادية الشاملة - اللغة العربية - الصف الثالث الإعدادي - الترم الأول 2027",
       "stage": "prep3",
@@ -1335,6 +1347,18 @@
       "ref": null,
       "pages": 15,
       "size": 4826529,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-prep3-reviews-final-revision-prep-3-nile-egyptian-schools-pdf",
+      "title": "Final Revision - Prep 3 - Nile Egyptian Schools",
+      "stage": "prep3",
+      "section": "reviews",
+      "file": "pdfs/prep3/reviews/Final Revision - Prep 3 - Nile Egyptian Schools.pdf",
+      "ref": null,
+      "pages": 4,
+      "size": 470515,
       "date": "2026-12-05",
       "desc": ""
     },
@@ -1807,6 +1831,30 @@
       "desc": "الفصل الدراسي الثاني 2025/2026"
     },
     {
+      "id": "pdfs-sec1-reviews-المراجعة-النهائية-رياضيات-أحمد-عبادي-أولى-ثانوي-ترم-أول-pdf",
+      "title": "المراجعة النهائية رياضيات - أحمد عبادي - أولى ثانوي ترم أول",
+      "stage": "sec1",
+      "section": "reviews",
+      "file": "pdfs/sec1/reviews/المراجعة النهائية رياضيات - أحمد عبادي - أولى ثانوي ترم أول.pdf",
+      "ref": null,
+      "pages": 7,
+      "size": 2531670,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-sec1-reviews-المراجعة-النهائية-ونماذج-امتحانات-رياضيات-أولى-ثانوي-ترم-أول-pdf",
+      "title": "المراجعة النهائية ونماذج امتحانات رياضيات - أولى ثانوي ترم أول",
+      "stage": "sec1",
+      "section": "reviews",
+      "file": "pdfs/sec1/reviews/المراجعة النهائية ونماذج امتحانات رياضيات - أولى ثانوي ترم أول.pdf",
+      "ref": null,
+      "pages": 63,
+      "size": 17361852,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
       "id": "pdfs-sec1-reviews-المراجعة-رقم-1-ذاكرولي-الترم-الأول-2027-pdf",
       "title": "المراجعة رقم 1 - ذاكرولي - الترم الأول 2027",
       "stage": "sec1",
@@ -1865,6 +1913,18 @@
       "size": 69135113,
       "date": "2026-12-05",
       "desc": "الفصل الدراسي الثاني 2025/2026"
+    },
+    {
+      "id": "pdfs-sec1-reviews-مراجعة-نهائية-رياضيات-أولى-ثانوي-ترم-أول-pdf",
+      "title": "مراجعة نهائية رياضيات - أولى ثانوي ترم أول",
+      "stage": "sec1",
+      "section": "reviews",
+      "file": "pdfs/sec1/reviews/مراجعة نهائية رياضيات - أولى ثانوي ترم أول.pdf",
+      "ref": null,
+      "pages": 28,
+      "size": 6953782,
+      "date": "2026-12-05",
+      "desc": ""
     },
     {
       "id": "pdfs-sec1-summaries-ملخص-درس-الاستفهام-وأنواعه-الصف-الأول-الثانوي-الترم-الثاني-2026-pdf",
