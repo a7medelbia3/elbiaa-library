@@ -7,21 +7,13 @@ const CONFIG = {
   repo: 'elbiaa-library',
   branch: 'main',
   pdfBranch: 'pdfs-store',       // ملفات الـ PDF بتتخزن على فرع لوحده عشان الموقع يفضل صغير
-  inlineMax: 19 * 1048576,       // فوق كده jsDelivr بيرفض، فبنخدمه من githack
-  cdnBase: 'https://cdn.jsdelivr.net/gh/a7medelbia3/elbiaa-library@',
-  bigCdnBase: 'https://rawcdn.githack.com/a7medelbia3/elbiaa-library/',
+  pdfBase: 'https://rawcdn.githack.com/a7medelbia3/elbiaa-library/',
   whatsapp: 'https://wa.me/201025238488',
   autoDiscover: true,          // استكشاف ملفات PDF المرفوعة في مجلد pdfs
   treeCacheMs: 10 * 60 * 1000  // مدة كاش قائمة الملفات
 };
 /* رابط ملف الـ PDF من الـ CDN: يفتح في المتصفح مباشرة حتى على الموبايل */
-const pdfUrl = (b) => {
-  const ref = b.ref || CONFIG.pdfBranch;
-  const base = (b.size && b.size > CONFIG.inlineMax)
-    ? CONFIG.bigCdnBase + ref + '/'
-    : CONFIG.cdnBase + ref + '/';
-  return base + encodeURI(b.file);
-};
+const pdfUrl = (b) => CONFIG.pdfBase + (b.ref || CONFIG.pdfBranch) + '/' + encodeURI(b.file);
 
 /* ---------- عدّاد الزيارات والتحميلات ----------
    Abacus (abacus.jasoncameron.dev): خدمة عدّ مجانية، من غير حساب ولا تسجيل.

@@ -8,13 +8,8 @@ const API = 'https://api.github.com';
 
 /* روابط الـ PDF: الملفات على فرع pdfs-store، وتتخدم من CDN بيفتح في المتصفح مباشرة.
    نفس القاعدة في app.js — أي تعديل هنا لازم يتعدل هناك. */
-const CDN_INLINE_MAX = 19 * 1048576;
 export function pdfUrl(b) {
-  const ref = b.ref || REPO.pdfBranch;
-  const base = (b.size && b.size > CDN_INLINE_MAX)
-    ? 'https://rawcdn.githack.com/' + REPO.owner + '/' + REPO.repo + '/' + ref + '/'
-    : 'https://cdn.jsdelivr.net/gh/' + REPO.owner + '/' + REPO.repo + '@' + ref + '/';
-  return base + encodeURI(b.file);
+  return 'https://rawcdn.githack.com/' + REPO.owner + '/' + REPO.repo + '/' + (b.ref || REPO.pdfBranch) + '/' + encodeURI(b.file);
 }
 
 /* ---------- عدّاد الزيارات (Abacus — نفس إعدادات app.js) ---------- */
