@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T14:02:38.705473Z",
-  "count": 126,
+  "updated": "2026-12-05T14:04:00.822791Z",
+  "count": 127,
   "stages": [
     {
       "slug": "prep1",
@@ -41,16 +41,16 @@
       "label": "مراجعات"
     },
     {
+      "slug": "summaries",
+      "label": "ملخصات"
+    },
+    {
       "slug": "exams",
       "label": "امتحانات"
     },
     {
       "slug": "homework",
       "label": "واجبات"
-    },
-    {
-      "slug": "summaries",
-      "label": "ملخصات"
     }
   ],
   "books": [
@@ -258,6 +258,17 @@
       "stage": "prep1",
       "section": "reviews",
       "file": "pdfs/prep1/reviews/مراجعة شهر نوفمبر - كتاب الأستاذ - الترم الأول 2027.pdf",
+      "pages": 17,
+      "size": 2477385,
+      "date": "2026-12-05",
+      "desc": "الفصل الدراسي الأول 2026/2027"
+    },
+    {
+      "id": "pdfs-prep1-summaries-مذكرة-اللغة-العربية-الصف-الأول-الإعدادي-الترم-الأول-2027-pdf",
+      "title": "مذكرة اللغة العربية - الصف الأول الإعدادي - الترم الأول 2027",
+      "stage": "prep1",
+      "section": "summaries",
+      "file": "pdfs/prep1/summaries/مذكرة اللغة العربية - الصف الأول الإعدادي - الترم الأول 2027.pdf",
       "pages": 17,
       "size": 2477385,
       "date": "2026-12-05",
