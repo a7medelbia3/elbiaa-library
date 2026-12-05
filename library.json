@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T19:55:10.178859Z",
-  "count": 259,
+  "updated": "2026-12-05T19:56:55.810735Z",
+  "count": 264,
   "stages": [
     {
       "slug": "prep1",
@@ -883,6 +883,18 @@
       "desc": ""
     },
     {
+      "id": "pdfs-prep2-notes-مذكرة-العلوم-شرح-وتدريبات-محمد-عطية-تانية-إعدادي-2027-pdf",
+      "title": "مذكرة العلوم شرح وتدريبات - محمد عطية - تانية إعدادي 2027",
+      "stage": "prep2",
+      "section": "notes",
+      "file": "pdfs/prep2/notes/مذكرة العلوم شرح وتدريبات - محمد عطية - تانية إعدادي 2027.pdf",
+      "ref": null,
+      "pages": 126,
+      "size": 10766949,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
       "id": "pdfs-prep2-notes-مذكرة-اللغة-العربية-أ-جمعة-قرني-لبيب-الترم-الأول-2027-pdf",
       "title": "مذكرة اللغة العربية - أ. جمعة قرني لبيب - الترم الأول 2027",
       "stage": "prep2",
@@ -1099,6 +1111,18 @@
       "desc": "الفصل الدراسي الأول 2026/2027"
     },
     {
+      "id": "pdfs-prep3-exams-امتحان-رياضيات-الوحدة-الأولى-تالتة-إعدادي-ترم-أول-pdf",
+      "title": "امتحان رياضيات الوحدة الأولى - تالتة إعدادي ترم أول",
+      "stage": "prep3",
+      "section": "exams",
+      "file": "pdfs/prep3/exams/امتحان رياضيات الوحدة الأولى - تالتة إعدادي ترم أول.pdf",
+      "ref": null,
+      "pages": 24,
+      "size": 12855601,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
       "id": "pdfs-prep3-exams-حل-كتاب-التقييمات-والأداءات-الصفية-والمنزلية-أ-عبد-الحليم-عطا-الله-الترم-الأول-2027-pdf",
       "title": "حل كتاب التقييمات والأداءات الصفية والمنزلية - أ. عبد الحليم عطا الله - الترم الأول 2027",
       "stage": "prep3",
@@ -1111,6 +1135,30 @@
       "desc": "الفصل الدراسي الأول 2026/2027"
     },
     {
+      "id": "pdfs-prep3-exams-نموذج-امتحان-استرشادي-رياضيات-تالتة-إعدادي-ترم-أول-pdf",
+      "title": "نموذج امتحان استرشادي رياضيات - تالتة إعدادي ترم أول",
+      "stage": "prep3",
+      "section": "exams",
+      "file": "pdfs/prep3/exams/نموذج امتحان استرشادي رياضيات - تالتة إعدادي ترم أول.pdf",
+      "ref": null,
+      "pages": 16,
+      "size": 3177832,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-prep3-notes-superior-series-لغة-إنجليزية-تالتة-إعدادي-ترم-أول-2027-عبد-العال-علي-pdf",
+      "title": "Superior Series - لغة إنجليزية - تالتة إعدادي ترم أول 2027 - عبد العال علي",
+      "stage": "prep3",
+      "section": "notes",
+      "file": "pdfs/prep3/notes/Superior Series - لغة إنجليزية - تالتة إعدادي ترم أول 2027 - عبد العال علي.pdf",
+      "ref": null,
+      "pages": 107,
+      "size": 21747685,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
       "id": "pdfs-prep3-notes-superior-series-english-abdellbary-ali-تالتة-إعدادي-ت1-2027-pdf",
       "title": "Superior Series English - Abdellbary Ali - تالتة إعدادي ت1 2027",
       "stage": "prep3",
@@ -1119,6 +1167,18 @@
       "ref": null,
       "pages": 107,
       "size": 21747685,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-prep3-notes-third-year-preparatory-english-محمود-جابر-ترم-أول-2027-pdf",
+      "title": "Third Year Preparatory English - محمود جابر - ترم أول 2027",
+      "stage": "prep3",
+      "section": "notes",
+      "file": "pdfs/prep3/notes/Third Year Preparatory English - محمود جابر - ترم أول 2027.pdf",
+      "ref": null,
+      "pages": 40,
+      "size": 4362483,
       "date": "2026-12-05",
       "desc": ""
     },
