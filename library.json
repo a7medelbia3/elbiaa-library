@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T20:24:58.353163Z",
-  "count": 323,
+  "updated": "2026-12-05T20:27:12.727878Z",
+  "count": 330,
   "stages": [
     {
       "slug": "prep1",
@@ -1207,6 +1207,18 @@
       "desc": ""
     },
     {
+      "id": "pdfs-prep2-reviews-stepahead-english-final-revision-prep-2-second-term-2025-pdf",
+      "title": "StepAhead English Final Revision - Prep 2 Second Term 2025",
+      "stage": "prep2",
+      "section": "reviews",
+      "file": "pdfs/prep2/reviews/StepAhead English Final Revision - Prep 2 Second Term 2025.pdf",
+      "ref": null,
+      "pages": 6,
+      "size": 2275970,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
       "id": "pdfs-prep2-reviews-إجابات-ساينس-أحمد-عزبة-تانية-إعدادي-ترم-ثاني-pdf",
       "title": "إجابات ساينس - أحمد عزبة - تانية إعدادي ترم ثاني",
       "stage": "prep2",
@@ -1347,6 +1359,30 @@
       "ref": null,
       "pages": 112,
       "size": 15129406,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-prep3-exams-exam-night-2026-ليلة-الامتحان-إنجليزي-عمرو-رجب-تالتة-إعدادي-ترم-ثاني-pdf",
+      "title": "Exam Night 2026 ليلة الامتحان إنجليزي - عمرو رجب - تالتة إعدادي ترم ثاني",
+      "stage": "prep3",
+      "section": "exams",
+      "file": "pdfs/prep3/exams/Exam Night 2026 ليلة الامتحان إنجليزي - عمرو رجب - تالتة إعدادي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 66,
+      "size": 10360781,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-prep3-exams-exam-night-revision-english-five-stars-prep-3-term-2-pdf",
+      "title": "Exam Night Revision English - Five Stars - Prep 3 Term 2",
+      "stage": "prep3",
+      "section": "exams",
+      "file": "pdfs/prep3/exams/Exam Night Revision English - Five Stars - Prep 3 Term 2.pdf",
+      "ref": null,
+      "pages": 6,
+      "size": 4215941,
       "date": "2026-12-05",
       "desc": ""
     },
@@ -2069,6 +2105,18 @@
       "size": 1140573,
       "date": "2026-12-05",
       "desc": "الفصل الدراسي الأول 2026/2027"
+    },
+    {
+      "id": "pdfs-sec1-exams-إجابات-نماذج-اختبارات-الأضواء-تاريخ-أولى-ثانوي-ترم-ثاني-pdf",
+      "title": "إجابات نماذج اختبارات الأضواء تاريخ - أولى ثانوي ترم ثاني",
+      "stage": "sec1",
+      "section": "exams",
+      "file": "pdfs/sec1/exams/إجابات نماذج اختبارات الأضواء تاريخ - أولى ثانوي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 4,
+      "size": 584098,
+      "date": "2026-12-05",
+      "desc": ""
     },
     {
       "id": "pdfs-sec1-exams-نماذج-اختبارات-الأضواء-إنجليزي-أولى-ثانوي-ترم-ثاني-pdf",
@@ -2803,6 +2851,18 @@
       "desc": ""
     },
     {
+      "id": "pdfs-sec2-exams-نماذج-امتحانات-الأضواء-النهائية-تاريخ-تانية-ثانوي-ترم-ثاني-pdf",
+      "title": "نماذج امتحانات الأضواء النهائية تاريخ - تانية ثانوي ترم ثاني",
+      "stage": "sec2",
+      "section": "exams",
+      "file": "pdfs/sec2/exams/نماذج امتحانات الأضواء النهائية تاريخ - تانية ثانوي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 23,
+      "size": 903791,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
       "id": "pdfs-sec2-exams-نموذج-الإجابة-اختبار-الوحدة-الأولى-البكالوريا-الترم-الأول-2027-pdf",
       "title": "نموذج الإجابة - اختبار الوحدة الأولى - البكالوريا - الترم الأول 2027",
       "stage": "sec2",
@@ -2931,6 +2991,18 @@
       "ref": null,
       "pages": 55,
       "size": 8752639,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-sec2-notes-المراجعة-النهائية-في-التاريخ-الأمين-تانية-ثانوي-ترم-ثاني-pdf",
+      "title": "المراجعة النهائية في التاريخ - الأمين - تانية ثانوي ترم ثاني",
+      "stage": "sec2",
+      "section": "notes",
+      "file": "pdfs/sec2/notes/المراجعة النهائية في التاريخ - الأمين - تانية ثانوي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 5,
+      "size": 1442229,
       "date": "2026-12-05",
       "desc": ""
     },
@@ -3459,6 +3531,18 @@
       "ref": null,
       "pages": 228,
       "size": 7534063,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-sec3-notes-englisheet-the-count-of-monte-cristo-محمد-جمال-المصري-تالتة-ثانوي-pdf",
+      "title": "Englisheet The Count of Monte Cristo - محمد جمال المصري - تالتة ثانوي",
+      "stage": "sec3",
+      "section": "notes",
+      "file": "pdfs/sec3/notes/Englisheet The Count of Monte Cristo - محمد جمال المصري - تالتة ثانوي.pdf",
+      "ref": null,
+      "pages": 5,
+      "size": 1188928,
       "date": "2026-12-05",
       "desc": ""
     },
