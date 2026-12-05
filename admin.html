@@ -78,7 +78,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 16V4m0 0 4.5 4.5M12 4 7.5 8.5"/><path d="M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16"/></svg>
         <button class="btn btn-soft" id="pick" type="button">اختار ملفات PDF</button>
         <p class="tiny">أو اسحب الملفات هنا. أقصى حجم للملف 50 م.ب.</p>
-        <input type="file" id="file-input" accept="application/pdf,.pdf" multiple hidden>
+        <input type="file" id="file-input" accept="application/pdf,.pdf" multiple class="sr-only">
       </div>
 
       <ul class="queue" id="queue"></ul>
@@ -132,6 +132,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script type="module" src="assets/admin.js?v=4"></script>
+<script type="module" src="assets/admin.js?v=5"></script>
 </body>
 </html>
