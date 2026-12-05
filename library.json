@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T20:11:45.594259Z",
-  "count": 281,
+  "updated": "2026-12-05T20:14:52.824392Z",
+  "count": 295,
   "stages": [
     {
       "slug": "prep1",
@@ -151,6 +151,18 @@
       "desc": "الفصل الدراسي الثاني"
     },
     {
+      "id": "pdfs-prep1-exams-إجابات-نماذج-اختبارات-الأضواء-ساينس-أولى-إعدادي-ترم-ثاني-pdf",
+      "title": "إجابات نماذج اختبارات الأضواء ساينس - أولى إعدادي ترم ثاني",
+      "stage": "prep1",
+      "section": "exams",
+      "file": "pdfs/prep1/exams/إجابات نماذج اختبارات الأضواء ساينس - أولى إعدادي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 11,
+      "size": 995298,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
       "id": "pdfs-prep1-exams-اختبار-شامل-على-الوحدة-الأولى-رياضيات-أولى-إعدادي-pdf",
       "title": "اختبار شامل على الوحدة الأولى رياضيات - أولى إعدادي",
       "stage": "prep1",
@@ -195,6 +207,18 @@
       "ref": null,
       "pages": 73,
       "size": 5191007,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-prep1-homework-حل-تقييمات-ساينس-الأسبوع-الأول-أحمد-سامي-أولى-إعدادي-ترم-ثاني-pdf",
+      "title": "حل تقييمات ساينس الأسبوع الأول - أحمد سامي - أولى إعدادي ترم ثاني",
+      "stage": "prep1",
+      "section": "homework",
+      "file": "pdfs/prep1/homework/حل تقييمات ساينس الأسبوع الأول - أحمد سامي - أولى إعدادي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 11,
+      "size": 1644936,
       "date": "2026-12-05",
       "desc": ""
     },
@@ -415,6 +439,18 @@
       "desc": ""
     },
     {
+      "id": "pdfs-prep1-reviews-math-prep-1-final-revision-essam-samir-term-2-pdf",
+      "title": "Math Prep 1 Final Revision - Essam Samir - Term 2",
+      "stage": "prep1",
+      "section": "reviews",
+      "file": "pdfs/prep1/reviews/Math Prep 1 Final Revision - Essam Samir - Term 2.pdf",
+      "ref": null,
+      "pages": 6,
+      "size": 509993,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
       "id": "pdfs-prep1-reviews-المراجعة-رقم-1-ذاكرولي-الترم-الأول-2027-pdf",
       "title": "المراجعة رقم 1 - ذاكرولي - الترم الأول 2027",
       "stage": "prep1",
@@ -435,6 +471,18 @@
       "ref": null,
       "pages": 314,
       "size": 25909016,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-prep1-reviews-المنقذ-ماث-محمود-الحولي-أولى-إعدادي-ترم-ثاني-pdf",
+      "title": "المنقذ ماث - محمود الحولي - أولى إعدادي ترم ثاني",
+      "stage": "prep1",
+      "section": "reviews",
+      "file": "pdfs/prep1/reviews/المنقذ ماث - محمود الحولي - أولى إعدادي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 6,
+      "size": 3299434,
       "date": "2026-12-05",
       "desc": ""
     },
@@ -1015,6 +1063,30 @@
       "desc": ""
     },
     {
+      "id": "pdfs-prep2-reviews-math-prep-2-final-revision-essam-samir-term-2-pdf",
+      "title": "Math Prep 2 Final Revision - Essam Samir - Term 2",
+      "stage": "prep2",
+      "section": "reviews",
+      "file": "pdfs/prep2/reviews/Math Prep 2 Final Revision - Essam Samir - Term 2.pdf",
+      "ref": null,
+      "pages": 11,
+      "size": 773457,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-prep2-reviews-إجابات-ساينس-المراجعة-النهائية-أحمد-عزبة-تانية-إعدادي-ترم-ثاني-pdf",
+      "title": "إجابات ساينس المراجعة النهائية - أحمد عزبة - تانية إعدادي ترم ثاني",
+      "stage": "prep2",
+      "section": "reviews",
+      "file": "pdfs/prep2/reviews/إجابات ساينس المراجعة النهائية - أحمد عزبة - تانية إعدادي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 6,
+      "size": 2299492,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
       "id": "pdfs-prep2-reviews-المراجعة-رقم-1-ذاكرولي-الترم-الأول-2027-pdf",
       "title": "المراجعة رقم 1 - ذاكرولي - الترم الأول 2027",
       "stage": "prep2",
@@ -1025,6 +1097,18 @@
       "size": 21351318,
       "date": "2026-12-05",
       "desc": "الفصل الدراسي الأول 2026/2027"
+    },
+    {
+      "id": "pdfs-prep2-reviews-المنقذ-ساينس-منى-عبد-الله-تانية-إعدادي-ترم-ثاني-pdf",
+      "title": "المنقذ ساينس - منى عبد الله - تانية إعدادي ترم ثاني",
+      "stage": "prep2",
+      "section": "reviews",
+      "file": "pdfs/prep2/reviews/المنقذ ساينس - منى عبد الله - تانية إعدادي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 4,
+      "size": 7057901,
+      "date": "2026-12-05",
+      "desc": ""
     },
     {
       "id": "pdfs-prep2-reviews-سلسلة-المتفوقين-المراجعة-النهائية-أ-أسلم-زهر-الصف-الثاني-الإعدادي-الترم-الثاني-2026-pdf",
@@ -1169,6 +1253,42 @@
       "size": 41104272,
       "date": "2026-12-05",
       "desc": "الفصل الدراسي الأول 2026/2027"
+    },
+    {
+      "id": "pdfs-prep3-exams-نماذج-امتحانات-الأضواء-النهائية-دراسات-اجتماعية-تالتة-إعدادي-ترم-ثاني-pdf",
+      "title": "نماذج امتحانات الأضواء النهائية دراسات اجتماعية - تالتة إعدادي ترم ثاني",
+      "stage": "prep3",
+      "section": "exams",
+      "file": "pdfs/prep3/exams/نماذج امتحانات الأضواء النهائية دراسات اجتماعية - تالتة إعدادي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 26,
+      "size": 3167068,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-prep3-exams-نماذج-امتحانات-الأضواء-النهائية-رياضيات-الجبر-تالتة-إعدادي-ترم-ثاني-pdf",
+      "title": "نماذج امتحانات الأضواء النهائية رياضيات الجبر - تالتة إعدادي ترم ثاني",
+      "stage": "prep3",
+      "section": "exams",
+      "file": "pdfs/prep3/exams/نماذج امتحانات الأضواء النهائية رياضيات الجبر - تالتة إعدادي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 32,
+      "size": 2019152,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-prep3-exams-نماذج-امتحانات-الأضواء-النهائية-رياضيات-الهندسة-تالتة-إعدادي-ترم-ثاني-pdf",
+      "title": "نماذج امتحانات الأضواء النهائية رياضيات الهندسة - تالتة إعدادي ترم ثاني",
+      "stage": "prep3",
+      "section": "exams",
+      "file": "pdfs/prep3/exams/نماذج امتحانات الأضواء النهائية رياضيات الهندسة - تالتة إعدادي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 39,
+      "size": 2158947,
+      "date": "2026-12-05",
+      "desc": ""
     },
     {
       "id": "pdfs-prep3-exams-نموذج-امتحان-استرشادي-رياضيات-تالتة-إعدادي-ترم-أول-pdf",
@@ -1591,6 +1711,18 @@
       "desc": ""
     },
     {
+      "id": "pdfs-prep3-summaries-ملخص-مادة-الدراسات-الاجتماعية-تالتة-إعدادي-ترم-ثاني-pdf",
+      "title": "ملخص مادة الدراسات الاجتماعية - تالتة إعدادي ترم ثاني",
+      "stage": "prep3",
+      "section": "summaries",
+      "file": "pdfs/prep3/summaries/ملخص مادة الدراسات الاجتماعية - تالتة إعدادي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 10,
+      "size": 3794635,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
       "id": "pdfs-sec1-books-english-student-s-book-year-one-term-1-pdf",
       "title": "English Student's Book - Year One - Term 1",
       "stage": "sec1",
@@ -1697,6 +1829,18 @@
       "size": 1140573,
       "date": "2026-12-05",
       "desc": "الفصل الدراسي الأول 2026/2027"
+    },
+    {
+      "id": "pdfs-sec1-exams-نماذج-اختبارات-الأضواء-إنجليزي-أولى-ثانوي-ترم-ثاني-pdf",
+      "title": "نماذج اختبارات الأضواء إنجليزي - أولى ثانوي ترم ثاني",
+      "stage": "sec1",
+      "section": "exams",
+      "file": "pdfs/sec1/exams/نماذج اختبارات الأضواء إنجليزي - أولى ثانوي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 33,
+      "size": 1319827,
+      "date": "2026-12-05",
+      "desc": ""
     },
     {
       "id": "pdfs-sec1-notes-geel-2000-language-schools-english-secondary-1-term-1-pdf",
@@ -2403,6 +2547,18 @@
       "ref": null,
       "pages": 2,
       "size": 44941,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-sec2-exams-نماذج-اختبارات-الأضواء-فيزياء-تانية-ثانوي-ترم-ثاني-pdf",
+      "title": "نماذج اختبارات الأضواء فيزياء - تانية ثانوي ترم ثاني",
+      "stage": "sec2",
+      "section": "exams",
+      "file": "pdfs/sec2/exams/نماذج اختبارات الأضواء فيزياء - تانية ثانوي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 33,
+      "size": 1990032,
       "date": "2026-12-05",
       "desc": ""
     },
@@ -3351,6 +3507,18 @@
       "ref": null,
       "pages": 48,
       "size": 15741508,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-sec3-reviews-مذكرة-مراجعة-الفيزياء-تالتة-ثانوي-ترم-ثاني-pdf",
+      "title": "مذكرة مراجعة الفيزياء - تالتة ثانوي ترم ثاني",
+      "stage": "sec3",
+      "section": "reviews",
+      "file": "pdfs/sec3/reviews/مذكرة مراجعة الفيزياء - تالتة ثانوي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 38,
+      "size": 5265408,
       "date": "2026-12-05",
       "desc": ""
     },
