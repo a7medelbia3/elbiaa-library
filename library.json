@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T16:50:41.403698Z",
-  "count": 188,
+  "updated": "2026-12-05T16:53:52.740167Z",
+  "count": 192,
   "stages": [
     {
       "slug": "prep1",
@@ -1123,6 +1123,18 @@
       "desc": ""
     },
     {
+      "id": "pdfs-sec1-books-english-student-s-book-year-one-term-1-pdf",
+      "title": "English Student's Book - Year One - Term 1",
+      "stage": "sec1",
+      "section": "books",
+      "file": "pdfs/sec1/books/English Student's Book - Year One - Term 1.pdf",
+      "ref": null,
+      "pages": 172,
+      "size": 5285372,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
       "id": "pdfs-sec1-books-كتاب-التدريبات-اللغوية-نموذج-تجريبي-pdf",
       "title": "كتاب التدريبات اللغوية - نموذج تجريبي",
       "stage": "sec1",
@@ -1131,6 +1143,18 @@
       "ref": null,
       "pages": 3,
       "size": 49822,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-sec1-books-كتاب-الرياضيات-الأول-الثانوي-الفصل-الدراسي-الأول-pdf",
+      "title": "كتاب الرياضيات - الأول الثانوي - الفصل الدراسي الأول",
+      "stage": "sec1",
+      "section": "books",
+      "file": "pdfs/sec1/books/كتاب الرياضيات - الأول الثانوي - الفصل الدراسي الأول.pdf",
+      "ref": null,
+      "pages": 121,
+      "size": 24945369,
       "date": "2026-12-05",
       "desc": ""
     },
@@ -1927,6 +1951,18 @@
       "desc": "الفصل الدراسي الثاني 2025/2026"
     },
     {
+      "id": "pdfs-sec3-books-english-student-s-book-year-three-term-1-2025-2026-pdf",
+      "title": "English Student's Book - Year Three - Term 1 2025-2026",
+      "stage": "sec3",
+      "section": "books",
+      "file": "pdfs/sec3/books/English Student's Book - Year Three - Term 1 2025-2026.pdf",
+      "ref": null,
+      "pages": 286,
+      "size": 12198030,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
       "id": "pdfs-sec3-books-إجابات-نموذجية-اللغة-العربية-الأضواء-2027-pdf",
       "title": "إجابات نموذجية - اللغة العربية - الأضواء - 2027",
       "stage": "sec3",
@@ -2021,6 +2057,18 @@
       "size": 39677687,
       "date": "2026-12-05",
       "desc": "كتاب الطالب في الرياضيات للصف الثالث الثانوي 2026/2027"
+    },
+    {
+      "id": "pdfs-sec3-books-كتاب-الفيزياء-الثالث-الثانوي-الترم-الأول-pdf",
+      "title": "كتاب الفيزياء - الثالث الثانوي - الترم الأول",
+      "stage": "sec3",
+      "section": "books",
+      "file": "pdfs/sec3/books/كتاب الفيزياء - الثالث الثانوي - الترم الأول.pdf",
+      "ref": null,
+      "pages": 201,
+      "size": 11534832,
+      "date": "2026-12-05",
+      "desc": ""
     },
     {
       "id": "pdfs-sec3-books-مندليف-العضوية-في-الكيمياء-تالتة-ثانوي-2027-pdf",
