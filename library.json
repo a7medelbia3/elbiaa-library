@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T20:23:54.455277Z",
-  "count": 322,
+  "updated": "2026-12-05T20:24:58.353163Z",
+  "count": 323,
   "stages": [
     {
       "slug": "prep1",
@@ -3471,6 +3471,18 @@
       "ref": null,
       "pages": 278,
       "size": 25649174,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-sec3-notes-ready-steady-go-el-mister-إنجليزي-تالتة-ثانوي-ترم-ثاني-pdf",
+      "title": "Ready Steady Go - EL Mister - إنجليزي تالتة ثانوي ترم ثاني",
+      "stage": "sec3",
+      "section": "notes",
+      "file": "pdfs/sec3/notes/Ready Steady Go - EL Mister - إنجليزي تالتة ثانوي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 108,
+      "size": 25960773,
       "date": "2026-12-05",
       "desc": ""
     },
