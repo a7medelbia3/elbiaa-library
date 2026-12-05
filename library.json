@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T16:57:07.213531Z",
-  "count": 201,
+  "updated": "2026-12-05T16:58:45.800827Z",
+  "count": 204,
   "stages": [
     {
       "slug": "prep1",
@@ -425,6 +425,18 @@
       "size": 15121698,
       "date": "2026-12-05",
       "desc": "الفصل الدراسي الأول 2026/2027"
+    },
+    {
+      "id": "pdfs-prep2-books-كتاب-الرياضيات-الثاني-الإعدادي-الترم-الأول-pdf",
+      "title": "كتاب الرياضيات - الثاني الإعدادي - الترم الأول",
+      "stage": "prep2",
+      "section": "books",
+      "file": "pdfs/prep2/books/كتاب الرياضيات - الثاني الإعدادي - الترم الأول.pdf",
+      "ref": null,
+      "pages": 130,
+      "size": 23230464,
+      "date": "2026-12-05",
+      "desc": ""
     },
     {
       "id": "pdfs-prep2-exams-امتحانات-الوحدة-الثانية-الترم-الأول-2027-pdf",
@@ -1155,6 +1167,18 @@
       "ref": null,
       "pages": 172,
       "size": 5285372,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-sec1-books-العلوم-المتكاملة-الأول-الثانوي-الفصل-الدراسي-الأول-pdf",
+      "title": "العلوم المتكاملة - الأول الثانوي - الفصل الدراسي الأول",
+      "stage": "sec1",
+      "section": "books",
+      "file": "pdfs/sec1/books/العلوم المتكاملة - الأول الثانوي - الفصل الدراسي الأول.pdf",
+      "ref": null,
+      "pages": 114,
+      "size": 20196474,
       "date": "2026-12-05",
       "desc": ""
     },
@@ -2057,6 +2081,18 @@
       "size": 8152609,
       "date": "2026-12-05",
       "desc": "الفصل الدراسي الثاني 2025/2026"
+    },
+    {
+      "id": "pdfs-sec3-books-biology-general-secondary-certificate-2026-2027-pdf",
+      "title": "Biology - General Secondary Certificate - 2026-2027",
+      "stage": "sec3",
+      "section": "books",
+      "file": "pdfs/sec3/books/Biology - General Secondary Certificate - 2026-2027.pdf",
+      "ref": null,
+      "pages": 184,
+      "size": 21006507,
+      "date": "2026-12-05",
+      "desc": ""
     },
     {
       "id": "pdfs-sec3-books-english-student-s-book-year-three-term-1-2025-2026-pdf",
