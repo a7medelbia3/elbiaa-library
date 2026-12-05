@@ -10,6 +10,7 @@
   var PDFJS_SRC = 'vendor/pdfjs/pdf.min.mjs';
   var WORKER_SRC = 'vendor/pdfjs/pdf.worker.min.mjs';
   var libPromise = null;
+  var USE_RANGE = false;
 
   /* PDF.js 4+ بيتوزّع كـ ES module بس (نسخة legacy للمتصفحات القديمة): بنحمّله بـ import() ديناميكي.
      new Function عشان السكربت ده يفضل يتحمّل حتى لو المتصفح مبيفهمش import() (وساعتها بنعرض زر التحميل). */
@@ -104,7 +105,8 @@
     function makeSource(lib, headP) {
       var size = Number(opt.size) || 0;
       var base = { cMapPacked: true, isEvalSupported: false, useSystemFonts: true };
-      if (!size || size <= 6 * 1048576) { base.url = opt.url; return Promise.resolve(base); }
+      // PDF.js 6 مع نقل Range بتاعنا كان بيكرّر الطلبات على الملفات الكبيرة (اتحمّل أكتر من حجم الملف)، فبنستخدم التحميل المتدفّق العادي (طلب واحد) مع عدّاد تقدّم
+      if (!USE_RANGE || !size || size <= 6 * 1048576) { base.url = opt.url; return Promise.resolve(base); }
       var first = Math.min(size, 128 * 1024);
       return (headP || rangeFetch(0, first)).then(function (buf) {
         if (!buf || buf.byteLength !== first) throw new Error('no range support');
@@ -334,13 +336,15 @@
     var openTimes = {};
     S.waiting = true;
     // نبدأ تحميل المكتبة وأول جزء من الملف في نفس الوقت
-    var headP = (Number(opt.size) > 6 * 1048576) ? rangeFetch(0, 128 * 1024).catch(function () { return null; }) : null;
+    var headP = (USE_RANGE && Number(opt.size) > 6 * 1048576) ? rangeFetch(0, 128 * 1024).catch(function () { return null; }) : null;
     loadLib().then(function (lib) {
       openTimes.lib = Math.round(performance.now() - t0);
       return makeSource(lib, headP).then(function (src) {
         openTimes.src = Math.round(performance.now() - t0);
         S.mode = src.range ? 'range' : 'stream';
-        return lib.getDocument(src).promise;
+        var task = lib.getDocument(src);
+        task.onProgress = function (pr) { if (pr && pr.loaded) { S.loaded = pr.loaded; showProgress(); } };
+        return task.promise;
       });
     }).then(function (pdf) {
       if (S.destroyed) { try { pdf.destroy(); } catch (e) {} return; }
