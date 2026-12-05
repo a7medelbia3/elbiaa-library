@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T20:14:52.824392Z",
-  "count": 295,
+  "updated": "2026-12-05T20:16:43.184107Z",
+  "count": 303,
   "stages": [
     {
       "slug": "prep1",
@@ -727,6 +727,18 @@
       "desc": ""
     },
     {
+      "id": "pdfs-prep2-notes-key-vocabulary-إنجليزي-حسام-عبد-الله-تانية-إعدادي-ترم-ثاني-pdf",
+      "title": "Key Vocabulary إنجليزي - حسام عبد الله - تانية إعدادي ترم ثاني",
+      "stage": "prep2",
+      "section": "notes",
+      "file": "pdfs/prep2/notes/Key Vocabulary إنجليزي - حسام عبد الله - تانية إعدادي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 3,
+      "size": 721902,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
       "id": "pdfs-prep2-notes-prep-2-unit-one-where-we-learn-محمود-بدر-إنجليزي-ترم-أول-pdf",
       "title": "Prep 2 Unit One - Where We Learn - محمود بدر - إنجليزي ترم أول",
       "stage": "prep2",
@@ -807,6 +819,18 @@
       "ref": null,
       "pages": 175,
       "size": 20828205,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-prep2-notes-المتميز-في-الدراسات-الاجتماعية-بنك-الأسئلة-إسلام-عطية-تانية-إعدادي-pdf",
+      "title": "المتميز في الدراسات الاجتماعية بنك الأسئلة - إسلام عطية - تانية إعدادي",
+      "stage": "prep2",
+      "section": "notes",
+      "file": "pdfs/prep2/notes/المتميز في الدراسات الاجتماعية بنك الأسئلة - إسلام عطية - تانية إعدادي.pdf",
+      "ref": null,
+      "pages": 7,
+      "size": 1969104,
       "date": "2026-12-05",
       "desc": ""
     },
@@ -1063,6 +1087,18 @@
       "desc": ""
     },
     {
+      "id": "pdfs-prep2-reviews-exam-night-revision-english-five-stars-prep-2-term-2-pdf",
+      "title": "Exam Night Revision English - Five Stars - Prep 2 Term 2",
+      "stage": "prep2",
+      "section": "reviews",
+      "file": "pdfs/prep2/reviews/Exam Night Revision English - Five Stars - Prep 2 Term 2.pdf",
+      "ref": null,
+      "pages": 39,
+      "size": 23896388,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
       "id": "pdfs-prep2-reviews-math-prep-2-final-revision-essam-samir-term-2-pdf",
       "title": "Math Prep 2 Final Revision - Essam Samir - Term 2",
       "stage": "prep2",
@@ -1291,6 +1327,18 @@
       "desc": ""
     },
     {
+      "id": "pdfs-prep3-exams-نماذج-امتحانات-الأضواء-النهائية-علوم-تالتة-إعدادي-ترم-ثاني-2027-pdf",
+      "title": "نماذج امتحانات الأضواء النهائية علوم - تالتة إعدادي ترم ثاني 2027",
+      "stage": "prep3",
+      "section": "exams",
+      "file": "pdfs/prep3/exams/نماذج امتحانات الأضواء النهائية علوم - تالتة إعدادي ترم ثاني 2027.pdf",
+      "ref": null,
+      "pages": 32,
+      "size": 1558096,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
       "id": "pdfs-prep3-exams-نموذج-امتحان-استرشادي-رياضيات-تالتة-إعدادي-ترم-أول-pdf",
       "title": "نموذج امتحان استرشادي رياضيات - تالتة إعدادي ترم أول",
       "stage": "prep3",
@@ -1323,6 +1371,18 @@
       "ref": null,
       "pages": 40,
       "size": 4362483,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-prep3-notes-أهم-الأسئلة-المتوقعة-علوم-تالتة-إعدادي-ترم-ثاني-pdf",
+      "title": "أهم الأسئلة المتوقعة علوم - تالتة إعدادي ترم ثاني",
+      "stage": "prep3",
+      "section": "notes",
+      "file": "pdfs/prep3/notes/أهم الأسئلة المتوقعة علوم - تالتة إعدادي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 16,
+      "size": 2808921,
       "date": "2026-12-05",
       "desc": ""
     },
@@ -1611,6 +1671,18 @@
       "ref": null,
       "pages": 4,
       "size": 470515,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-prep3-reviews-أهم-خمسين-سؤال-في-امتحانات-الشهادة-الإعدادية-إنجليزي-ترم-ثاني-2026-pdf",
+      "title": "أهم خمسين سؤال في امتحانات الشهادة الإعدادية إنجليزي - ترم ثاني 2026",
+      "stage": "prep3",
+      "section": "reviews",
+      "file": "pdfs/prep3/reviews/أهم خمسين سؤال في امتحانات الشهادة الإعدادية إنجليزي - ترم ثاني 2026.pdf",
+      "ref": null,
+      "pages": 32,
+      "size": 5524762,
       "date": "2026-12-05",
       "desc": ""
     },
@@ -3219,6 +3291,30 @@
       "ref": null,
       "pages": 48,
       "size": 6427335,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-sec3-notes-إنجليزي-unit-1-grammar-أسامة-محمد-تالتة-ثانوي-ترم-ثاني-pdf",
+      "title": "إنجليزي Unit 1 Grammar - أسامة محمد - تالتة ثانوي ترم ثاني",
+      "stage": "sec3",
+      "section": "notes",
+      "file": "pdfs/sec3/notes/إنجليزي Unit 1 Grammar - أسامة محمد - تالتة ثانوي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 9,
+      "size": 1553944,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-sec3-notes-إنجليزي-unit-7-تالتة-ثانوي-ترم-ثاني-pdf",
+      "title": "إنجليزي Unit 7 - تالتة ثانوي ترم ثاني",
+      "stage": "sec3",
+      "section": "notes",
+      "file": "pdfs/sec3/notes/إنجليزي Unit 7 - تالتة ثانوي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 14,
+      "size": 2341371,
       "date": "2026-12-05",
       "desc": ""
     },
