@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T19:17:59.455296Z",
-  "count": 227,
+  "updated": "2026-12-05T19:19:36.139100Z",
+  "count": 231,
   "stages": [
     {
       "slug": "prep1",
@@ -199,6 +199,18 @@
       "desc": "الفصل الدراسي الأول 2026/2027"
     },
     {
+      "id": "pdfs-prep1-notes-superior-series-لغة-إنجليزية-أولى-إعدادي-ترم-أول-عبد-العال-علي-pdf",
+      "title": "Superior Series - لغة إنجليزية - أولى إعدادي ترم أول - عبد العال علي",
+      "stage": "prep1",
+      "section": "notes",
+      "file": "pdfs/prep1/notes/Superior Series - لغة إنجليزية - أولى إعدادي ترم أول - عبد العال علي.pdf",
+      "ref": null,
+      "pages": 133,
+      "size": 10478917,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
       "id": "pdfs-prep1-notes-الأول-في-الرياضيات-أولى-إعدادي-ت1-2027-pdf",
       "title": "الأول في الرياضيات - أولى إعدادي ت1 2027",
       "stage": "prep1",
@@ -255,6 +267,18 @@
       "ref": null,
       "pages": 161,
       "size": 20200448,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-prep1-notes-مذكرة-mr-hafez-in-english-أولى-إعدادي-ترم-أول-2027-pdf",
+      "title": "مذكرة Mr Hafez in English - أولى إعدادي ترم أول 2027",
+      "stage": "prep1",
+      "section": "notes",
+      "file": "pdfs/prep1/notes/مذكرة Mr Hafez in English - أولى إعدادي ترم أول 2027.pdf",
+      "ref": null,
+      "pages": 61,
+      "size": 14290162,
       "date": "2026-12-05",
       "desc": ""
     },
@@ -523,6 +547,18 @@
       "desc": "الفصل الدراسي الأول 2026/2027"
     },
     {
+      "id": "pdfs-prep2-books-الدراسات-الاجتماعية-مصر-وعلاقتها-بآسيا-وأوروبا-كتاب-الطالب-تانية-إعدادي-ترم-أول-pdf",
+      "title": "الدراسات الاجتماعية - مصر وعلاقتها بآسيا وأوروبا - كتاب الطالب - تانية إعدادي ترم أول",
+      "stage": "prep2",
+      "section": "books",
+      "file": "pdfs/prep2/books/الدراسات الاجتماعية - مصر وعلاقتها بآسيا وأوروبا - كتاب الطالب - تانية إعدادي ترم أول.pdf",
+      "ref": null,
+      "pages": 106,
+      "size": 24503213,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
       "id": "pdfs-prep2-books-كتاب-الرياضيات-الثاني-الإعدادي-الترم-الأول-pdf",
       "title": "كتاب الرياضيات - الثاني الإعدادي - الترم الأول",
       "stage": "prep2",
@@ -605,6 +641,18 @@
       "size": 42046272,
       "date": "2026-12-05",
       "desc": "الفصل الدراسي الأول 2026/2027"
+    },
+    {
+      "id": "pdfs-prep2-notes-superior-series-لغة-إنجليزية-تانية-إعدادي-ترم-أول-عبد-العال-علي-pdf",
+      "title": "Superior Series - لغة إنجليزية - تانية إعدادي ترم أول - عبد العال علي",
+      "stage": "prep2",
+      "section": "notes",
+      "file": "pdfs/prep2/notes/Superior Series - لغة إنجليزية - تانية إعدادي ترم أول - عبد العال علي.pdf",
+      "ref": null,
+      "pages": 61,
+      "size": 5124504,
+      "date": "2026-12-05",
+      "desc": ""
     },
     {
       "id": "pdfs-prep2-notes-unit-one-staying-healthy-كلمات-إنجليزي-تانية-إعدادي-pdf",
