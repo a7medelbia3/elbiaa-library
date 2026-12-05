@@ -1,0 +1,124 @@
+{
+  "updated": "2026-12-05T00:45:00.000Z",
+  "count": 6,
+  "stages": [
+    {
+      "slug": "prep1",
+      "label": "الأول الإعدادي"
+    },
+    {
+      "slug": "prep2",
+      "label": "الثاني الإعدادي"
+    },
+    {
+      "slug": "prep3",
+      "label": "الثالث الإعدادي"
+    },
+    {
+      "slug": "sec1",
+      "label": "الأول الثانوي"
+    },
+    {
+      "slug": "sec2",
+      "label": "الثاني الثانوي"
+    },
+    {
+      "slug": "sec3",
+      "label": "الثالث الثانوي"
+    }
+  ],
+  "sections": [
+    {
+      "slug": "notes",
+      "label": "مذكرات"
+    },
+    {
+      "slug": "homework",
+      "label": "واجبات"
+    },
+    {
+      "slug": "summaries",
+      "label": "ملخصات"
+    },
+    {
+      "slug": "books",
+      "label": "كتب"
+    },
+    {
+      "slug": "exams",
+      "label": "امتحانات"
+    },
+    {
+      "slug": "reviews",
+      "label": "مراجعات"
+    }
+  ],
+  "books": [
+    {
+      "id": "pdfs-prep1-notes-مذكرة-النحو-والصرف-نموذج-تجريبي-pdf",
+      "title": "مذكرة النحو والصرف - نموذج تجريبي",
+      "stage": "prep1",
+      "section": "notes",
+      "file": "pdfs/prep1/notes/مذكرة النحو والصرف - نموذج تجريبي.pdf",
+      "pages": 3,
+      "size": 51432,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-prep2-homework-واجب-النحو-الوحدة-الأولى-نموذج-تجريبي-pdf",
+      "title": "واجب النحو - الوحدة الأولى - نموذج تجريبي",
+      "stage": "prep2",
+      "section": "homework",
+      "file": "pdfs/prep2/homework/واجب النحو - الوحدة الأولى - نموذج تجريبي.pdf",
+      "pages": 3,
+      "size": 49998,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-prep3-summaries-ملخص-قواعد-الإعراب-نموذج-تجريبي-pdf",
+      "title": "ملخص قواعد الإعراب - نموذج تجريبي",
+      "stage": "prep3",
+      "section": "summaries",
+      "file": "pdfs/prep3/summaries/ملخص قواعد الإعراب - نموذج تجريبي.pdf",
+      "pages": 3,
+      "size": 50891,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-sec1-books-كتاب-التدريبات-اللغوية-نموذج-تجريبي-pdf",
+      "title": "كتاب التدريبات اللغوية - نموذج تجريبي",
+      "stage": "sec1",
+      "section": "books",
+      "file": "pdfs/sec1/books/كتاب التدريبات اللغوية - نموذج تجريبي.pdf",
+      "pages": 3,
+      "size": 49822,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-sec2-exams-امتحان-تدريبي-في-البلاغة-نموذج-تجريبي-pdf",
+      "title": "امتحان تدريبي في البلاغة - نموذج تجريبي",
+      "stage": "sec2",
+      "section": "exams",
+      "file": "pdfs/sec2/exams/امتحان تدريبي في البلاغة - نموذج تجريبي.pdf",
+      "pages": 2,
+      "size": 44941,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-sec3-reviews-مراجعة-نهائية-في-الأدب-والنصوص-نموذج-تجريبي-pdf",
+      "title": "مراجعة نهائية في الأدب والنصوص - نموذج تجريبي",
+      "stage": "sec3",
+      "section": "reviews",
+      "file": "pdfs/sec3/reviews/مراجعة نهائية في الأدب والنصوص - نموذج تجريبي.pdf",
+      "pages": 3,
+      "size": 50859,
+      "date": "2026-12-05",
+      "desc": ""
+    }
+  ]
+}
