@@ -6,9 +6,21 @@ const CONFIG = {
   owner: 'a7medelbia3',
   repo: 'elbiaa-library',
   branch: 'main',
+  pdfBranch: 'pdfs-store',       // ملفات الـ PDF بتتخزن على فرع لوحده عشان الموقع يفضل صغير
+  inlineMax: 19 * 1048576,       // فوق كده jsDelivr بيرفض، فبنخدمه من githack
+  cdnBase: 'https://cdn.jsdelivr.net/gh/a7medelbia3/elbiaa-library@',
+  bigCdnBase: 'https://rawcdn.githack.com/a7medelbia3/elbiaa-library/',
   whatsapp: 'https://wa.me/201025238488',
   autoDiscover: true,          // استكشاف ملفات PDF المرفوعة في مجلد pdfs
   treeCacheMs: 10 * 60 * 1000  // مدة كاش قائمة الملفات
+};
+/* رابط ملف الـ PDF من الـ CDN: يفتح في المتصفح مباشرة حتى على الموبايل */
+const pdfUrl = (b) => {
+  const ref = b.ref || CONFIG.pdfBranch;
+  const base = (b.size && b.size > CONFIG.inlineMax)
+    ? CONFIG.bigCdnBase + ref + '/'
+    : CONFIG.cdnBase + ref + '/';
+  return base + encodeURI(b.file);
 };
 
 /* ---------- عدّاد الزيارات والتحميلات ----------
@@ -132,6 +144,7 @@ function normalize(b) {
     title: b.title || titleFromFile(b.file || ''),
     stage, section,
     file: b.file,
+    ref: b.ref || null,
     pages: b.pages || null,
     size: b.size || null,
     date: b.date || null,
@@ -149,7 +162,7 @@ async function fetchManifest() {
 async function fetchTree(force) {
   const cached = store.get('q_tree', null);
   if (!force && cached && cached.at && (Date.now() - cached.at) < CONFIG.treeCacheMs) return cached.books;
-  const url = `https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}/git/trees/${CONFIG.branch}?recursive=1`;
+  const url = `https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}/git/trees/${CONFIG.pdfBranch}?recursive=1`;
   const r = await fetch(url, { headers: { Accept: 'application/vnd.github+json' } });
   if (!r.ok) throw new Error('tree ' + r.status);
   const j = await r.json();
@@ -254,7 +267,7 @@ function renderStagebar() {
 
 function cardHTML(b) {
   const fav = isFav(b.id);
-  const url = new URL(b.file, document.baseURI).href;
+  const url = pdfUrl(b);
   const meta = [
     `<span class="card-stage">${esc(stageLabel(b.stage))}</span>`,
     b.size ? `<span class="dot"></span><span>${fmtSize(b.size)}</span>` : ''
@@ -387,7 +400,7 @@ function renderBook(id) {
   }
   addRecent(b.id);
   countBookView(b.id);
-  const url = new URL(b.file, document.baseURI).href;
+  const url = pdfUrl(b);
   const shareUrl = location.href;
   const tags = [
     `<span class="tag green">${esc(stageLabel(b.stage))}</span>`,
@@ -469,9 +482,9 @@ function openHowTo() {
     <p><a class="btn btn-primary" href="admin.html">افتح لوحة التحكم</a></p>
     <p>من لوحة التحكم تختار الصف والنوع وترفع الـ PDF، وتعدّل العنوان أو تحذف ملف — كل ده من المتصفح من غير جيت هاب.</p>
     <hr>
-    <p>ولو حبيت من جيت هاب مباشرة: المكتبة بتقرأ الملفات من مجلد <code>pdfs</code> في المستودع، وكل صف له مجلد وكل نوع له مجلد جواه:</p>
+    <p>ولو حبيت من جيت هاب مباشرة: ملفات الـ PDF بتتخزن على فرع لوحده اسمه <code>pdfs-store</code> (مش <code>main</code> — فرع main لملفات الموقع بس، ورفع PDF عليه بيكسّر نشر الموقع). كل صف له مجلد وكل نوع له مجلد جواه:</p>
     <ol>
-      <li>افتح المستودع على جيت هب → مجلد <code>pdfs</code> → مجلد الصف (مثال <code>sec1</code>).</li>
+      <li>افتح المستودع على جيت هب وبدّل لفرع <code>pdfs-store</code> → مجلد <code>pdfs</code> → مجلد الصف (مثال <code>sec1</code>).</li>
       <li>ادخل مجلد النوع (<code>notes</code> مذكرات، <code>books</code> كتب، <code>summaries</code> ملخصات، <code>exams</code> امتحانات) وارفع الـ PDF.</li>
       <li>اسم الملف هو اللي هيظهر كعنوان، فسمّيه زي ما تحب يظهر للطلبة.</li>
       <li>خلاص. الصفحة بتحدّث نفسها، ولو مش ظاهر اضغط زر التحديث في المكتبة.</li>

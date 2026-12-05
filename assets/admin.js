@@ -3,8 +3,19 @@
    ترفع الملفات وتعدّلها في المستودع مباشرة من المتصفح
    ========================================================= */
 
-export const REPO = { owner: 'a7medelbia3', repo: 'elbiaa-library', branch: 'main' };
+export const REPO = { owner: 'a7medelbia3', repo: 'elbiaa-library', branch: 'main', pdfBranch: 'pdfs-store' };
 const API = 'https://api.github.com';
+
+/* روابط الـ PDF: الملفات على فرع pdfs-store، وتتخدم من CDN بيفتح في المتصفح مباشرة.
+   نفس القاعدة في app.js — أي تعديل هنا لازم يتعدل هناك. */
+const CDN_INLINE_MAX = 19 * 1048576;
+export function pdfUrl(b) {
+  const ref = b.ref || REPO.pdfBranch;
+  const base = (b.size && b.size > CDN_INLINE_MAX)
+    ? 'https://rawcdn.githack.com/' + REPO.owner + '/' + REPO.repo + '/' + ref + '/'
+    : 'https://cdn.jsdelivr.net/gh/' + REPO.owner + '/' + REPO.repo + '@' + ref + '/';
+  return base + encodeURI(b.file);
+}
 
 /* ---------- عدّاد الزيارات (Abacus — نفس إعدادات app.js) ---------- */
 const STATS = { base: 'https://abacus.jasoncameron.dev', ns: 'a7medelbia3.github.io' };
@@ -136,6 +147,7 @@ export function buildIndex(pdfs, prevIndex, extraMeta = {}) {
       stage,
       section,
       file: p.path,
+      ref: prev.ref || meta.ref || null,
       pages: prev.pages != null ? prev.pages : (meta.pages != null ? meta.pages : null),
       size: p.size != null ? p.size : (prev.size != null ? prev.size : null),
       date: prev.date || meta.date || today,
@@ -206,12 +218,12 @@ export class GitHub {
     return this.call('GET', '');
   }
 
-  headSha() {
-    return this.call('GET', '/git/ref/heads/' + this.repo.branch + '?t=' + Date.now()).then(r => r.object.sha);
+  headSha(branch) {
+    return this.call('GET', '/git/ref/heads/' + (branch || this.repo.branch) + '?t=' + Date.now()).then(r => r.object.sha);
   }
 
-  tree() {
-    return this.call('GET', '/git/trees/' + this.repo.branch + '?recursive=1');
+  tree(branch) {
+    return this.call('GET', '/git/trees/' + (branch || this.repo.pdfBranch) + '?recursive=1');
   }
 
   async readText(path) {
@@ -235,7 +247,8 @@ export class GitHub {
     return this.call('POST', '/git/blobs', { content: toBase64(bytes), encoding: 'base64' });
   }
 
-  async commit({ message, adds = [], deletes = [] }) {
+  async commit({ message, adds = [], deletes = [], branch }) {
+    const ref = branch || this.repo.branch;
     const entries = [
       ...adds.map(a => ({ path: a.path, mode: '100644', type: 'blob', sha: a.blobSha })),
       ...deletes.map(p => ({ path: p, mode: '100644', type: 'blob', sha: null }))
@@ -244,11 +257,11 @@ export class GitHub {
     // جيت هاب أحيانًا بيرجّع نسخة قديمة من الفرع، فبنعيد المحاولة بدل ما الحفظ يفشل
     for (let attempt = 0; attempt < 4; attempt++) {
       try {
-        const parentSha = await this.headSha();
+        const parentSha = await this.headSha(ref);
         const parent = await this.call('GET', '/git/commits/' + parentSha);
         const tree = await this.call('POST', '/git/trees', { base_tree: parent.tree.sha, tree: entries });
         const commit = await this.call('POST', '/git/commits', { message, tree: tree.sha, parents: [parentSha] });
-        await this.call('PATCH', '/git/refs/heads/' + this.repo.branch, { sha: commit.sha, force: false });
+        await this.call('PATCH', '/git/refs/heads/' + ref, { sha: commit.sha, force: false });
         return commit;
       } catch (e) {
         lastErr = e;
@@ -308,15 +321,25 @@ export async function uploadPdfs(gh, items, { stage, section, onStep = () => {} 
     added.push({ path, size: it.bytes.length });
   }
 
+  onStep('بحفظ الملفات…');
+  const pdfCommit = await gh.commit({
+    message: `لوحة التحكم: إضافة ${items.length} ملف`,
+    adds,
+    branch: gh.repo.pdfBranch
+  });
+  // ثبّت نسخة الـ CDN على الكوميت ده عشان الملفات الجديدة تظهر فورًا
+  for (const a of added) {
+    (extraMeta[a.path] = extraMeta[a.path] || {}).ref = pdfCommit.sha;
+  }
+
   onStep('بحدّث فهرس المكتبة…');
   const nextIndex = buildIndex([...state.pdfs, ...added], state.index, extraMeta);
   const idxBlob = await gh.createBlob(indexBlobText(nextIndex));
-  adds.push({ path: 'library.json', blobSha: idxBlob.sha });
 
-  onStep('بحفظ التغييرات…');
+  onStep('بحفظ الفهرس…');
   const commit = await gh.commit({
-    message: `لوحة التحكم: إضافة ${items.length} ملف${items.length > 1 ? '' : ''}`,
-    adds
+    message: 'لوحة التحكم: تحديث الفهرس',
+    adds: [{ path: 'library.json', blobSha: idxBlob.sha }]
   });
   return { commit, index: nextIndex, added };
 }
@@ -346,11 +369,15 @@ export async function deleteFiles(gh, paths, { onStep = () => {} } = {}) {
   const remaining = state.pdfs.filter(p => !paths.includes(p.path));
   const nextIndex = buildIndex(remaining, state.index);
   onStep('بحذف الملفات…');
+  await gh.commit({
+    message: 'لوحة التحكم: حذف ' + paths.length + ' ملف',
+    deletes: paths,
+    branch: gh.repo.pdfBranch
+  });
   const idxBlob = await gh.createBlob(indexBlobText(nextIndex));
   const commit = await gh.commit({
-    message: 'لوحة التحكم: حذف ' + paths.length + ' ملف',
-    adds: [{ path: 'library.json', blobSha: idxBlob.sha }],
-    deletes: paths
+    message: 'لوحة التحكم: تحديث الفهرس',
+    adds: [{ path: 'library.json', blobSha: idxBlob.sha }]
   });
   return { commit, index: nextIndex };
 }
@@ -586,7 +613,7 @@ function boot() {
           </div>
         </div>
         <div class="factions">
-          <a class="mini2" href="${SITE}${encodeURI(b.file)}" target="_blank" rel="noopener" title="فتح الملف">فتح</a>
+          <a class="mini2" href="${pdfUrl(b)}" target="_blank" rel="noopener" title="فتح الملف">فتح</a>
           <button class="mini2" data-act="edit" data-file="${esc(b.file)}">تعديل</button>
           <button class="mini2 danger" data-act="del" data-file="${esc(b.file)}">حذف</button>
         </div>
