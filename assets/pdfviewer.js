@@ -281,6 +281,9 @@
     function toggleFull(on) {
       var isOn = root.classList.contains('pv-full');
       if (on === undefined) on = !isOn;
+      // main عنده stacking context تحت الهيدر، فبننقل العارض لـ body وقت ملء الشاشة
+      if (on && !S.ph) { S.ph = document.createComment('pv'); root.parentNode.insertBefore(S.ph, root); document.body.appendChild(root); }
+      else if (!on && S.ph) { S.ph.parentNode.insertBefore(root, S.ph); S.ph.parentNode.removeChild(S.ph); S.ph = null; }
       root.classList.toggle('pv-full', on);
       document.documentElement.classList.toggle('pv-lock', on);
       var b = bar.querySelector('[data-a=full]');
@@ -367,6 +370,7 @@
         if (S.io) S.io.disconnect();
         S.pages.forEach(unrender);
         document.documentElement.classList.remove('pv-lock');
+        if (S.ph && S.ph.parentNode) { S.ph.parentNode.removeChild(S.ph); } if (root.parentNode === document.body) document.body.removeChild(root);
         try { if (S.pdf) S.pdf.destroy(); } catch (e) {}
       }
     };
