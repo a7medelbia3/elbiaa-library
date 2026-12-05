@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T01:17:24.485Z",
-  "count": 8,
+  "updated": "2026-12-05T01:18:55.961Z",
+  "count": 7,
   "stages": [
     {
       "slug": "prep1",
@@ -54,17 +54,6 @@
     }
   ],
   "books": [
-    {
-      "id": "pdfs-prep1-notes-اختبار-لوحة-التحكم-pdf",
-      "title": "اختبار لوحة التحكم",
-      "stage": "prep1",
-      "section": "notes",
-      "file": "pdfs/prep1/notes/اختبار لوحة التحكم.pdf",
-      "pages": 3,
-      "size": 51432,
-      "date": "2026-12-05",
-      "desc": ""
-    },
     {
       "id": "pdfs-prep1-notes-مذكرة-النحو-والصرف-نموذج-تجريبي-pdf",
       "title": "مذكرة النحو والصرف - نموذج تجريبي",
