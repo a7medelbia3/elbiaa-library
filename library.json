@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T16:58:45.800827Z",
-  "count": 204,
+  "updated": "2026-12-05T16:59:46.398950Z",
+  "count": 208,
   "stages": [
     {
       "slug": "prep1",
@@ -54,6 +54,30 @@
     }
   ],
   "books": [
+    {
+      "id": "pdfs-prep1-books-english-as-a-second-language-prep-1-term-1-pdf",
+      "title": "English as a Second Language - Prep 1 - Term 1",
+      "stage": "prep1",
+      "section": "books",
+      "file": "pdfs/prep1/books/English as a Second Language - Prep 1 - Term 1.pdf",
+      "ref": null,
+      "pages": 57,
+      "size": 11930633,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-prep1-books-science-prep-1-term-1-english-pdf",
+      "title": "Science - Prep 1 - Term 1 (English)",
+      "stage": "prep1",
+      "section": "books",
+      "file": "pdfs/prep1/books/Science - Prep 1 - Term 1 (English).pdf",
+      "ref": null,
+      "pages": 102,
+      "size": 28121647,
+      "date": "2026-12-05",
+      "desc": ""
+    },
     {
       "id": "pdfs-prep1-books-الأضواء-كتاب-الشرح-الترم-الأول-2027-pdf",
       "title": "الأضواء - كتاب الشرح - الترم الأول 2027",
@@ -413,6 +437,18 @@
       "size": 2477385,
       "date": "2026-12-05",
       "desc": "الفصل الدراسي الأول 2026/2027"
+    },
+    {
+      "id": "pdfs-prep2-books-english-as-a-second-language-prep-2-term-1-pdf",
+      "title": "English as a Second Language - Prep 2 - Term 1",
+      "stage": "prep2",
+      "section": "books",
+      "file": "pdfs/prep2/books/English as a Second Language - Prep 2 - Term 1.pdf",
+      "ref": null,
+      "pages": 61,
+      "size": 20172799,
+      "date": "2026-12-05",
+      "desc": ""
     },
     {
       "id": "pdfs-prep2-books-الأضواء-كتاب-الشرح-الترم-الأول-2027-pdf",
@@ -1167,6 +1203,18 @@
       "ref": null,
       "pages": 172,
       "size": 5285372,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-sec1-books-english-as-a-second-language-secondary-1-term-1-pdf",
+      "title": "English as a Second Language - Secondary 1 - Term 1",
+      "stage": "sec1",
+      "section": "books",
+      "file": "pdfs/sec1/books/English as a Second Language - Secondary 1 - Term 1.pdf",
+      "ref": null,
+      "pages": 51,
+      "size": 3802941,
       "date": "2026-12-05",
       "desc": ""
     },
