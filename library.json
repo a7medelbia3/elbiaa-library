@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T22:04:20.967412Z",
-  "count": 366,
+  "updated": "2026-12-05T22:08:41.843891Z",
+  "count": 369,
   "stages": [
     {
       "slug": "prep1",
@@ -161,6 +161,18 @@
       "size": 8507827,
       "date": "2026-12-05",
       "desc": "الفصل الدراسي الثاني"
+    },
+    {
+      "id": "pdfs-prep1-books-كتاب-اللغة-العربية-الأول-الإعدادي-الفصل-الدراسي-الثاني-2026-pdf",
+      "title": "كتاب اللغة العربية - الأول الإعدادي - الفصل الدراسي الثاني 2026",
+      "stage": "prep1",
+      "section": "books",
+      "file": "pdfs/prep1/books/كتاب اللغة العربية - الأول الإعدادي - الفصل الدراسي الثاني 2026.pdf",
+      "ref": null,
+      "pages": 152,
+      "size": 8096867,
+      "date": "2026-12-06",
+      "desc": ""
     },
     {
       "id": "pdfs-prep1-exams-إجابات-نماذج-اختبارات-الأضواء-دراسات-اجتماعية-أولى-إعدادي-ترم-ثاني-pdf",
@@ -1351,6 +1363,18 @@
       "desc": ""
     },
     {
+      "id": "pdfs-prep3-books-english-preparatory-year-three-term-2-2026-student-book-pdf",
+      "title": "English - Preparatory Year Three - Term 2 2026 - Student Book",
+      "stage": "prep3",
+      "section": "books",
+      "file": "pdfs/prep3/books/English - Preparatory Year Three - Term 2 2026 - Student Book.pdf",
+      "ref": null,
+      "pages": 112,
+      "size": 7076473,
+      "date": "2026-12-06",
+      "desc": ""
+    },
+    {
       "id": "pdfs-prep3-books-كتاب-الرياضيات-الثالث-الإعدادي-2026-2027-pdf",
       "title": "كتاب الرياضيات - الثالث الإعدادي 2026-2027",
       "stage": "prep3",
@@ -2163,6 +2187,18 @@
       "ref": null,
       "pages": 150,
       "size": 17622311,
+      "date": "2026-12-06",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-sec1-books-كتاب-العلوم-المتكاملة-الأول-الثانوي-الفصل-الدراسي-الثاني-2026-pdf",
+      "title": "كتاب العلوم المتكاملة - الأول الثانوي - الفصل الدراسي الثاني 2026",
+      "stage": "sec1",
+      "section": "books",
+      "file": "pdfs/sec1/books/كتاب العلوم المتكاملة - الأول الثانوي - الفصل الدراسي الثاني 2026.pdf",
+      "ref": null,
+      "pages": 94,
+      "size": 8236339,
       "date": "2026-12-06",
       "desc": ""
     },
