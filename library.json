@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T19:28:01.083697Z",
-  "count": 256,
+  "updated": "2026-12-05T19:55:10.178859Z",
+  "count": 259,
   "stages": [
     {
       "slug": "prep1",
@@ -2251,6 +2251,18 @@
       "desc": "الفصل الدراسي الأول 2026/2027"
     },
     {
+      "id": "pdfs-sec2-notes-life-series-unit-1-when-we-learn-إنجليزي-تانية-ثانوي-ترم-أول-pdf",
+      "title": "Life Series - Unit 1 When We Learn - إنجليزي تانية ثانوي ترم أول",
+      "stage": "sec2",
+      "section": "notes",
+      "file": "pdfs/sec2/notes/Life Series - Unit 1 When We Learn - إنجليزي تانية ثانوي ترم أول.pdf",
+      "ref": null,
+      "pages": 39,
+      "size": 1808644,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
       "id": "pdfs-sec2-notes-professional-مذكرة-إنجليزي-تانية-ثانوي-ترم-أول-pdf",
       "title": "Professional - مذكرة إنجليزي - تانية ثانوي ترم أول",
       "stage": "sec2",
@@ -2259,6 +2271,18 @@
       "ref": null,
       "pages": 44,
       "size": 669963,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-sec2-notes-the-challenge-في-الجغرافيا-تانية-ثانوي-ترم-أول-pdf",
+      "title": "The Challenge في الجغرافيا - تانية ثانوي ترم أول",
+      "stage": "sec2",
+      "section": "notes",
+      "file": "pdfs/sec2/notes/The Challenge في الجغرافيا - تانية ثانوي ترم أول.pdf",
+      "ref": null,
+      "pages": 52,
+      "size": 10974977,
       "date": "2026-12-05",
       "desc": ""
     },
@@ -3065,6 +3089,18 @@
       "size": 81602302,
       "date": "2026-12-05",
       "desc": "الفصل الدراسي الثاني 2025/2026"
+    },
+    {
+      "id": "pdfs-sec3-reviews-مراجعة-الترم-الأول-vocabulary-and-structure-تالتة-ثانوي-مستر-جلال-pdf",
+      "title": "مراجعة الترم الأول Vocabulary and Structure - تالتة ثانوي - مستر جلال",
+      "stage": "sec3",
+      "section": "reviews",
+      "file": "pdfs/sec3/reviews/مراجعة الترم الأول Vocabulary and Structure - تالتة ثانوي - مستر جلال.pdf",
+      "ref": null,
+      "pages": 10,
+      "size": 6293519,
+      "date": "2026-12-05",
+      "desc": ""
     },
     {
       "id": "pdfs-sec3-reviews-مراجعة-شهر-أكتوبر-اللغة-العربية-الصف-الثالث-الثانوي-2027-pdf",
