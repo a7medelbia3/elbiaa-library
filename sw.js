@@ -1,5 +1,5 @@
 const CACHE = 'qaisser-v8';
-const SHELL = ['./', './index.html', './assets/style.css', './assets/app.js', './manifest.webmanifest', './icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
+const SHELL = ['./', './index.html', './assets/style.css', './assets/app.js', './manifest.webmanifest', './icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './assets/pdfviewer.js'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -32,8 +32,16 @@ self.addEventListener('fetch', (e) => {
     }).catch(() => caches.match('./index.html')));
     return;
   }
-  e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => {
+  // مكتبة PDF.js ثابتة: من الكاش أول. باقي ملفات الموقع: من الشبكة أول عشان التحديثات تبان، والكاش للأوفلاين
+  if (/\/vendor\//.test(url.pathname)) {
+    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => {
+      if (r.ok) caches.open(CACHE).then(c => c.put(req, r.clone()));
+      return r;
+    })));
+    return;
+  }
+  e.respondWith(fetch(req).then(r => {
     if (r.ok) caches.open(CACHE).then(c => c.put(req, r.clone()));
     return r;
-  })));
+  }).catch(() => caches.match(req)));
 });

@@ -44,37 +44,6 @@ button{font-family:inherit}
 .skip{position:absolute; inset-inline-start:-9999px; top:8px; background:var(--green); color:#fff; padding:8px 14px; border-radius:8px; z-index:99}
 .skip:focus{inset-inline-start:8px}
 
-/* ---------- app download banner ---------- */
-.apk-banner{
-  display:none; align-items:center; gap:14px;
-  max-width:var(--max); margin:16px auto 0; padding:14px 16px;
-  background:linear-gradient(135deg, var(--green), var(--green-2));
-  color:#FFF9EC; border-radius:var(--radius); box-shadow:var(--shadow);
-  border:1px solid color-mix(in srgb, var(--green) 55%, #000);
-}
-html.apk-available .apk-banner{display:flex}
-.apk-banner .apk-ic{
-  width:42px; height:42px; flex:0 0 auto; display:grid; place-items:center;
-  background:rgba(255,255,255,.15); border-radius:13px;
-}
-.apk-banner .apk-ic svg{
-  width:23px; height:23px; fill:none; stroke:currentColor;
-  stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;
-}
-.apk-banner .apk-txt{display:flex; flex-direction:column; gap:2px; flex:1 1 auto; min-width:0}
-.apk-banner .apk-title{font-weight:800; font-size:16.5px; line-height:1.35}
-.apk-banner .apk-sub{font-size:13px; color:rgba(255,249,236,.84); line-height:1.5}
-.apk-banner .apk-cta{
-  flex:0 0 auto; background:#FFF9EC; color:var(--green); font-weight:800;
-  padding:10px 18px; border-radius:12px; font-size:14px; white-space:nowrap;
-}
-.apk-banner:hover .apk-cta{background:#fff}
-@media (max-width:640px){
-  .apk-banner{margin:12px 12px 0; padding:12px; gap:10px; flex-wrap:wrap}
-  .apk-banner .apk-sub{display:none}
-  .apk-banner .apk-cta{width:100%; text-align:center; padding:11px 14px}
-}
-
 /* ---------- header ---------- */
 .topbar{
   position:sticky; top:0; z-index:40;
@@ -396,3 +365,37 @@ select.control{cursor:pointer; font-family:inherit; font-weight:700; color:var(-
   .viewer{height:70vh}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+
+/* ---------- عارض PDF داخل الصفحة ---------- */
+.pv-root{display:block}
+.pv{display:flex; flex-direction:column; height:min(80vh,900px); background:var(--bg-soft)}
+.pv-bar{
+  display:flex; align-items:center; gap:4px; padding:6px 8px; background:var(--surface-2);
+  border-bottom:1px solid var(--line); flex:0 0 auto; flex-wrap:nowrap; overflow-x:auto;
+}
+.pv-gap{flex:1; min-width:4px}
+.pv-b{
+  display:grid; place-items:center; min-width:38px; height:38px; padding:0 8px; cursor:pointer;
+  background:var(--surface); border:1px solid var(--line); border-radius:10px; color:var(--ink-2);
+  font:inherit; font-size:13px; text-decoration:none; flex:0 0 auto; -webkit-tap-highlight-color:transparent;
+}
+.pv-b:hover,.pv-b:active{background:var(--surface-2); color:var(--ink); border-color:var(--gold)}
+.pv-b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pv-zoom{min-width:54px; font-weight:700}
+.pv-dl{background:var(--green); color:#fff; border-color:var(--green)}
+.pv-dl:hover{background:var(--green-2); color:#fff}
+.pv-count{display:flex; align-items:center; gap:4px; padding:0 4px; font-size:14px; color:var(--ink-2); flex:0 0 auto}
+.pv-input{width:44px; height:34px; text-align:center; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); font:inherit; font-size:14px}
+.pv-scroll{flex:1 1 auto; overflow:auto; -webkit-overflow-scrolling:touch; touch-action:pan-x pan-y; padding:8px; position:relative; outline:none; overscroll-behavior:contain}
+.pv-pages{display:flex; flex-direction:column; align-items:center; gap:10px; margin:0 auto; transform-origin:top center; min-width:min-content}
+.pv-page{position:relative; background:#fff; box-shadow:0 1px 6px rgba(0,0,0,.18); flex:0 0 auto; overflow:hidden}
+.pv-page canvas{display:block}
+.pv-num{position:absolute; top:6px; inset-inline-start:8px; font-size:11px; color:#9aa; pointer-events:none}
+.pv-done .pv-num{display:none}
+.pv-status{display:flex; flex-direction:column; align-items:center; gap:10px; padding:40px 16px; color:var(--ink-3); text-align:center; font-size:14px}
+.pv-spin{width:30px; height:30px; border:3px solid var(--line); border-top-color:var(--green); border-radius:50%; animation:pvspin .8s linear infinite}
+@keyframes pvspin{to{transform:rotate(360deg)}}
+.pv-err .msg,.pv-err{color:var(--ink-2)}
+.pv.pv-full{position:fixed; inset:0; height:auto; z-index:200; background:var(--bg-soft)}
+html.pv-lock,html.pv-lock body{overflow:hidden}
+@media (max-width:640px){ .pv{height:78vh} .pv-b{min-width:36px;height:36px;padding:0 6px} }

@@ -426,9 +426,9 @@ function renderBook(id) {
         <span>عرض الملف</span><span class="spacer"></span>
         <span>${b.pages ? b.pages + ' صفحة · ' : ''}${fmtSize(b.size)}</span>
       </div>
-      <iframe class="viewer" src="${url}#view=FitH&toolbar=1&navpanes=0" title="${esc(b.title)}" loading="lazy"></iframe>
-      <div class="viewer-note">لو الملف مش ظاهر جوه الصفحة (زي على الآيفون)، اضغط «فتح في نافذة» أو «تحميل الملف».</div>
+      <div id="pv-root" class="pv-root" dir="rtl"></div>
     </div>`;
+  mountViewer(b, url);
   const cl = $('#copy-link');
   if (cl) cl.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(shareUrl); toast('تم نسخ الرابط'); }
@@ -544,7 +544,25 @@ function refreshLibrary() {
 }
 
 /* ---------- routing ---------- */
+/* عارض الـ PDF داخل الصفحة (assets/pdfviewer.js بيتحمّل أول ما حد يفتح ملف) */
+let pvScript = null;
+function mountViewer(b, url) {
+  const root = $('#pv-root');
+  if (!root) return;
+  const go = () => { window._pv = window.QViewer.mount(root, { url, size: b.size, title: b.title, downloadHref: url, dlId: b.id }); };
+  if (window.QViewer) return go();
+  if (!pvScript) pvScript = new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = 'assets/pdfviewer.js'; s.onload = res; s.onerror = () => { pvScript = null; rej(); };
+    document.head.appendChild(s);
+  });
+  pvScript.then(() => { if (document.body.contains(root) && !window._pv) go(); }).catch(() => {
+    root.innerHTML = '<div class="viewer-note">تعذّر تحميل العارض. <a href="' + url + '" target="_blank" rel="noopener">افتح الملف</a> أو <a href="' + url + '" download>حمّله</a>.</div>';
+  });
+}
+
 function route() {
+  if (window._pv) { try { window._pv.destroy(); } catch (e) {} window._pv = null; }
   const h = location.hash.replace(/^#\/?/, '');
   const parts = h.split('/').filter(Boolean);
   if (parts[0] === 'book' && parts[1]) renderBook(decodeURIComponent(parts.slice(1).join('/')));
