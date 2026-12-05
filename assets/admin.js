@@ -151,6 +151,7 @@ export class GitHub {
   async call(method, path, body) {
     const res = await fetch(this.base(path), {
       method,
+      cache: 'no-store',
       headers: {
         Authorization: 'Bearer ' + this.token,
         Accept: 'application/vnd.github+json',
@@ -176,7 +177,7 @@ export class GitHub {
   }
 
   headSha() {
-    return this.call('GET', '/git/ref/heads/' + this.repo.branch).then(r => r.object.sha);
+    return this.call('GET', '/git/ref/heads/' + this.repo.branch + '?t=' + Date.now()).then(r => r.object.sha);
   }
 
   tree() {
@@ -185,7 +186,7 @@ export class GitHub {
 
   async readText(path) {
     try {
-      const j = await this.call('GET', '/contents/' + encodeURI(path) + '?ref=' + this.repo.branch);
+      const j = await this.call('GET', '/contents/' + encodeURI(path) + '?ref=' + this.repo.branch + '&t=' + Date.now());
       if (!j || !j.content) return null;
       return fromBase64(j.content);
     } catch (e) {
@@ -205,16 +206,28 @@ export class GitHub {
   }
 
   async commit({ message, adds = [], deletes = [] }) {
-    const parentSha = await this.headSha();
-    const parent = await this.call('GET', '/git/commits/' + parentSha);
     const entries = [
       ...adds.map(a => ({ path: a.path, mode: '100644', type: 'blob', sha: a.blobSha })),
       ...deletes.map(p => ({ path: p, mode: '100644', type: 'blob', sha: null }))
     ];
-    const tree = await this.call('POST', '/git/trees', { base_tree: parent.tree.sha, tree: entries });
-    const commit = await this.call('POST', '/git/commits', { message, tree: tree.sha, parents: [parentSha] });
-    await this.call('PATCH', '/git/refs/heads/' + this.repo.branch, { sha: commit.sha, force: false });
-    return commit;
+    let lastErr = null;
+    // جيت هاب أحيانًا بيرجّع نسخة قديمة من الفرع، فبنعيد المحاولة بدل ما الحفظ يفشل
+    for (let attempt = 0; attempt < 4; attempt++) {
+      try {
+        const parentSha = await this.headSha();
+        const parent = await this.call('GET', '/git/commits/' + parentSha);
+        const tree = await this.call('POST', '/git/trees', { base_tree: parent.tree.sha, tree: entries });
+        const commit = await this.call('POST', '/git/commits', { message, tree: tree.sha, parents: [parentSha] });
+        await this.call('PATCH', '/git/refs/heads/' + this.repo.branch, { sha: commit.sha, force: false });
+        return commit;
+      } catch (e) {
+        lastErr = e;
+        const txt = String((e && e.message) || '') + ' ' + String((e && e.status) || '');
+        if (!/fast forward|conflict|422|409/i.test(txt)) throw e;
+        await new Promise(r => setTimeout(r, 500 * (attempt + 1)));
+      }
+    }
+    throw lastErr || new Error('تعذر الحفظ');
   }
 }
 
@@ -511,7 +524,7 @@ function boot() {
       toast('تم حفظ التعديل');
       applyIndex(res.index);
     } catch (e) {
-      $('#edit-err').textContent = e.status === 401 ? 'انتهت صلاحية المفتاح.' : ('مش قادر أحفظ: ' + e.message);
+      $('#edit-err').textContent = e.status === 401 ? 'انتهت صلاحية المفتاح.' : ('مش قادر أحفظ: ' + e.message + ' — جرّب تحفظ تاني.');
     } finally {
       $('#edit-save').disabled = false;
     }
