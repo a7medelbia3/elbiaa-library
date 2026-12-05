@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T14:25:32.609809Z",
-  "count": 146,
+  "updated": "2026-12-05T14:27:03.933071Z",
+  "count": 150,
   "stages": [
     {
       "slug": "prep1",
@@ -173,6 +173,18 @@
       "size": 32000594,
       "date": "2026-12-05",
       "desc": "الفصل الدراسي الأول 2026/2027"
+    },
+    {
+      "id": "pdfs-prep1-notes-مذكرة-الجرامر-إنجليزي-أولى-إعدادي-2027-pdf",
+      "title": "مذكرة الجرامر إنجليزي - أولى إعدادي 2027",
+      "stage": "prep1",
+      "section": "notes",
+      "file": "pdfs/prep1/notes/مذكرة الجرامر إنجليزي - أولى إعدادي 2027.pdf",
+      "ref": null,
+      "pages": null,
+      "size": 932155,
+      "date": "2026-12-05",
+      "desc": ""
     },
     {
       "id": "pdfs-prep1-notes-مذكرة-اللغة-العربية-oms-الترم-الأول-2027-pdf",
@@ -439,6 +451,18 @@
       "desc": "الفصل الدراسي الأول 2026/2027"
     },
     {
+      "id": "pdfs-prep2-notes-unit-one-staying-healthy-كلمات-إنجليزي-تانية-إعدادي-pdf",
+      "title": "Unit One Staying Healthy - كلمات إنجليزي تانية إعدادي",
+      "stage": "prep2",
+      "section": "notes",
+      "file": "pdfs/prep2/notes/Unit One Staying Healthy - كلمات إنجليزي تانية إعدادي.pdf",
+      "ref": null,
+      "pages": null,
+      "size": 4402732,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
       "id": "pdfs-prep2-notes-النوابغ-أ-عبدالله-إسماعيل-نصوص-الاستماع-الترم-الثاني-2026-pdf",
       "title": "النوابغ - أ. عبدالله إسماعيل - نصوص الاستماع - الترم الثاني 2026",
       "stage": "prep2",
@@ -689,6 +713,18 @@
       "size": 41104272,
       "date": "2026-12-05",
       "desc": "الفصل الدراسي الأول 2026/2027"
+    },
+    {
+      "id": "pdfs-prep3-notes-superior-series-english-abdellbary-ali-تالتة-إعدادي-ت1-2027-pdf",
+      "title": "Superior Series English - Abdellbary Ali - تالتة إعدادي ت1 2027",
+      "stage": "prep3",
+      "section": "notes",
+      "file": "pdfs/prep3/notes/Superior Series English - Abdellbary Ali - تالتة إعدادي ت1 2027.pdf",
+      "ref": null,
+      "pages": null,
+      "size": 21747685,
+      "date": "2026-12-05",
+      "desc": ""
     },
     {
       "id": "pdfs-prep3-notes-المذكرة-الشاملة-في-اللغة-العربية-أ-سعد-عبد-الغفار-الصف-الثالث-الإعدادي-الترم-الثاني-2026-pdf",
@@ -953,6 +989,18 @@
       "size": 1140573,
       "date": "2026-12-05",
       "desc": "الفصل الدراسي الأول 2026/2027"
+    },
+    {
+      "id": "pdfs-sec1-notes-geel-2000-language-schools-english-أولى-ثانوي-ت1-pdf",
+      "title": "Geel 2000 Language Schools English - أولى ثانوي ت1",
+      "stage": "sec1",
+      "section": "notes",
+      "file": "pdfs/sec1/notes/Geel 2000 Language Schools English - أولى ثانوي ت1.pdf",
+      "ref": null,
+      "pages": null,
+      "size": 8196917,
+      "date": "2026-12-05",
+      "desc": ""
     },
     {
       "id": "pdfs-sec1-notes-الجبر-طلال-محمد-أحمد-أولى-ثانوي-ت1-pdf",
