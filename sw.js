@@ -1,4 +1,4 @@
-const CACHE = 'qaisser-v7';
+const CACHE = 'qaisser-v8';
 const SHELL = ['./', './index.html', './assets/style.css', './assets/app.js', './manifest.webmanifest', './icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
