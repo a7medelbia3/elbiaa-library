@@ -6,6 +6,36 @@
 export const REPO = { owner: 'a7medelbia3', repo: 'elbiaa-library', branch: 'main' };
 const API = 'https://api.github.com';
 
+/* ---------- عدّاد الزيارات (Abacus — نفس إعدادات app.js) ---------- */
+const STATS = { base: 'https://abacus.jasoncameron.dev', ns: 'a7medelbia3.github.io' };
+/* نفس دالة التجزئة في app.js — أي تعديل هنا لازم يتعدل هناك */
+function statKey(id) {
+  let h1 = 0x811c9dc5, h2 = 0x9e3779b1;
+  const s = String(id);
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 0x01000193);
+    h2 = (Math.imul(h2, 33) ^ c) >>> 0;
+  }
+  return (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
+}
+const dayStamp = () => {
+  const d = new Date(), p = (n) => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+};
+async function statGet(key) {
+  const r = await fetch(STATS.base + '/get/' + STATS.ns + '/' + key, { cache: 'no-store' });
+  if (r.status === 404) return 0;
+  if (!r.ok) {
+    const e = new Error('عداد ' + r.status);
+    e.status = r.status;
+    e.retryAfter = Number(r.headers.get('Retry-After')) || 1200;
+    throw e;
+  }
+  const j = await r.json();
+  return Number(j.value) || 0;
+}
+
 export const STAGES = [
   { slug: 'prep1', label: 'الأول الإعدادي' },
   { slug: 'prep2', label: 'الثاني الإعدادي' },
@@ -429,6 +459,7 @@ function boot() {
       state.books = books;
       renderFiles();
       renderStats();
+      loadVisitStats();
     } catch (e) {
       if (e.status === 401) { showLogin('انتهت صلاحية المفتاح. دخّل مفتاح جديد.'); return; }
       $('#files').innerHTML = '<div class="skel bad">مش قادر أجيب الملفات: ' + esc(e.message) + '</div>';
@@ -450,6 +481,76 @@ function boot() {
       <div class="stat"><b>${n}</b><span>ملف في المكتبة</span></div>
       <div class="stat"><b>${stages}</b><span>صف فيه ملفات</span></div>
       <div class="stat"><b>${last ? esc(fmtDate(last)) : '—'}</b><span>آخر إضافة</span></div>`;
+  }
+
+  /* ---- إحصائيات الزيارات ---- */
+  async function loadVisitStats() {
+    const box = $('#visit-stats');
+    if (!box) return;
+    try {
+      const [all, today, views, dls] = await Promise.all([
+        statGet('visits'), statGet('visits-' + dayStamp()), statGet('views'), statGet('downloads')
+      ]);
+      box.hidden = false;
+      box.innerHTML = `
+        <div class="stat"><b>${all}</b><span>زيارة للموقع (الإجمالي)</span></div>
+        <div class="stat"><b>${today}</b><span>زيارة النهارده</span></div>
+        <div class="stat"><b>${views}</b><span>مرة فتح ملف</span></div>
+        <div class="stat"><b>${dls}</b><span>مرة تحميل</span></div>`;
+    } catch (e) {
+      box.hidden = false;
+      box.innerHTML = `<div class="stat" style="grid-column:1/-1"><b>—</b><span>عدّاد الزيارات مش متاح دلوقتي، اضغط تحديث بعد شوية</span></div>`;
+    }
+  }
+
+  async function loadFileStats() {
+    const btn = $('#load-file-stats'), status = $('#file-stats-status'), out = $('#file-stats');
+    if (!btn || btn.disabled) return;
+    btn.disabled = true;
+    const queue = state.books.slice();
+    const total = queue.length;
+    const rows = [];
+    let done = 0;
+    status.textContent = total ? `بحمّل الإحصائيات… 0/${total}` : 'المكتبة فاضية.';
+    async function worker() {
+      while (queue.length) {
+        const b = queue.shift();
+        let tries = 0, v = 0, d = 0, ok = false;
+        while (tries < 4 && !ok) {
+          try {
+            v = await statGet('v-' + statKey(b.id));
+            d = await statGet('d-' + statKey(b.id));
+            ok = true;
+          } catch (e) {
+            tries++;
+            await new Promise(r => setTimeout(r, (e.retryAfter || 1200) + 500 * tries));
+          }
+        }
+        if (ok) rows.push({ title: b.title, stage: b.stage, v, d });
+        done++;
+        status.textContent = `بحمّل الإحصائيات… ${done}/${total}`;
+      }
+    }
+    await Promise.all(Array.from({ length: 4 }, worker));
+    rows.sort((x, y) => (y.v - x.v) || (y.d - x.d));
+    const shown = rows.filter(r => r.v || r.d);
+    const tv = rows.reduce((s, r) => s + r.v, 0), td = rows.reduce((s, r) => s + r.d, 0);
+    out.innerHTML = shown.length ? `
+      <div class="frow fstats-head">
+        <div class="fmain"><b>الملف</b></div>
+        <div class="fstats-nums"><span>فتح</span><span>تحميل</span></div>
+      </div>` + shown.map(r => `
+      <div class="frow">
+        <div class="fmain">
+          <div class="ftitle">${esc(r.title)}</div>
+          <div class="fmeta"><span class="tag st">${esc(stageLabel(r.stage))}</span></div>
+        </div>
+        <div class="fstats-nums"><b>${r.v}</b><b>${r.d}</b></div>
+      </div>`).join('') + `<p class="tiny">الإجمالي: ${tv} فتح · ${td} تحميل.</p>`
+      : `<div class="empty">لسه مفيش أي فتح أو تحميل متسجّل.</div>`;
+    status.textContent = '';
+    btn.textContent = 'تحديث الإحصائيات';
+    btn.disabled = false;
   }
 
   function filtered() {
@@ -640,6 +741,8 @@ function boot() {
     drop.addEventListener('drop', (e) => addFiles(e.dataTransfer.files));
 
     $('#do-upload').addEventListener('click', doUpload);
+    const lfs = $('#load-file-stats');
+    if (lfs) lfs.addEventListener('click', loadFileStats);
     $('#q').addEventListener('input', (e) => { state.q = e.target.value; renderFiles(); });
     $('#stage-filter').addEventListener('change', (e) => { state.stage = e.target.value; renderFiles(); });
 

@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zain:wght@300;400;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/admin.css?v=4">
+<link rel="stylesheet" href="assets/admin.css?v=5">
 </head>
 <body class="adm">
 
@@ -58,6 +58,17 @@
   <!-- ===== اللوحة ===== -->
   <section id="view-app" hidden>
     <div class="stats" id="stats"></div>
+    <div class="stats" id="visit-stats" hidden></div>
+
+    <div class="acard">
+      <div class="list-head">
+        <h2 class="card-h">إحصائيات الملفات</h2>
+      </div>
+      <p class="muted small">شوف كل ملف اتفتح واتحمّل قد إيه من الزوار. العدّاد بيسجّل من وقت إضافته للموقع بس، مش قبل كده.</p>
+      <button class="btn btn-soft" id="load-file-stats" type="button">عرض إحصائيات كل ملف</button>
+      <p class="up-status" id="file-stats-status" role="status"></p>
+      <div id="file-stats"></div>
+    </div>
 
     <div class="acard">
       <h2 class="card-h">ارفع ملفات جديدة</h2>
@@ -132,6 +143,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script type="module" src="assets/admin.js?v=7"></script>
+<script type="module" src="assets/admin.js?v=8"></script>
 </body>
 </html>

@@ -11,6 +11,60 @@ const CONFIG = {
   treeCacheMs: 10 * 60 * 1000  // مدة كاش قائمة الملفات
 };
 
+/* ---------- عدّاد الزيارات والتحميلات ----------
+   Abacus (abacus.jasoncameron.dev): خدمة عدّ مجانية، من غير حساب ولا تسجيل.
+   بيسجّل رقم بس — مفيش أي بيانات شخصية عن الزائر. */
+const STATS = { base: 'https://abacus.jasoncameron.dev', ns: 'a7medelbia3.github.io' };
+/* مفتاح ثابت لكل ملف — نفس دالة التجزئة موجودة في admin.js، أي تعديل هنا لازم يتعدل هناك */
+function statKey(id) {
+  let h1 = 0x811c9dc5, h2 = 0x9e3779b1;
+  const s = String(id);
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 0x01000193);
+    h2 = (Math.imul(h2, 33) ^ c) >>> 0;
+  }
+  return (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
+}
+function statHit(key) {
+  try { fetch(STATS.base + '/hit/' + STATS.ns + '/' + key, { cache: 'no-store', keepalive: true }).catch(() => {}); } catch (e) {}
+}
+const dayStamp = () => {
+  const d = new Date(), p = (n) => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+};
+/* زيارة واحدة لكل جلسة متصفح + زيارة يومية واحدة لكل جهاز */
+function countVisit() {
+  try {
+    if (!sessionStorage.getItem('q_vs')) {
+      sessionStorage.setItem('q_vs', '1');
+      statHit('visits');
+    }
+    const dk = 'visits-' + dayStamp();
+    if (localStorage.getItem('q_vd') !== dk) {
+      localStorage.setItem('q_vd', dk);
+      statHit(dk);
+    }
+  } catch (e) {}
+}
+/* فتح صفحة ملف: مرة واحدة لكل ملف في الجلسة */
+function countBookView(id) {
+  try {
+    const k = 'q_bv_' + id;
+    if (sessionStorage.getItem(k)) return;
+    sessionStorage.setItem(k, '1');
+    statHit('views');
+    statHit('v-' + statKey(id));
+  } catch (e) {}
+}
+/* كل ضغطة تحميل بتتعد */
+function countDownload(id) {
+  try {
+    statHit('downloads');
+    statHit('d-' + statKey(id));
+  } catch (e) {}
+}
+
 const STAGE_LABELS = {
   prep1: 'الأول الإعدادي', prep2: 'الثاني الإعدادي', prep3: 'الثالث الإعدادي',
   sec1: 'الأول الثانوي', sec2: 'الثاني الثانوي', sec3: 'الثالث الثانوي',
@@ -215,7 +269,7 @@ function cardHTML(b) {
       <div class="card-txt"><div class="card-meta">${meta}</div></div>
       <div class="card-actions">
         <a class="btn btn-primary btn-sm" href="#/book/${encodeURIComponent(b.id)}">عرض</a>
-        <a class="mini" href="${url}" download title="تحميل" aria-label="تحميل ${esc(b.title)}"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg></a>
+        <a class="mini" data-dl="${esc(b.id)}" href="${url}" download title="تحميل" aria-label="تحميل ${esc(b.title)}"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg></a>
         <button class="mini fav" data-id="${esc(b.id)}" aria-pressed="${fav}" title="أضف للمفضلة" aria-label="أضف للمفضلة"><svg viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.3 5.9.9-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.8l5.9-.9L12 3.6Z"/></svg></button>
       </div>
     </div>
@@ -332,6 +386,7 @@ function renderBook(id) {
     return;
   }
   addRecent(b.id);
+  countBookView(b.id);
   const url = new URL(b.file, document.baseURI).href;
   const shareUrl = location.href;
   const tags = [
@@ -353,7 +408,7 @@ function renderBook(id) {
         <div class="book-tags">${tags}</div>
         ${b.desc ? `<p class="book-desc">${esc(b.desc)}</p>` : ''}
         <div class="book-actions">
-          <a class="btn btn-primary" href="${url}" download><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg> تحميل الملف</a>
+          <a class="btn btn-primary" data-dl="${esc(b.id)}" href="${url}" download><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg> تحميل الملف</a>
           <a class="btn btn-ghost" href="${url}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M9 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-4"/></svg> فتح في نافذة</a>
           <button class="btn btn-soft" id="copy-link"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H5.5A2.5 2.5 0 0 0 3 5.5v7A2.5 2.5 0 0 0 5.5 15"/></svg> نسخ الرابط</button>
           <a class="btn btn-ghost" href="https://wa.me/?text=${encodeURIComponent(b.title + ' — ' + shareUrl)}" target="_blank" rel="noopener">مشاركة واتساب</a>
@@ -462,6 +517,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === '/' && document.activeElement !== s) { e.preventDefault(); s.focus(); }
     if (e.key === 'Escape' && document.activeElement === s) { s.value = ''; state.q = ''; renderHome(); }
   });
+  countVisit();
+  document.addEventListener('click', (e) => {
+    const a = e.target && e.target.closest ? e.target.closest('a[data-dl]') : null;
+    if (a) countDownload(a.getAttribute('data-dl'));
+  }, true);
   const syncHdr = () => document.documentElement.style.setProperty('--hdr', $('#hdr').offsetHeight + 'px');
   syncHdr();
   addEventListener('resize', syncHdr);

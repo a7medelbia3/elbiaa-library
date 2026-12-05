@@ -1,4 +1,4 @@
-const CACHE = 'qaisser-v4';
+const CACHE = 'qaisser-v5';
 const SHELL = ['./', './index.html', './assets/style.css', './assets/app.js', './icon.svg', './manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
