@@ -14,6 +14,8 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  // لوحة التحكم دايمًا من الشبكة (من غير كاش) عشان التحديثات تبان فورًا
+  if (/admin\.html$|\/assets\/admin\./.test(url.pathname)) return;
   if (/\.pdf$/i.test(url.pathname)) return;
   if (/library\.json$/.test(url.pathname)) {
     e.respondWith(fetch(req).then(r => { caches.open(CACHE).then(c => c.put(req, r.clone())); return r; })
