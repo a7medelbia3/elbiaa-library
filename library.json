@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T19:56:55.810735Z",
-  "count": 264,
+  "updated": "2026-12-05T19:59:43.607001Z",
+  "count": 266,
   "stages": [
     {
       "slug": "prep1",
@@ -37,6 +37,10 @@
       "label": "امتحانات"
     },
     {
+      "slug": "homework",
+      "label": "واجبات"
+    },
+    {
       "slug": "notes",
       "label": "مذكرات"
     },
@@ -47,10 +51,6 @@
     {
       "slug": "summaries",
       "label": "ملخصات"
-    },
-    {
-      "slug": "homework",
-      "label": "واجبات"
     }
   ],
   "books": [
@@ -171,6 +171,30 @@
       "ref": null,
       "pages": 8,
       "size": 508795,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-prep1-homework-mathematics-performances-and-assessments-1st-prep-term-1-pdf",
+      "title": "Mathematics Performances and Assessments - 1st Prep - Term 1",
+      "stage": "prep1",
+      "section": "homework",
+      "file": "pdfs/prep1/homework/Mathematics Performances and Assessments - 1st Prep - Term 1.pdf",
+      "ref": null,
+      "pages": 63,
+      "size": 3415269,
+      "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-prep1-homework-الرياضيات-الأداءات-والتقييمات-أولى-إعدادي-ترم-أول-2026-2027-pdf",
+      "title": "الرياضيات الأداءات والتقييمات - أولى إعدادي ترم أول 2026-2027",
+      "stage": "prep1",
+      "section": "homework",
+      "file": "pdfs/prep1/homework/الرياضيات الأداءات والتقييمات - أولى إعدادي ترم أول 2026-2027.pdf",
+      "ref": null,
+      "pages": 73,
+      "size": 5191007,
       "date": "2026-12-05",
       "desc": ""
     },
