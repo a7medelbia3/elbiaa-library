@@ -1,8 +1,8 @@
-const CACHE = 'qaisser-v8';
+const CACHE = 'qaisser-v9';
 const SHELL = ['./', './index.html', './assets/style.css', './assets/app.js', './manifest.webmanifest', './icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './assets/pdfviewer.js'];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys()
@@ -18,12 +18,12 @@ self.addEventListener('fetch', (e) => {
   if (/admin\.html$|\/assets\/admin\./.test(url.pathname)) return;
   if (/\.pdf$/i.test(url.pathname)) return;
   if (/library\.json$/.test(url.pathname)) {
-    e.respondWith(fetch(req).then(r => { caches.open(CACHE).then(c => c.put(req, r.clone())); return r; })
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(r => { caches.open(CACHE).then(c => c.put(req, r.clone())); return r; })
       .catch(() => caches.match(req)));
     return;
   }
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(r => {
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(r => {
       // خزّن الصفحة الرئيسية بس — مش أي صفحة تانية (زي admin.html)
       if (/(\/|\.html)$/.test(url.pathname) && !/admin\.html$/.test(url.pathname)) {
         caches.open(CACHE).then(c => c.put('./index.html', r.clone()));
@@ -40,7 +40,7 @@ self.addEventListener('fetch', (e) => {
     })));
     return;
   }
-  e.respondWith(fetch(req).then(r => {
+  e.respondWith(fetch(req, { cache: 'no-cache' }).then(r => {
     if (r.ok) caches.open(CACHE).then(c => c.put(req, r.clone()));
     return r;
   }).catch(() => caches.match(req)));
