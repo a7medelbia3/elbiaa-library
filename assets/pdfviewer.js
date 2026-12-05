@@ -99,13 +99,13 @@
         return r.arrayBuffer();
       });
     }
-    function makeSource(lib) {
+    function makeSource(lib, headP) {
       var size = Number(opt.size) || 0;
       var base = { cMapPacked: true, isEvalSupported: false, useSystemFonts: true };
-      if (!size) { base.url = opt.url; return Promise.resolve(base); }
+      if (!size || size <= 6 * 1048576) { base.url = opt.url; return Promise.resolve(base); }
       var first = Math.min(size, 128 * 1024);
-      return rangeFetch(0, first).then(function (buf) {
-        if (buf.byteLength !== first) throw new Error('no range support');
+      return (headP || rangeFetch(0, first)).then(function (buf) {
+        if (!buf || buf.byteLength !== first) throw new Error('no range support');
         var t = new lib.PDFDataRangeTransport(size, new Uint8Array(buf));
         // بنطلب نافذة أكبر من اللي PDF.js طلبه (768KB) عشان نقلّل عدد الرحلات للسيرفر — ده اللي بيبطّأ على النت الضعيف
         t.requestDataRange = function (b, e) {
@@ -224,6 +224,7 @@
         var mid = scroller.scrollTop + scroller.clientHeight * 0.35;
         var lo = 0, hi = S.pages.length - 1, ans = 0;
         while (lo <= hi) { var m = (lo + hi) >> 1; if (S.pages[m].el.offsetTop <= mid) { ans = m; lo = m + 1; } else hi = m - 1; }
+        if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 4) ans = S.pages.length - 1;
         setCur(ans + 1);
       }, 60);
     }
@@ -324,9 +325,11 @@
     var t0 = performance.now();
     var openTimes = {};
     S.waiting = true;
+    // نبدأ تحميل المكتبة وأول جزء من الملف في نفس الوقت
+    var headP = (Number(opt.size) > 6 * 1048576) ? rangeFetch(0, 128 * 1024).catch(function () { return null; }) : null;
     loadLib().then(function (lib) {
       openTimes.lib = Math.round(performance.now() - t0);
-      return makeSource(lib).then(function (src) {
+      return makeSource(lib, headP).then(function (src) {
         openTimes.src = Math.round(performance.now() - t0);
         S.mode = src.range ? 'range' : 'stream';
         return lib.getDocument(src).promise;
