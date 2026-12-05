@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T14:12:25.556440Z",
-  "count": 145,
+  "updated": "2026-12-05T14:12:42.676035Z",
+  "count": 146,
   "stages": [
     {
       "slug": "prep1",
@@ -1230,6 +1230,17 @@
       "size": 263526,
       "date": "2026-12-05",
       "desc": "الفصل الدراسي الأول 2026/2027"
+    },
+    {
+      "id": "pdfs-sec2-notes-al-mawsoa-academic-language-writer-s-choices-mr-el-sherif-atteya-unit-1-pdf",
+      "title": "AL-MAWSOA Academic Language & Writer's Choices - Mr El-Sherif Atteya - Unit 1",
+      "stage": "sec2",
+      "section": "notes",
+      "file": "pdfs/sec2/notes/AL-MAWSOA Academic Language & Writer's Choices - Mr El-Sherif Atteya - Unit 1.pdf",
+      "pages": 6,
+      "size": 504228,
+      "date": "2026-12-05",
+      "desc": "AL-MAWSOA Baccalaureate - Academic Language & Writer's Choices Unit 1 - Mr El-Sherif Atteya"
     },
     {
       "id": "pdfs-sec2-notes-al-mawsoa-baccalaureate-unit-1-أ-حسام-محمد-الصف-الثاني-الثانوي-الترم-الأول-2027-pdf",
