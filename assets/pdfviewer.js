@@ -1,5 +1,5 @@
 /* ============================================================
-   عارض PDF داخل الصفحة (PDF.js 3.11 — النسخة legacy عشان تشتغل في أي WebView)
+   عارض PDF داخل الصفحة (PDF.js legacy build — عشان تشتغل في الـ WebView)
    - بيرسم صفحة صفحة على canvas، وبس الصفحات القريبة من الشاشة (lazy)
    - بيحمّل الملف بطلبات Range، فالصفحة الأولى بتظهر من غير ما الملف كله يتحمّل
    - تكبير بالأزرار وبالقرص (pinch) على الموبايل
@@ -7,23 +7,25 @@
    ============================================================ */
 (function () {
   'use strict';
-  var PDFJS_SRC = 'vendor/pdfjs/pdf.min.js';
-  var WORKER_SRC = 'vendor/pdfjs/pdf.worker.min.js';
+  var PDFJS_SRC = 'vendor/pdfjs/pdf.min.mjs';
+  var WORKER_SRC = 'vendor/pdfjs/pdf.worker.min.mjs';
   var libPromise = null;
 
+  /* PDF.js 4+ بيتوزّع كـ ES module بس (نسخة legacy للمتصفحات القديمة): بنحمّله بـ import() ديناميكي.
+     new Function عشان السكربت ده يفضل يتحمّل حتى لو المتصفح مبيفهمش import() (وساعتها بنعرض زر التحميل). */
   function loadLib() {
-    if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+    if (window.pdfjsLib && window.pdfjsLib.getDocument) return Promise.resolve(window.pdfjsLib);
     if (libPromise) return libPromise;
     libPromise = new Promise(function (res, rej) {
-      var s = document.createElement('script');
-      s.src = PDFJS_SRC;
-      s.onload = function () {
-        if (!window.pdfjsLib) return rej(new Error('pdfjs missing'));
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc = WORKER_SRC;
-        res(window.pdfjsLib);
-      };
-      s.onerror = function () { libPromise = null; rej(new Error('pdfjs load failed')); };
-      document.head.appendChild(s);
+      var load;
+      try { load = new Function('u', 'return import(u)'); } catch (e) { return rej(e); }
+      load(new URL(PDFJS_SRC, document.baseURI).href).then(function (m) {
+        var lib = (m && m.getDocument) ? m : window.pdfjsLib;
+        if (!lib) return rej(new Error('pdfjs missing'));
+        lib.GlobalWorkerOptions.workerSrc = new URL(WORKER_SRC, document.baseURI).href;
+        window.pdfjsLib = lib;
+        res(lib);
+      }, function (e) { libPromise = null; rej(e); });
     });
     return libPromise;
   }
