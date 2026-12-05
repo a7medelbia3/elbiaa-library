@@ -1,0 +1,470 @@
+/* ============================================================
+   مكتبة القيصر — إعداد مستر أحمد البياع
+   موقع ثابت (GitHub Pages): يقرأ library.json + يستكشف مجلد pdfs تلقائيًا
+   ============================================================ */
+const CONFIG = {
+  owner: 'a7medelbia3',
+  repo: 'elbiaa-library',
+  branch: 'main',
+  whatsapp: 'https://wa.me/201025238488',
+  autoDiscover: true,          // استكشاف ملفات PDF المرفوعة في مجلد pdfs
+  treeCacheMs: 10 * 60 * 1000  // مدة كاش قائمة الملفات
+};
+
+const STAGE_LABELS = {
+  prep1: 'الأول الإعدادي', prep2: 'الثاني الإعدادي', prep3: 'الثالث الإعدادي',
+  sec1: 'الأول الثانوي', sec2: 'الثاني الثانوي', sec3: 'الثالث الثانوي',
+  primary: 'المرحلة الابتدائية', other: 'عام'
+};
+const STAGE_ORDER = ['prep1','prep2','prep3','sec1','sec2','sec3','primary','other'];
+const STAGE_COLORS = {
+  prep1:'#2E6B57', prep2:'#2F6377', prep3:'#5E6F35',
+  sec1:'#8A5A2B', sec2:'#7B3A44', sec3:'#3E4A72',
+  primary:'#6B4B7A', other:'#46524C'
+};
+const SECTION_LABELS = {
+  notes:'مذكرات', books:'كتب', summaries:'ملخصات', exams:'امتحانات',
+  reviews:'مراجعات', models:'نماذج', homework:'واجبات', tests:'اختبارات', other:'ملفات'
+};
+const SOCIAL = [
+  {name:'يوتيوب', url:'https://www.youtube.com/@mrahmedelbiaa',
+   svg:'<path d="M23 12s0-3.2-.4-4.7c-.2-.9-.9-1.6-1.8-1.8C19.2 5 12 5 12 5s-7.2 0-8.8.5c-.9.2-1.6.9-1.8 1.8C1 8.8 1 12 1 12s0 3.2.4 4.7c.2.9.9 1.6 1.8 1.8C4.8 19 12 19 12 19s7.2 0 8.8-.5c.9-.2 1.6-.9 1.8-1.8C23 15.2 23 12 23 12Zm-13 3.2V8.8L15.5 12 10 15.2Z"/>'},
+  {name:'فيسبوك', url:'https://www.facebook.com/mrahmedmelbiaa',
+   svg:'<path d="M13.5 21v-7.3h2.5l.4-2.9h-2.9V8.9c0-.8.2-1.4 1.4-1.4h1.6V4.9c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2h-2.5v2.9h2.5V21h3.2Z"/>'},
+  {name:'تليجرام', url:'https://t.me/mrahmedelbiaa',
+   svg:'<path d="M21.9 4.3 18.7 19c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.3 12.6l-4.8-1.5c-1-.3-1-1 .2-1.5l18.8-7.3c.9-.3 1.6.2 1.4 2Z"/>'}
+];
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = (s) => String(s || '').toLowerCase()
+  .replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g, '')
+  .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ة/g, 'ه')
+  .replace(/\s+/g, ' ').trim();
+const fmtSize = (b) => { if (!b) return ''; const mb = b / 1048576; return mb >= 1 ? mb.toFixed(1).replace('.0','') + ' م.ب' : Math.max(1, Math.round(b / 1024)) + ' ك.ب'; };
+const fmtDate = (d) => { if (!d) return ''; const t = new Date(d); if (isNaN(t)) return ''; return t.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }); };
+const stageLabel = (s) => STAGE_LABELS[s] || (s ? String(s).replace(/[-_]/g, ' ') : 'عام');
+const sectionLabel = (s) => SECTION_LABELS[s] || (s ? String(s).replace(/[-_]/g, ' ') : 'ملفات');
+const stageColor = (s) => STAGE_COLORS[s] || '#46524C';
+const titleFromFile = (p) => {
+  const base = decodeURIComponent(String(p).split('/').pop().replace(/\.pdf$/i, ''));
+  return base.replace(/[_]+/g, ' ').replace(/\s{2,}/g, ' ').trim();
+};
+const slug = (s) => String(s).replace(/[^\w\u0600-\u06FF]+/g, '-').replace(/^-|-$/g, '').toLowerCase();
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+
+const state = {
+  books: [], loading: true, error: '',
+  stage: store.get('q_stage', 'all'),
+  section: store.get('q_section', 'all'),
+  sort: store.get('q_sort', 'new'),
+  view: store.get('q_view', 'grid'),
+  q: ''
+};
+
+/* ---------- data ---------- */
+function normalize(b) {
+  const stage = b.stage || 'other';
+  const section = b.section || 'other';
+  return {
+    id: b.id || slug(b.file || b.title),
+    title: b.title || titleFromFile(b.file || ''),
+    stage, section,
+    file: b.file,
+    pages: b.pages || null,
+    size: b.size || null,
+    date: b.date || null,
+    desc: b.desc || ''
+  };
+}
+
+async function fetchManifest() {
+  const r = await fetch('library.json?ts=' + Date.now(), { cache: 'no-store' });
+  if (!r.ok) throw new Error('manifest ' + r.status);
+  const j = await r.json();
+  return (j.books || []).map(normalize);
+}
+
+async function fetchTree(force) {
+  const cached = store.get('q_tree', null);
+  if (!force && cached && cached.at && (Date.now() - cached.at) < CONFIG.treeCacheMs) return cached.books;
+  const url = `https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}/git/trees/${CONFIG.branch}?recursive=1`;
+  const r = await fetch(url, { headers: { Accept: 'application/vnd.github+json' } });
+  if (!r.ok) throw new Error('tree ' + r.status);
+  const j = await r.json();
+  const books = (j.tree || [])
+    .filter(t => t.type === 'blob' && /^pdfs\/.+\.pdf$/i.test(t.path))
+    .map(t => {
+      const parts = t.path.split('/');
+      return normalize({
+        id: slug(t.path),
+        title: titleFromFile(t.path),
+        stage: parts[1] || 'other',
+        section: parts[2] && parts.length > 3 ? parts[2] : 'other',
+        file: t.path,
+        size: t.size || null,
+        date: null
+      });
+    });
+  store.set('q_tree', { at: Date.now(), books });
+  return books;
+}
+
+function mergeBooks(primary, extra) {
+  const byFile = new Map(primary.map(b => [b.file, b]));
+  extra.forEach(b => { if (b.file && !byFile.has(b.file)) byFile.set(b.file, b); });
+  return Array.from(byFile.values());
+}
+
+async function loadLibrary(force) {
+  state.loading = true; state.error = '';
+  render();
+  let books = [];
+  try {
+    books = await fetchManifest();
+  } catch (e) {
+    state.error = '';
+  }
+  if (CONFIG.autoDiscover) {
+    try {
+      const extra = await fetchTree(force);
+      books = mergeBooks(books, extra);
+    } catch (e) {
+      if (!books.length) state.error = 'تعذر تحميل قائمة الملفات. تأكد من الاتصال بالإنترنت ثم أعد المحاولة.';
+    }
+  }
+  state.books = books;
+  state.loading = false;
+  if (!books.length && !state.error) state.error = '';
+  render();
+}
+
+/* ---------- filtering ---------- */
+function visibleBooks() {
+  const q = norm(state.q);
+  let list = state.books.filter(b => {
+    if (state.stage !== 'all' && b.stage !== state.stage) return false;
+    if (state.section !== 'all' && b.section !== state.section) return false;
+    if (q) {
+      const hay = norm([b.title, stageLabel(b.stage), sectionLabel(b.section), b.desc].join(' '));
+      if (!q.split(' ').every(w => hay.includes(w))) return false;
+    }
+    return true;
+  });
+  const by = {
+    new: (a, b) => (new Date(b.date || 0) - new Date(a.date || 0)) || String(a.title).localeCompare(String(b.title), 'ar'),
+    old: (a, b) => (new Date(a.date || 0) - new Date(b.date || 0)) || String(a.title).localeCompare(String(b.title), 'ar'),
+    az:  (a, b) => String(a.title).localeCompare(String(b.title), 'ar'),
+    size:(a, b) => (b.size || 0) - (a.size || 0),
+    pages:(a, b) => (b.pages || 0) - (a.pages || 0)
+  };
+  return list.sort(by[state.sort] || by.new);
+}
+
+/* ---------- views ---------- */
+function stageCounts() {
+  const c = {};
+  state.books.forEach(b => { c[b.stage] = (c[b.stage] || 0) + 1; });
+  return c;
+}
+function sectionsPresent() {
+  const set = new Set(state.books.map(b => b.section));
+  return Array.from(set);
+}
+
+function renderStagebar() {
+  const counts = stageCounts();
+  const stages = STAGE_ORDER.filter(s => counts[s]).concat(Object.keys(counts).filter(s => !STAGE_ORDER.includes(s)));
+  const chips = [
+    `<button class="chip" data-stage="all" aria-pressed="${state.stage === 'all'}">كل الصفوف <span class="n">${state.books.length}</span></button>`,
+    ...stages.map(s => `<button class="chip" data-stage="${esc(s)}" aria-pressed="${state.stage === s}">${esc(stageLabel(s))} <span class="n">${counts[s]}</span></button>`)
+  ];
+  const links = [
+    `<a class="chip ic" href="#/fav" title="المفضلة" aria-label="المفضلة"><svg viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.3 5.9.9-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.8l5.9-.9L12 3.6Z"/></svg></a>`,
+    `<a class="chip ic" href="#/recent" title="آخر ما قرأت" aria-label="آخر ما قرأت"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></a>`
+  ];
+  $('#stagebar').innerHTML = `<div class="stagebar-inner"><div class="stage-scroll">${chips.join('')}</div><div class="stage-links">${links.join('')}</div></div>`;
+  $$('#stagebar .chip[data-stage]').forEach(el => el.addEventListener('click', () => {
+    state.stage = el.dataset.stage; store.set('q_stage', state.stage);
+    if (location.hash && location.hash !== '#/') location.hash = '#/';
+    render();
+  }));
+}
+
+function cardHTML(b) {
+  const fav = isFav(b.id);
+  const url = new URL(b.file, document.baseURI).href;
+  const meta = [
+    `<span class="card-stage">${esc(stageLabel(b.stage))}</span>`,
+    b.size ? `<span class="dot"></span><span>${fmtSize(b.size)}</span>` : ''
+  ].join('');
+  return `<article class="card" style="--sc:${stageColor(b.stage)}">
+    <a class="card-cover" href="#/book/${encodeURIComponent(b.id)}" aria-label="${esc(b.title)}">
+      <span class="spine"></span>
+      <span class="cc-top"><span class="card-cat">${esc(sectionLabel(b.section))}</span>${b.pages ? `<span class="card-pages">${b.pages} صفحة</span>` : ''}</span>
+      <h3 class="card-title">${esc(b.title)}</h3>
+    </a>
+    <div class="card-body">
+      <div class="card-txt"><div class="card-meta">${meta}</div></div>
+      <div class="card-actions">
+        <a class="btn btn-primary btn-sm" href="#/book/${encodeURIComponent(b.id)}">عرض</a>
+        <a class="mini" href="${url}" download title="تحميل" aria-label="تحميل ${esc(b.title)}"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg></a>
+        <button class="mini fav" data-id="${esc(b.id)}" aria-pressed="${fav}" title="أضف للمفضلة" aria-label="أضف للمفضلة"><svg viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.3 5.9.9-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.8l5.9-.9L12 3.6Z"/></svg></button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function skeleton(n = 8) {
+  return `<div class="grid">${Array.from({ length: n }).map(() => `<div class="sk"><div class="a"></div><div class="b"></div><div class="c"></div></div>`).join('')}</div>`;
+}
+
+function emptyState(title, text, cta) {
+  return `<div class="state"><div class="em">📚</div><h3>${esc(title)}</h3><p>${esc(text)}</p>${cta || ''}</div>`;
+}
+
+function renderHome() {
+  const list = visibleBooks();
+  const sections = sectionsPresent();
+  const lastDate = state.books.map(b => b.date).filter(Boolean).sort().pop();
+  const hero = `<section class="hero">
+    <div>
+      <h1>مكتبة <span>القيصر</span></h1>
+      <p>مذكرات وملخصات وكتب وامتحانات PDF، مرتبة حسب الصف. حمّل أو اقرأ الملف مباشرة من المتصفح.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>${state.books.length}</b><span>ملف</span></div>
+      <div class="stat"><b>${Object.keys(stageCounts()).length}</b><span>صف دراسي</span></div>
+      <div class="stat"><b>${lastDate ? esc(new Date(lastDate).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' })) : '—'}</b><span>آخر إضافة</span></div>
+    </div>
+  </section>`;
+
+  const toolbar = `<div class="toolbar">
+    <div class="seg" role="group" aria-label="نوع الملف">
+      <button class="pill" data-section="all" aria-pressed="${state.section === 'all'}">الكل</button>
+      ${sections.map(s => `<button class="pill" data-section="${esc(s)}" aria-pressed="${state.section === s}">${esc(sectionLabel(s))}</button>`).join('')}
+    </div>
+    <span class="spacer"></span>
+    <label class="control" title="ترتيب"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M6 12h12M9 17h6"/></svg>
+      <select id="sort" aria-label="ترتيب النتائج" style="border:0;background:transparent;font:inherit;font-weight:700;color:var(--ink-2)">
+        <option value="new"${state.sort==='new'?' selected':''}>الأحدث</option>
+        <option value="old"${state.sort==='old'?' selected':''}>الأقدم</option>
+        <option value="az"${state.sort==='az'?' selected':''}>أبجديًا</option>
+        <option value="pages"${state.sort==='pages'?' selected':''}>الأكثر صفحات</option>
+        <option value="size"${state.sort==='size'?' selected':''}>الأكبر حجمًا</option>
+      </select>
+    </label>
+    <div class="view-toggle" role="group" aria-label="طريقة العرض">
+      <button data-view="grid" aria-pressed="${state.view==='grid'}" title="شبكة"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
+      <button data-view="list" aria-pressed="${state.view==='list'}" title="قائمة"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+    <button class="control" id="refresh" title="تحديث المكتبة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg></button>
+  </div>`;
+
+  let body;
+  if (state.loading) body = skeleton();
+  else if (state.error) body = emptyState('مش قادر أحمّل المكتبة', state.error, `<button class="btn btn-primary" id="retry">إعادة المحاولة</button>`);
+  else if (!state.books.length) body = emptyState('المكتبة فاضية لسه', 'أول ما ترفع أول ملف PDF هيظهر هنا على طول.');
+  else if (!list.length) body = emptyState('مفيش نتائج مطابقة', 'جرّب كلمة بحث تانية أو اختار صف مختلف.', `<button class="btn btn-soft" id="clear-filters">مسح الفلاتر</button>`);
+  else body = `<div class="grid${state.view === 'list' ? ' list' : ''}">${list.map(cardHTML).join('')}</div>`;
+
+  const countLine = (!state.loading && !state.error && state.books.length)
+    ? `<div class="count-line"><div class="res"><b>${list.length}</b> ملف${state.q ? ` لـ «${esc(state.q)}»` : ''}</div>${(state.stage !== 'all' || state.section !== 'all' || state.q) ? `<button class="linkbtn" id="clear-filters-2">مسح الفلاتر</button>` : ''}</div>`
+    : '';
+
+  $('#app').innerHTML = hero + toolbar + countLine + body;
+  bindHome();
+}
+
+function bindHome() {
+  $$('#app .pill[data-section]').forEach(el => el.addEventListener('click', () => {
+    state.section = el.dataset.section; store.set('q_section', state.section); renderHome();
+  }));
+  const sort = $('#sort');
+  if (sort) sort.addEventListener('change', () => { state.sort = sort.value; store.set('q_sort', state.sort); renderHome(); });
+  $$('#app .view-toggle button').forEach(el => el.addEventListener('click', () => {
+    state.view = el.dataset.view; store.set('q_view', state.view); renderHome();
+  }));
+  const rf = $('#refresh'); if (rf) rf.addEventListener('click', () => refreshLibrary());
+  const rt = $('#retry'); if (rt) rt.addEventListener('click', () => loadLibrary(true));
+  $$('#clear-filters, #clear-filters-2').forEach(b => b.addEventListener('click', () => {
+    state.stage = 'all'; state.section = 'all'; state.q = ''; $('#search').value = '';
+    store.set('q_stage', 'all'); store.set('q_section', 'all'); render();
+  }));
+  bindFavs();
+}
+
+function bindFavs() {
+  $$('#app .fav').forEach(btn => btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    toggleFav(btn.dataset.id);
+    btn.setAttribute('aria-pressed', String(isFav(btn.dataset.id)));
+    if (location.hash.startsWith('#/fav')) renderList('fav');
+  }));
+}
+
+function renderList(kind) {
+  const ids = kind === 'fav' ? store.get('q_favs', []) : store.get('q_recent', []);
+  const books = ids.map(id => state.books.find(b => b.id === id)).filter(Boolean);
+  const title = kind === 'fav' ? 'المفضلة' : 'آخر ما قرأت';
+  const sub = kind === 'fav' ? 'الملفات اللي حفظتها للرجوع السريع.' : 'أحدث الملفات اللي فتحتها.';
+  const head = `<div class="crumbs"><a href="#/">الرئيسية</a><span>/</span><span>${esc(title)}</span></div>
+    <section class="hero"><div><h1>${esc(title)}</h1><p>${esc(sub)}</p></div></section>`;
+  const body = state.loading ? skeleton(4)
+    : books.length ? `<div class="grid${state.view === 'list' ? ' list' : ''}">${books.map(cardHTML).join('')}</div>`
+    : emptyState(kind === 'fav' ? 'مفيش ملفات في المفضلة' : 'لسه مفتحتش أي ملف', 'اضغط النجمة ★ على أي ملف وهو هيتحفظ هنا.', `<a class="btn btn-primary" href="#/">اتفرج على المكتبة</a>`);
+  $('#app').innerHTML = head + body;
+  bindFavs();
+}
+
+function renderBook(id) {
+  const b = state.books.find(x => x.id === id);
+  if (!b) {
+    $('#app').innerHTML = state.loading ? skeleton(2)
+      : `<div class="crumbs"><a href="#/">الرئيسية</a><span>/</span><span>ملف غير موجود</span></div>${emptyState('الملف مش موجود', 'يمكن الرابط قديم أو الملف اتشال.', `<a class="btn btn-primary" href="#/">ارجع للمكتبة</a>`)}`;
+    return;
+  }
+  addRecent(b.id);
+  const url = new URL(b.file, document.baseURI).href;
+  const shareUrl = location.href;
+  const tags = [
+    `<span class="tag green">${esc(stageLabel(b.stage))}</span>`,
+    `<span class="tag">${esc(sectionLabel(b.section))}</span>`,
+    b.pages ? `<span class="tag">${b.pages} صفحة</span>` : '',
+    b.size ? `<span class="tag">${fmtSize(b.size)}</span>` : '',
+    b.date ? `<span class="tag">${esc(fmtDate(b.date))}</span>` : ''
+  ].join('');
+  $('#app').innerHTML = `
+    <div class="crumbs"><a href="#/">الرئيسية</a><span>/</span><a href="#/" data-stage-jump="${esc(b.stage)}">${esc(stageLabel(b.stage))}</a><span>/</span><span>${esc(sectionLabel(b.section))}</span></div>
+    <div class="book-head">
+      <div class="book-cover" style="--sc:${stageColor(b.stage)}">
+        <div class="bc-t">${esc(b.title)}</div>
+        <div class="bc-b">القيصر — ${esc(stageLabel(b.stage))}</div>
+      </div>
+      <div class="book-info">
+        <h1>${esc(b.title)}</h1>
+        <div class="book-tags">${tags}</div>
+        ${b.desc ? `<p class="book-desc">${esc(b.desc)}</p>` : ''}
+        <div class="book-actions">
+          <a class="btn btn-primary" href="${url}" download><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg> تحميل الملف</a>
+          <a class="btn btn-ghost" href="${url}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M9 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-4"/></svg> فتح في نافذة</a>
+          <button class="btn btn-soft" id="copy-link"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H5.5A2.5 2.5 0 0 0 3 5.5v7A2.5 2.5 0 0 0 5.5 15"/></svg> نسخ الرابط</button>
+          <a class="btn btn-ghost" href="https://wa.me/?text=${encodeURIComponent(b.title + ' — ' + shareUrl)}" target="_blank" rel="noopener">مشاركة واتساب</a>
+          <button class="mini fav" data-id="${esc(b.id)}" aria-pressed="${isFav(b.id)}" title="أضف للمفضلة" aria-label="أضف للمفضلة"><svg viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.3 5.9.9-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.8l5.9-.9L12 3.6Z"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="viewer-wrap">
+      <div class="viewer-bar">
+        <span>عرض الملف</span><span class="spacer"></span>
+        <span>${b.pages ? b.pages + ' صفحة · ' : ''}${fmtSize(b.size)}</span>
+      </div>
+      <iframe class="viewer" src="${url}#view=FitH&toolbar=1&navpanes=0" title="${esc(b.title)}" loading="lazy"></iframe>
+      <div class="viewer-note">لو الملف مش ظاهر جوه الصفحة (زي على الآيفون)، اضغط «فتح في نافذة» أو «تحميل الملف».</div>
+    </div>`;
+  const cl = $('#copy-link');
+  if (cl) cl.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(shareUrl); toast('تم نسخ الرابط'); }
+    catch (e) { toast('انسخ الرابط من شريط العنوان'); }
+  });
+  bindFavs();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+/* ---------- favorites / recent ---------- */
+const isFav = (id) => store.get('q_favs', []).includes(id);
+function toggleFav(id) {
+  const favs = store.get('q_favs', []);
+  const i = favs.indexOf(id);
+  if (i >= 0) { favs.splice(i, 1); toast('تم الحذف من المفضلة'); }
+  else { favs.push(id); toast('تم الحفظ في المفضلة'); }
+  store.set('q_favs', favs);
+}
+function addRecent(id) {
+  const r = store.get('q_recent', []).filter(x => x !== id);
+  r.unshift(id); store.set('q_recent', r.slice(0, 12));
+}
+
+/* ---------- misc ui ---------- */
+let toastT;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2200);
+}
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  store.set('q_theme', t);
+}
+function renderSocial() {
+  const el = $('#footer-social');
+  if (!el) return;
+  el.innerHTML = SOCIAL.map(s => `<a href="${s.url}" target="_blank" rel="noopener" title="${esc(s.name)}" aria-label="${esc(s.name)}"><svg viewBox="0 0 24 24" aria-hidden="true">${s.svg}</svg></a>`).join('');
+}
+function openHowTo() {
+  const d = $('#modal');
+  $('#modal-title').textContent = 'إضافة ملفات للمكتبة';
+  $('#modal-body').innerHTML = `
+    <p>المكتبة بتقرأ الملفات من مجلد <code>pdfs</code> في المستودع، وكل صف له مجلد وكل نوع له مجلد جواه:</p>
+    <ol>
+      <li>افتح المستودع على جيت هب → مجلد <code>pdfs</code> → مجلد الصف (مثال <code>sec1</code>).</li>
+      <li>ادخل مجلد النوع (<code>notes</code> مذكرات، <code>books</code> كتب، <code>summaries</code> ملخصات، <code>exams</code> امتحانات) وارفع الـ PDF.</li>
+      <li>اسم الملف هو اللي هيظهر كعنوان، فسمّيه زي ما تحب يظهر للطلبة.</li>
+      <li>خلاص. الصفحة بتحدّث نفسها، ولو مش ظاهر اضغط زر التحديث في المكتبة.</li>
+    </ol>
+    <p>الصفوف: <code>prep1</code> <code>prep2</code> <code>prep3</code> <code>sec1</code> <code>sec2</code> <code>sec3</code></p>`;
+  d.showModal();
+}
+function refreshLibrary() {
+  store.del('q_tree');
+  toast('جاري تحديث المكتبة…');
+  loadLibrary(true);
+}
+
+/* ---------- routing ---------- */
+function route() {
+  const h = location.hash.replace(/^#\/?/, '');
+  const parts = h.split('/').filter(Boolean);
+  if (parts[0] === 'book' && parts[1]) renderBook(decodeURIComponent(parts.slice(1).join('/')));
+  else if (parts[0] === 'fav') renderList('fav');
+  else if (parts[0] === 'recent') renderList('recent');
+  else renderHome();
+}
+function render() { renderStagebar(); route(); }
+
+/* ---------- init ---------- */
+document.addEventListener('DOMContentLoaded', () => {
+  const forcedTheme = new URLSearchParams(location.search).get('theme');
+  applyTheme(forcedTheme === 'dark' || forcedTheme === 'light' ? forcedTheme
+    : store.get('q_theme', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  renderSocial();
+  $('#theme-toggle').addEventListener('click', () => {
+    applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+  });
+  const s = $('#search');
+  let deb;
+  s.addEventListener('input', () => {
+    clearTimeout(deb);
+    deb = setTimeout(() => { state.q = s.value; $('#search-clear').hidden = !s.value; if (location.hash && location.hash !== '#/') location.hash = '#/'; else renderHome(); }, 130);
+  });
+  $('#search-form').addEventListener('submit', e => e.preventDefault());
+  $('#search-clear').addEventListener('click', () => { s.value = ''; state.q = ''; $('#search-clear').hidden = true; renderHome(); s.focus(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && document.activeElement !== s) { e.preventDefault(); s.focus(); }
+    if (e.key === 'Escape' && document.activeElement === s) { s.value = ''; state.q = ''; renderHome(); }
+  });
+  const syncHdr = () => document.documentElement.style.setProperty('--hdr', $('#hdr').offsetHeight + 'px');
+  syncHdr();
+  addEventListener('resize', syncHdr);
+  $('#how-add').addEventListener('click', openHowTo);
+  $('#modal-close').addEventListener('click', () => $('#modal').close());
+  window.addEventListener('hashchange', route);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  loadLibrary(false);
+});
