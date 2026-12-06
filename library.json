@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-06T09:04:05.402907Z",
-  "count": 391,
+  "updated": "2026-12-06T09:06:24.128343Z",
+  "count": 393,
   "stages": [
     {
       "slug": "prep1",
@@ -54,6 +54,18 @@
     }
   ],
   "books": [
+    {
+      "id": "pdfs-prep1-books-english-preparatory-year-one-term-2-2026-student-book-pdf",
+      "title": "English - Preparatory Year One - Term 2 2026 - Student Book",
+      "stage": "prep1",
+      "section": "books",
+      "file": "pdfs/prep1/books/English - Preparatory Year One - Term 2 2026 - Student Book.pdf",
+      "ref": null,
+      "pages": 112,
+      "size": 6819948,
+      "date": "2026-12-06",
+      "desc": ""
+    },
     {
       "id": "pdfs-prep1-books-english-as-a-second-language-prep-1-term-1-pdf",
       "title": "English as a Second Language - Prep 1 - Term 1",
@@ -712,6 +724,18 @@
       "pages": 10,
       "size": 3243678,
       "date": "2026-12-05",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-prep2-books-english-preparatory-year-two-term-2-2026-student-book-pdf",
+      "title": "English - Preparatory Year Two - Term 2 2026 - Student Book",
+      "stage": "prep2",
+      "section": "books",
+      "file": "pdfs/prep2/books/English - Preparatory Year Two - Term 2 2026 - Student Book.pdf",
+      "ref": null,
+      "pages": 112,
+      "size": 7093394,
+      "date": "2026-12-06",
       "desc": ""
     },
     {
