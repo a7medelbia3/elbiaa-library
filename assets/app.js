@@ -107,6 +107,24 @@ const SECTION_LABELS = {
   notes:'مذكرات', books:'كتب', summaries:'ملخصات', exams:'امتحانات',
   reviews:'مراجعات', models:'نماذج', homework:'واجبات', tests:'اختبارات', other:'ملفات'
 };
+/* ---------- المواد ----------
+   المادة بتتحدد من عنوان الملف بدالة واحدة في assets/subjects.js، وبتتحسب كل مرة
+   الصفحة بتفتح — فأي ملف جديد (من لوحة التحكم أو من مجلد pdfs-store) بياخد مادته
+   لوحده من غير ما نعيد بناء library.json. لو الملف مش محمّل لأي سبب، كل حاجة تحت
+   «أخرى» بدل ما الصفحة توقع. */
+const SUBJ = window.QSubjects || {
+  classify: () => 'other',
+  label: (k) => (k && k !== 'other' ? String(k) : 'أخرى'),
+  order: ['other']
+};
+const subjectLabel = (k) => SUBJ.label(k);
+const subjectOrder = () => SUBJ.order.slice();
+/* فهرس عربي للمواد: ٠١، ٠٢، … */
+const arNum = (n) => String(n).padStart(2, '0').replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+/* عدّ الملفات بالعربي: ملف واحد، ملفين، 3–10 ملفات، 11+ ملف */
+const fileCount = (n) => (n === 1 ? 'ملف واحد' : n === 2 ? 'ملفين' : n <= 10 ? n + ' ملفات' : n + ' ملف');
+/* عدّ المواد بنفس القاعدة */
+const matCount = (n) => (n === 1 ? 'مادة واحدة' : n === 2 ? 'مادتين' : n <= 10 ? n + ' مواد' : n + ' مادة');
 const SOCIAL = [
   {name:'يوتيوب', url:'https://www.youtube.com/@mrahmedelbiaa',
    svg:'<path d="M23 12s0-3.2-.4-4.7c-.2-.9-.9-1.6-1.8-1.8C19.2 5 12 5 12 5s-7.2 0-8.8.5c-.9.2-1.6.9-1.8 1.8C1 8.8 1 12 1 12s0 3.2.4 4.7c.2.9.9 1.6 1.8 1.8C4.8 19 12 19 12 19s7.2 0 8.8-.5c.9-.2 1.6-.9 1.8-1.8C23 15.2 23 12 23 12Zm-13 3.2V8.8L15.5 12 10 15.2Z"/>'},
@@ -145,6 +163,7 @@ const state = {
   books: [], loading: true, error: '',
   stage: store.get('q_stage', 'all'),
   section: store.get('q_section', 'all'),
+  subject: store.get('q_subject', 'all'),
   sort: store.get('q_sort', 'new'),
   view: store.get('q_view', 'grid'),
   q: ''
@@ -154,10 +173,11 @@ const state = {
 function normalize(b) {
   const stage = b.stage || 'other';
   const section = b.section || 'other';
+  const title = b.title || titleFromFile(b.file || '');
   return {
     id: b.id || slug(b.file || b.title),
-    title: b.title || titleFromFile(b.file || ''),
-    stage, section,
+    title, stage, section,
+    subject: b.subject || SUBJ.classify(title),
     file: b.file,
     ref: b.ref || null,
     pages: b.pages || null,
@@ -229,17 +249,22 @@ async function loadLibrary(force) {
 }
 
 /* ---------- filtering ---------- */
-function visibleBooks() {
+/* skipSubject: العدّ بتاع شريط المواد بيحصل على كل الملفات المطابقة للصف والنوع
+   والبحث، من غير فلتر المادة نفسه — عشان الأرقام تفضل صح مهما اخترت مادة. */
+function matches(b, skipSubject) {
+  if (state.stage !== 'all' && b.stage !== state.stage) return false;
+  if (state.section !== 'all' && b.section !== state.section) return false;
+  if (!skipSubject && state.subject !== 'all' && b.subject !== state.subject) return false;
   const q = norm(state.q);
-  let list = state.books.filter(b => {
-    if (state.stage !== 'all' && b.stage !== state.stage) return false;
-    if (state.section !== 'all' && b.section !== state.section) return false;
-    if (q) {
-      const hay = norm([b.title, stageLabel(b.stage), sectionLabel(b.section), b.desc].join(' '));
-      if (!q.split(' ').every(w => hay.includes(w))) return false;
-    }
-    return true;
-  });
+  if (q) {
+    const hay = norm([b.title, stageLabel(b.stage), sectionLabel(b.section), subjectLabel(b.subject), b.desc].join(' '));
+    if (!q.split(' ').every(w => hay.includes(w))) return false;
+  }
+  return true;
+}
+function scopedBooks() { return state.books.filter(b => matches(b, true)); }
+function visibleBooks() {
+  const list = state.books.filter(b => matches(b, false));
   const by = {
     new: (a, b) => (new Date(b.date || 0) - new Date(a.date || 0)) || String(a.title).localeCompare(String(b.title), 'ar'),
     old: (a, b) => (new Date(a.date || 0) - new Date(b.date || 0)) || String(a.title).localeCompare(String(b.title), 'ar'),
@@ -260,6 +285,18 @@ function sectionsPresent() {
   const set = new Set(state.books.map(b => b.section));
   return Array.from(set);
 }
+/* تقسيم قائمة الملفات على المواد، بترتيب المواد الثابت */
+function partitionsOf(list) {
+  const map = new Map();
+  list.forEach(b => {
+    const k = b.subject || 'other';
+    if (!map.has(k)) map.set(k, []);
+    map.get(k).push(b);
+  });
+  const keys = subjectOrder().filter(k => map.has(k));
+  Array.from(map.keys()).forEach(k => { if (!keys.includes(k)) keys.push(k); });
+  return keys.map(k => ({ key: k, label: subjectLabel(k), books: map.get(k) }));
+}
 
 function renderStagebar() {
   const counts = stageCounts();
@@ -273,8 +310,21 @@ function renderStagebar() {
     `<a class="chip ic" href="#/recent" title="آخر ما قرأت" aria-label="آخر ما قرأت"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></a>`
   ];
   $('#stagebar').innerHTML = `<div class="stagebar-inner"><div class="stage-scroll">${chips.join('')}</div><div class="stage-links">${links.join('')}</div></div>`;
+  /* لو الصف المختار بره الشاشة (زي لما المستخدم يفتح الصف المحفوظ)، نزوّح الشريط عليه */
+  const scroller = $('#stagebar .stage-scroll');
+  const activeChip = scroller && scroller.querySelector('.chip[data-stage][aria-pressed="true"]');
+  if (scroller && activeChip) {
+    const a = activeChip.getBoundingClientRect(), s = scroller.getBoundingClientRect();
+    if (a.left < s.left || a.right > s.right) {
+      try { activeChip.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
+    }
+  }
   $$('#stagebar .chip[data-stage]').forEach(el => el.addEventListener('click', () => {
     state.stage = el.dataset.stage; store.set('q_stage', state.stage);
+    /* لو المادة المختارة مش موجودة في الصف الجديد، نرجّع الفلتر لكل المواد */
+    if (state.subject !== 'all' && !state.books.some(b => b.subject === state.subject && (state.stage === 'all' || b.stage === state.stage))) {
+      state.subject = 'all'; store.set('q_subject', 'all');
+    }
     if (location.hash && location.hash !== '#/') location.hash = '#/';
     render();
   }));
@@ -314,9 +364,14 @@ function emptyState(title, text, cta) {
 
 function renderHome() {
   const list = visibleBooks();
+  const base = scopedBooks();
+  const parts = partitionsOf(list);
   const sections = sectionsPresent();
   const lastDate = state.books.map(b => b.date).filter(Boolean).sort().pop();
-  const hero = `<section class="hero">
+  /* جوه صف معيّن الهيرو بيصغر: العنوان هو الصف، والسطر بيقول الملفات مقسّمة على
+     كام مادة — عشان أول قسم مادة يبان من غير ما المستخدم ينزل نص الشاشة */
+  const hero = state.stage === 'all'
+    ? `<section class="hero">
     <div>
       <h1>مكتبة <span>القيصر</span></h1>
       <p>مذكرات وملخصات وكتب وامتحانات PDF، مرتبة حسب الصف. حمّل أو اقرأ الملف مباشرة من المتصفح.</p>
@@ -325,6 +380,12 @@ function renderHome() {
       <div class="stat"><b>${state.books.length}</b><span>ملف</span></div>
       <div class="stat"><b>${Object.keys(stageCounts()).length}</b><span>صف دراسي</span></div>
       <div class="stat"><b>${lastDate ? esc(new Date(lastDate).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' })) : '—'}</b><span>آخر إضافة</span></div>
+    </div>
+  </section>`
+    : `<section class="hero hero-stage">
+    <div>
+      <h1>${esc(stageLabel(state.stage))}</h1>
+      <p>الملفات مقسّمة على ${matCount(parts.length)}</p>
     </div>
   </section>`;
 
@@ -350,24 +411,49 @@ function renderHome() {
     <button class="control" id="refresh" title="تحديث المكتبة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg></button>
   </div>`;
 
+  /* شريط المواد: بيتغير مع الصف والنوع والبحث، وبيظبطه المستخدم بنفسه */
+  const subjCounts = {};
+  base.forEach(b => { subjCounts[b.subject] = (subjCounts[b.subject] || 0) + 1; });
+  const subjKeys = subjectOrder().filter(k => subjCounts[k]);
+  const rail = subjKeys.length > 1
+    ? `<div class="subjbar" role="group" aria-label="تصفية حسب المادة">
+        <span class="subjbar-lab">المادة</span>
+        <div class="subjbar-scroll">
+          <button class="pill" data-subject="all" aria-pressed="${state.subject === 'all'}">كل المواد <span class="n">${base.length}</span></button>
+          ${subjKeys.map(k => `<button class="pill" data-subject="${esc(k)}" aria-pressed="${state.subject === k}">${esc(subjectLabel(k))} <span class="n">${subjCounts[k]}</span></button>`).join('')}
+        </div>
+      </div>`
+    : '';
+
   let body;
   if (state.loading) body = skeleton();
   else if (state.error) body = emptyState('مش قادر أحمّل المكتبة', state.error, `<button class="btn btn-primary" id="retry">إعادة المحاولة</button>`);
   else if (!state.books.length) body = emptyState('المكتبة فاضية لسه', 'أول ما ترفع أول ملف PDF هيظهر هنا على طول.');
   else if (!list.length) body = emptyState('مفيش نتائج مطابقة', 'جرّب كلمة بحث تانية أو اختار صف مختلف.', `<button class="btn btn-soft" id="clear-filters">مسح الفلاتر</button>`);
-  else body = `<div class="grid${state.view === 'list' ? ' list' : ''}">${list.map(cardHTML).join('')}</div>`;
+  else body = parts.map((p, i) => `<section class="subj" data-subj="${esc(p.key)}">
+      <div class="subj-head">
+        <span class="subj-idx">${arNum(i + 1)}</span>
+        <h2 class="subj-name">${esc(p.label)}</h2>
+        <span class="subj-n">${fileCount(p.books.length)}</span>
+      </div>
+      <div class="grid${state.view === 'list' ? ' list' : ''}">${p.books.map(cardHTML).join('')}</div>
+    </section>`).join('');
 
+  const filtered = state.stage !== 'all' || state.section !== 'all' || state.subject !== 'all' || !!state.q;
   const countLine = (!state.loading && !state.error && state.books.length)
-    ? `<div class="count-line"><div class="res"><b>${list.length}</b> ملف${state.q ? ` لـ «${esc(state.q)}»` : ''}</div>${(state.stage !== 'all' || state.section !== 'all' || state.q) ? `<button class="linkbtn" id="clear-filters-2">مسح الفلاتر</button>` : ''}</div>`
+    ? `<div class="count-line"><div class="res"><b>${list.length}</b> ملف${state.subject !== 'all' ? ` في ${esc(subjectLabel(state.subject))}` : ''}${state.q ? ` لـ «${esc(state.q)}»` : ''}</div>${filtered ? `<button class="linkbtn" id="clear-filters-2">مسح الفلاتر</button>` : ''}</div>`
     : '';
 
-  $('#app').innerHTML = hero + toolbar + countLine + body;
+  $('#app').innerHTML = hero + toolbar + rail + countLine + body;
   bindHome();
 }
 
 function bindHome() {
   $$('#app .pill[data-section]').forEach(el => el.addEventListener('click', () => {
     state.section = el.dataset.section; store.set('q_section', state.section); renderHome();
+  }));
+  $$('#app .pill[data-subject]').forEach(el => el.addEventListener('click', () => {
+    state.subject = el.dataset.subject; store.set('q_subject', state.subject); renderHome();
   }));
   const sort = $('#sort');
   if (sort) sort.addEventListener('change', () => { state.sort = sort.value; store.set('q_sort', state.sort); renderHome(); });
@@ -377,8 +463,8 @@ function bindHome() {
   const rf = $('#refresh'); if (rf) rf.addEventListener('click', () => refreshLibrary());
   const rt = $('#retry'); if (rt) rt.addEventListener('click', () => loadLibrary(true));
   $$('#clear-filters, #clear-filters-2').forEach(b => b.addEventListener('click', () => {
-    state.stage = 'all'; state.section = 'all'; state.q = ''; $('#search').value = '';
-    store.set('q_stage', 'all'); store.set('q_section', 'all'); render();
+    state.stage = 'all'; state.section = 'all'; state.subject = 'all'; state.q = ''; $('#search').value = '';
+    store.set('q_stage', 'all'); store.set('q_section', 'all'); store.set('q_subject', 'all'); render();
   }));
   bindFavs();
 }
@@ -420,6 +506,7 @@ function renderBook(id) {
   const shareUrl = location.href;
   const tags = [
     `<span class="tag green">${esc(stageLabel(b.stage))}</span>`,
+    `<span class="tag">${esc(subjectLabel(b.subject))}</span>`,
     `<span class="tag">${esc(sectionLabel(b.section))}</span>`,
     b.pages ? `<span class="tag">${b.pages} صفحة</span>` : '',
     b.size ? `<span class="tag">${fmtSize(b.size)}</span>` : '',
@@ -482,9 +569,16 @@ function toast(msg) {
   const t = $('#toast'); t.textContent = msg; t.classList.add('show');
   clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2200);
 }
+/* المظهر الافتراضي فاتح. قبل كده كان بيمشي على إعداد النظام، وده اللي كان بيخلي
+   الموقع غامق على موبايل المستخدم. اختياره من زرار المظهر بيتحفظ وبيكسب دايمًا. */
+const THEME_COLOR = { light: '#FBF6EC', dark: '#0D1613' };
 function applyTheme(t) {
+  t = t === 'dark' ? 'dark' : 'light';
   document.documentElement.dataset.theme = t;
   store.set('q_theme', t);
+  const m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute('content', THEME_COLOR[t]);
+  $$('#theme-seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setTheme === t)));
 }
 function renderSocial() {
   const el = $('#footer-social');
@@ -608,12 +702,13 @@ function render() { renderStagebar(); route(); }
 /* ---------- init ---------- */
 document.addEventListener('DOMContentLoaded', () => {
   const forcedTheme = new URLSearchParams(location.search).get('theme');
-  applyTheme(forcedTheme === 'dark' || forcedTheme === 'light' ? forcedTheme
-    : store.get('q_theme', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  applyTheme(forcedTheme === 'dark' || forcedTheme === 'light' ? forcedTheme : store.get('q_theme', 'light'));
   renderSocial();
-  $('#theme-toggle').addEventListener('click', () => {
-    applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
-  });
+  $$('#theme-seg button').forEach(btn => btn.addEventListener('click', () => {
+    const next = btn.dataset.setTheme;
+    applyTheme(next);
+    toast(next === 'dark' ? 'الوضع الغامق' : 'الوضع الفاتح');
+  }));
   const s = $('#search');
   let deb;
   s.addEventListener('input', () => {

@@ -1,5 +1,5 @@
-const CACHE = 'qaisser-v12';
-const SHELL = ['./', './index.html', './assets/style.css', './assets/app.js', './manifest.webmanifest', './icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './assets/pdfviewer.js'];
+const CACHE = 'qaisser-v13';
+const SHELL = ['./', './index.html', './assets/style.css', './assets/subjects.js', './assets/app.js', './manifest.webmanifest', './icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './assets/pdfviewer.js'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
