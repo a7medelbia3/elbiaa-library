@@ -413,22 +413,34 @@
     var openTimes = {};
     S.waiting = true;
     // نبدأ تحميل المكتبة وأول جزء من الملف في نفس الوقت
-    function openOne() {
+    function openOne(touch) {
       return loadLib().then(function (lib) {
         openTimes.lib = openTimes.lib || Math.round(performance.now() - t0);
         return makeSource(lib).then(function (src) {
           openTimes.src = Math.round(performance.now() - t0);
           S.mode = src.range ? 'range' : 'stream';
           var task = lib.getDocument(src);
-          task.onProgress = function (pr) { if (pr && pr.loaded) { S.loaded = pr.loaded; showProgress(); } };
+          S.task = task;
+          task.onProgress = function (pr) { touch(); if (pr && pr.loaded) { S.loaded = pr.loaded; showProgress(); } };
           return task.promise;
         });
       });
     }
+    /* لو مرآة علّقت (دومين محجوب بيردش ولا بيفضل معلّق) بننتقل للي بعدها بعد 12 ثانية من غير أي تقدّم */
     function openNext(i) {
       S.mi = Math.min(i, MIRRORS.length - 1);
       S.url = MIRRORS[S.mi].url;
-      return openOne().catch(function (err) {
+      var last = Date.now(), wd = null;
+      var touch = function () { last = Date.now(); };
+      var stall = new Promise(function (res, rej) {
+        wd = setInterval(function () {
+          if (Date.now() - last > 12000) { clearInterval(wd); rej(new Error('mirror stalled')); }
+        }, 2000);
+      });
+      var done = function () { if (wd) { clearInterval(wd); wd = null; } };
+      return Promise.race([openOne(touch), stall]).then(function (pdf) { done(); return pdf; }, function (err) {
+        done();
+        try { if (S.task) { S.task.destroy(); S.task = null; } } catch (e) {}
         try { if (S.pdf) { S.pdf.destroy(); S.pdf = null; } } catch (e) {}
         if (i + 1 < MIRRORS.length) {
           try { console.warn('pdf mirror failed:', MIRRORS[S.mi].id, (err && err.message) || err); } catch (e) {}
