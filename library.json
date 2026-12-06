@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-06T09:43:29.253410Z",
-  "count": 426,
+  "updated": "2026-12-06T09:43:35.449599Z",
+  "count": 428,
   "stages": [
     {
       "slug": "prep1",
@@ -4239,6 +4239,30 @@
       "ref": null,
       "pages": 15,
       "size": 1672420,
+      "date": "2026-12-06",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-sec2-summaries-ملخص-التاريخ-سيد-بحيرى-تانية-ثانوي-ترم-ثاني-pdf",
+      "title": "ملخص التاريخ - سيد بحيرى - تانية ثانوي ترم ثاني",
+      "stage": "sec2",
+      "section": "summaries",
+      "file": "pdfs/sec2/summaries/ملخص التاريخ - سيد بحيرى - تانية ثانوي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 10,
+      "size": 730774,
+      "date": "2026-12-06",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-sec2-summaries-ملخص-الكيمياء-تانية-ثانوي-ترم-ثاني-2026-pdf",
+      "title": "ملخص الكيمياء - تانية ثانوي ترم ثاني 2026",
+      "stage": "sec2",
+      "section": "summaries",
+      "file": "pdfs/sec2/summaries/ملخص الكيمياء - تانية ثانوي ترم ثاني 2026.pdf",
+      "ref": null,
+      "pages": 10,
+      "size": 698949,
       "date": "2026-12-06",
       "desc": ""
     },
