@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-06T09:37:31.901338Z",
-  "count": 423,
+  "updated": "2026-12-06T09:43:12.477565Z",
+  "count": 427,
   "stages": [
     {
       "slug": "prep1",
@@ -3127,6 +3127,42 @@
       "desc": ""
     },
     {
+      "id": "pdfs-sec1-summaries-ملخص-الجبر-أشرف-ذكي-أولى-ثانوي-ترم-ثاني-pdf",
+      "title": "ملخص الجبر - أشرف ذكي - أولى ثانوي ترم ثاني",
+      "stage": "sec1",
+      "section": "summaries",
+      "file": "pdfs/sec1/summaries/ملخص الجبر - أشرف ذكي - أولى ثانوي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 17,
+      "size": 4473178,
+      "date": "2026-12-06",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-sec1-summaries-ملخص-الجغرافيا-أولى-ثانوي-ترم-ثاني-pdf",
+      "title": "ملخص الجغرافيا - أولى ثانوي ترم ثاني",
+      "stage": "sec1",
+      "section": "summaries",
+      "file": "pdfs/sec1/summaries/ملخص الجغرافيا - أولى ثانوي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 3,
+      "size": 823207,
+      "date": "2026-12-06",
+      "desc": ""
+    },
+    {
+      "id": "pdfs-sec1-summaries-ملخص-اللغة-العربية-أولى-ثانوي-ترم-ثاني-pdf",
+      "title": "ملخص اللغة العربية - أولى ثانوي ترم ثاني",
+      "stage": "sec1",
+      "section": "summaries",
+      "file": "pdfs/sec1/summaries/ملخص اللغة العربية - أولى ثانوي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 8,
+      "size": 1665620,
+      "date": "2026-12-06",
+      "desc": ""
+    },
+    {
       "id": "pdfs-sec1-summaries-ملخص-درس-الاستفهام-وأنواعه-الصف-الأول-الثانوي-الترم-الثاني-2026-pdf",
       "title": "ملخص درس الاستفهام وأنواعه - الصف الأول الثانوي - الترم الثاني 2026",
       "stage": "sec1",
@@ -3137,6 +3173,18 @@
       "size": 3330899,
       "date": "2026-12-05",
       "desc": "الفصل الدراسي الثاني 2025/2026"
+    },
+    {
+      "id": "pdfs-sec1-summaries-ملخص-قوانين-الرياضيات-أولى-ثانوي-ترم-ثاني-pdf",
+      "title": "ملخص قوانين الرياضيات - أولى ثانوي ترم ثاني",
+      "stage": "sec1",
+      "section": "summaries",
+      "file": "pdfs/sec1/summaries/ملخص قوانين الرياضيات - أولى ثانوي ترم ثاني.pdf",
+      "ref": null,
+      "pages": 6,
+      "size": 1166271,
+      "date": "2026-12-06",
+      "desc": ""
     },
     {
       "id": "pdfs-sec2-books-english-as-a-second-language-secondary-2-term-1-pdf",
