@@ -37,10 +37,13 @@ html.apk-available .apk-banner{
 .apk-banner .apk-title{font-weight:800; font-size:16.5px; line-height:1.35}
 .apk-banner .apk-sub{font-size:13px; line-height:1.5; color:rgba(255,249,236,.84)}
 .apk-banner .apk-cta{flex:0 0 auto; background:#FFF9EC; color:#0E4A3C; font-weight:800; padding:10px 18px; border-radius:12px; font-size:14px; white-space:nowrap}
+.apk-hint{display:none}
+html.apk-available .apk-hint{display:block; max-width:1180px; margin:8px auto 0; padding:0 6px; font-size:12.5px; line-height:1.7; color:var(--ink-2,#4C5A52)}
 @media (max-width:640px){
   .apk-banner{margin:12px 12px 0; padding:12px; gap:10px; flex-wrap:wrap; min-height:96px}
   .apk-banner .apk-sub{display:none}
   .apk-banner .apk-cta{width:100%; text-align:center; padding:11px 14px}
+  html.apk-available .apk-hint{margin:8px 12px 0; font-size:12px}
 }
 </style>
 <link rel="stylesheet" href="assets/style.css">
@@ -84,11 +87,12 @@ html.apk-available .apk-banner{
     <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M10.4 5.3h3.2"/><path d="M12 9.6v6"/><path d="m9.4 12.9 2.6 2.6 2.6-2.6"/></svg>
   </span>
   <span class="apk-txt">
-    <span class="apk-title">حمّل تطبيق المكتبة للأندرويد</span>
-    <span class="apk-sub">تطبيق خفيف يفتح المذكرات وملفات PDF جوه التطبيق، من غير متصفح</span>
+    <span class="apk-title">تطبيق المكتبة الرسمي للأندرويد</span>
+    <span class="apk-sub">النسخة الرسمية من مكتبة القيصر — المذكرات وملفات PDF جوه التطبيق، من غير متصفح</span>
   </span>
   <span class="apk-cta">تحميل APK</span>
 </a>
+<p class="apk-hint">الإصدار 1.0 · أندرويد 7 وأحدث · بعد التحميل اضغط على الملف، ولو الهاتف طلب السماح بالتثبيت من هذا المصدر، اسمح بيه مرة واحدة.</p>
 
 <main id="app" tabindex="-1"></main>
 
@@ -104,7 +108,7 @@ html.apk-available .apk-banner{
     <div class="footer-social" id="footer-social" aria-label="حساباتي"></div>
     <div class="footer-meta">
       <a class="footer-wa" href="https://wa.me/201025238488" target="_blank" rel="noopener">واتساب: 01025238488</a>
-      <a class="linkbtn" href="https://github.com/a7medelbia3/elbiaa-library/releases/download/v1.0.0/elbiaa-library.apk" download rel="noopener">تطبيق الأندرويد (APK)</a>
+      <a class="linkbtn" href="https://github.com/a7medelbia3/elbiaa-library/releases/download/v1.0.0/elbiaa-library.apk" download rel="noopener">تطبيق المكتبة الرسمي (APK)</a>
       <button class="linkbtn" id="how-add" type="button">إضافة ملفات للمكتبة</button>
       <button class="linkbtn" id="install-btn" type="button" hidden>إضافة المكتبة لشاشة هاتفك (للآيفون وباقي الأجهزة)</button>
     </div>
