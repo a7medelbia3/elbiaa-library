@@ -7,10 +7,71 @@
    ============================================================ */
 (function () {
   'use strict';
-  var PDFJS_SRC = 'vendor/pdfjs/pdf.min.mjs';
-  var WORKER_SRC = 'vendor/pdfjs/pdf.worker.min.mjs';
+  /* رقم الإصدار جزء من الرابط: كده أي نسخة قديمة متخزّنة في كاش المتصفح أو الـ Service Worker
+     مش بتستخدم تاني، ومستحيل يحصل تعارض بين نسخة المكتبة ونسخة الـ worker */
+  var PDFJS_VER = '6.5.438';
+  var PDFJS_SRC = 'vendor/pdfjs/pdf.min.mjs?v=' + PDFJS_VER;
+  var WORKER_SRC = 'vendor/pdfjs/pdf.worker.min.mjs?v=' + PDFJS_VER;
   var libPromise = null;
   var USE_RANGE = false;
+
+  /* ---------- توافق مع المحركات الأقدم ----------
+     PDF.js 6 (حتى نسخة legacy) بيستخدم واجهات جافاسكريبت حديثة:
+     Promise.withResolvers (كروم 119+) و structuredClone (كروم 98+) و Object.hasOwn و findLast.
+     على موبايل قديم أو WebView قديم الواجهات دي مش موجودة، و getDocument بيرمي خطأ فورًا،
+     فيطلع للمستخدم «تعذّر عرض الملف هنا» مهما كان الملف. بنعرّفها هنا قبل تحميل المكتبة. */
+  function compat() {
+    var g = window;
+    try {
+      if (typeof Promise.withResolvers !== 'function') {
+        Promise.withResolvers = function () {
+          var res, rej, p = new Promise(function (a, b) { res = a; rej = b; });
+          return { promise: p, resolve: res, reject: rej };
+        };
+      }
+    } catch (e) {}
+    try {
+      if (typeof Object.hasOwn !== 'function') {
+        Object.hasOwn = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+      }
+    } catch (e) {}
+    try {
+      if (typeof Array.prototype.findLast !== 'function') {
+        Array.prototype.findLast = function (fn, t) {
+          for (var i = this.length - 1; i >= 0; i--) { if (fn.call(t, this[i], i, this)) return this[i]; }
+          return undefined;
+        };
+      }
+    } catch (e) {}
+    try {
+      if (typeof String.prototype.replaceAll !== 'function') {
+        String.prototype.replaceAll = function (a, b) { return this.split(a).join(b); };
+      }
+    } catch (e) {}
+    try {
+      if (typeof g.WeakRef !== 'function') {
+        g.WeakRef = function (o) { this._o = o; };
+        g.WeakRef.prototype.deref = function () { return this._o; };
+      }
+    } catch (e) {}
+    try {
+      if (typeof g.structuredClone !== 'function') {
+        g.structuredClone = function clone(v) {
+          if (v === null || typeof v !== 'object') return v;
+          if (v instanceof Date) return new Date(v.getTime());
+          if (v instanceof ArrayBuffer) return v.slice(0);
+          if (ArrayBuffer.isView(v)) return new v.constructor(v.buffer.slice(0));
+          if (v instanceof Map) { var m = new Map(); v.forEach(function (x, k) { m.set(clone(k), clone(x)); }); return m; }
+          if (v instanceof Set) { var st = new Set(); v.forEach(function (x) { st.add(clone(x)); }); return st; }
+          if (Array.isArray(v)) return v.map(clone);
+          var o = {};
+          for (var k in v) { if (Object.prototype.hasOwnProperty.call(v, k)) o[k] = clone(v[k]); }
+          return o;
+        };
+      }
+    } catch (e) {}
+  }
+  compat();
 
   /* PDF.js 4+ بيتوزّع كـ ES module بس (نسخة legacy للمتصفحات القديمة): بنحمّله بـ import() ديناميكي.
      new Function عشان السكربت ده يفضل يتحمّل حتى لو المتصفح مبيفهمش import() (وساعتها بنعرض زر التحميل). */
@@ -91,8 +152,17 @@
     }
     function fail(e) {
       if (S.destroyed) return;
-      setStatus('تعذّر عرض الملف هنا.<br><a class="btn btn-primary btn-sm" href="' + esc(opt.downloadHref || opt.url) + '" download>تحميل الملف</a> <a class="btn btn-ghost btn-sm" href="' + esc(opt.url) + '" target="_blank" rel="noopener">فتح في نافذة</a>', true);
-      try { console.warn('pdf viewer', e); } catch (x) {}
+      // سبب مختصر (من غير روابط) — بيظهر تحت الأزرار عشان لو المشكلة اتكررت على جهاز معين يبان سببها من أول نظرة
+      var why = '';
+      try {
+        var raw = (e && (e.message || e.name || String(e))) || '';
+        why = String(raw).replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim().slice(0, 110);
+      } catch (x) {}
+      setStatus('تعذّر عرض الملف هنا.<br>' +
+        '<a class="btn btn-primary btn-sm" href="' + esc(opt.downloadHref || opt.url) + '" download>تحميل الملف</a> ' +
+        '<a class="btn btn-ghost btn-sm" href="' + esc(opt.url) + '" target="_blank" rel="noopener">فتح في نافذة</a>' +
+        (why ? '<span class="pv-why" dir="ltr" style="display:block;margin-top:8px;font-size:11px;line-height:1.5;opacity:.55;word-break:break-word">' + esc(why) + '</span>' : ''), true);
+      try { console.warn('pdf viewer failed', e, '| ua=' + navigator.userAgent + ' | pdfjs=' + PDFJS_VER); } catch (x) {}
     }
 
     /* ---------- التحميل بطلبات Range ---------- */
