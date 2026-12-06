@@ -733,6 +733,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#modal-close').addEventListener('click', () => $('#modal').close());
   window.addEventListener('hashchange', route);
   setupInstall();
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  // جوه تطبيق الأندرويد مفيش service worker خالص: عشان التطبيق ما يعلقش على نسخة قديمة من الكاش
+  if ('serviceWorker' in navigator && !/ElbiaaLibraryApp/.test(navigator.userAgent)) navigator.serviceWorker.register('sw.js').catch(() => {});
   loadLibrary(false);
 });
