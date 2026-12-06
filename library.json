@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-06T09:43:12.477565Z",
-  "count": 427,
+  "updated": "2026-12-06T09:43:29.253410Z",
+  "count": 426,
   "stages": [
     {
       "slug": "prep1",
@@ -3173,18 +3173,6 @@
       "size": 3330899,
       "date": "2026-12-05",
       "desc": "الفصل الدراسي الثاني 2025/2026"
-    },
-    {
-      "id": "pdfs-sec1-summaries-ملخص-قوانين-الرياضيات-أولى-ثانوي-ترم-ثاني-pdf",
-      "title": "ملخص قوانين الرياضيات - أولى ثانوي ترم ثاني",
-      "stage": "sec1",
-      "section": "summaries",
-      "file": "pdfs/sec1/summaries/ملخص قوانين الرياضيات - أولى ثانوي ترم ثاني.pdf",
-      "ref": null,
-      "pages": 6,
-      "size": 1166271,
-      "date": "2026-12-06",
-      "desc": ""
     },
     {
       "id": "pdfs-sec2-books-english-as-a-second-language-secondary-2-term-1-pdf",
