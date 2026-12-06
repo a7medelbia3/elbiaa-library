@@ -108,7 +108,11 @@
   };
 
   function mount(root, opt) {
+    /* الملف ممكن يبقى متاح على أكتر من مرآة: بنجرّب بالترتيب وأول واحدة تفشل (شبكة أو رد غلط)
+       بننتقل للي بعدها، ولما واحدة تنجح بنبلّغ app.js عشان زراير التحميل تتوجّه لنفس المرآة */
+    var MIRRORS = (opt.mirrors && opt.mirrors.length) ? opt.mirrors.slice() : [{ id: 'default', url: opt.url }];
     var S = {
+      url: MIRRORS[0].url, mi: 0,
       loaded: 0, wins: [[0, 128 * 1024]], pdf: null, n: 0, zoom: 1, cur: 1, pages: [], base: null, destroyed: false,
       cw: 0, io: null, rendering: 0, queue: [], dpr: Math.min(window.devicePixelRatio || 1, 2)
     };
@@ -123,7 +127,7 @@
         '<button type="button" class="pv-b pv-zoom" data-a="fit" aria-label="ملاءمة العرض">100%</button>' +
         '<button type="button" class="pv-b" data-a="in" aria-label="تكبير">' + ICON.plus + '</button>' +
         '<span class="pv-gap"></span>' +
-        '<a class="pv-b pv-dl" data-a="dl" href="' + esc(opt.downloadHref || opt.url) + '" download' + (opt.dlId ? ' data-dl="' + esc(opt.dlId) + '"' : '') + ' aria-label="تحميل الملف">' + ICON.dl + '</a>' +
+        '<a class="pv-b pv-dl" data-a="dl" href="' + esc(opt.downloadHref || MIRRORS[0].url) + '" download' + (opt.dlId ? ' data-dl="' + esc(opt.dlId) + '"' : '') + ' aria-label="تحميل الملف">' + ICON.dl + '</a>' +
         '<button type="button" class="pv-b" data-a="full" aria-label="ملء الشاشة">' + ICON.full + '</button>' +
       '</div>' +
       '<div class="pv-scroll" tabindex="0">' +
@@ -159,24 +163,27 @@
         why = String(raw).replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim().slice(0, 110);
       } catch (x) {}
       setStatus('تعذّر عرض الملف هنا.<br>' +
-        '<a class="btn btn-primary btn-sm" href="' + esc(opt.downloadHref || opt.url) + '" download>تحميل الملف</a> ' +
-        '<a class="btn btn-ghost btn-sm" href="' + esc(opt.url) + '" target="_blank" rel="noopener">فتح في نافذة</a>' +
+        '<a class="btn btn-primary btn-sm" href="' + esc(opt.downloadHref || MIRRORS[0].url) + '" download>تحميل الملف</a> ' +
+        '<a class="btn btn-ghost btn-sm" href="' + esc(opt.downloadHref || MIRRORS[0].url) + '" target="_blank" rel="noopener">فتح في نافذة</a>' +
         (why ? '<span class="pv-why" dir="ltr" style="display:block;margin-top:8px;font-size:11px;line-height:1.5;opacity:.55;word-break:break-word">' + esc(why) + '</span>' : ''), true);
       try { console.warn('pdf viewer failed', e, '| ua=' + navigator.userAgent + ' | pdfjs=' + PDFJS_VER); } catch (x) {}
     }
 
     /* ---------- التحميل بطلبات Range ---------- */
     function rangeFetch(begin, endExcl) {
-      return fetch(opt.url, { headers: { Range: 'bytes=' + begin + '-' + (endExcl - 1) } }).then(function (r) {
+      return fetch(S.url, { headers: { Range: 'bytes=' + begin + '-' + (endExcl - 1) } }).then(function (r) {
         if (r.status !== 206 && !(r.status === 200 && begin === 0)) throw new Error('range ' + r.status);
         return r.arrayBuffer();
       });
     }
     function makeSource(lib, headP) {
       var size = Number(opt.size) || 0;
-      var base = { cMapPacked: true, isEvalSupported: false, useSystemFonts: true };
+      /* disableRange: طلب بـ Range على نطاق مختلف بيحتاج preflight، و raw.githubusercontent
+         وبعض المرايا بترفض الـ preflight (403) فالطلب كله يفشل بـ Failed to fetch.
+         من غير Range الطلب بيبقى GET بسيط وبيشتغل على كل المرايا. */
+      var base = { cMapPacked: true, isEvalSupported: false, useSystemFonts: true, disableRange: true };
       // PDF.js 6 مع نقل Range بتاعنا كان بيكرّر الطلبات على الملفات الكبيرة (اتحمّل أكتر من حجم الملف)، فبنستخدم التحميل المتدفّق العادي (طلب واحد) مع عدّاد تقدّم
-      if (!USE_RANGE || !size || size <= 6 * 1048576) { base.url = opt.url; return Promise.resolve(base); }
+      if (!USE_RANGE || !size || size <= 6 * 1048576) { base.url = S.url; return Promise.resolve(base); }
       var first = Math.min(size, 128 * 1024);
       return (headP || rangeFetch(0, first)).then(function (buf) {
         if (!buf || buf.byteLength !== first) throw new Error('no range support');
@@ -195,7 +202,7 @@
         base.range = t; base.length = size;
         base.disableAutoFetch = true; base.disableStream = true;
         return base;
-      }).catch(function () { return { url: opt.url, cMapPacked: true, isEvalSupported: false, useSystemFonts: true }; });
+      }).catch(function () { return { url: S.url, cMapPacked: true, isEvalSupported: false, useSystemFonts: true, disableRange: true }; });
     }
 
     /* ---------- التخطيط ---------- */
@@ -406,19 +413,36 @@
     var openTimes = {};
     S.waiting = true;
     // نبدأ تحميل المكتبة وأول جزء من الملف في نفس الوقت
-    var headP = (USE_RANGE && Number(opt.size) > 6 * 1048576) ? rangeFetch(0, 128 * 1024).catch(function () { return null; }) : null;
-    loadLib().then(function (lib) {
-      openTimes.lib = Math.round(performance.now() - t0);
-      return makeSource(lib, headP).then(function (src) {
-        openTimes.src = Math.round(performance.now() - t0);
-        S.mode = src.range ? 'range' : 'stream';
-        var task = lib.getDocument(src);
-        task.onProgress = function (pr) { if (pr && pr.loaded) { S.loaded = pr.loaded; showProgress(); } };
-        return task.promise;
+    function openOne() {
+      return loadLib().then(function (lib) {
+        openTimes.lib = openTimes.lib || Math.round(performance.now() - t0);
+        return makeSource(lib).then(function (src) {
+          openTimes.src = Math.round(performance.now() - t0);
+          S.mode = src.range ? 'range' : 'stream';
+          var task = lib.getDocument(src);
+          task.onProgress = function (pr) { if (pr && pr.loaded) { S.loaded = pr.loaded; showProgress(); } };
+          return task.promise;
+        });
       });
-    }).then(function (pdf) {
+    }
+    function openNext(i) {
+      S.mi = Math.min(i, MIRRORS.length - 1);
+      S.url = MIRRORS[S.mi].url;
+      return openOne().catch(function (err) {
+        try { if (S.pdf) { S.pdf.destroy(); S.pdf = null; } } catch (e) {}
+        if (i + 1 < MIRRORS.length) {
+          try { console.warn('pdf mirror failed:', MIRRORS[S.mi].id, (err && err.message) || err); } catch (e) {}
+          return openNext(i + 1);
+        }
+        throw err;
+      });
+    }
+    openNext(0).then(function (pdf) {
       if (S.destroyed) { try { pdf.destroy(); } catch (e) {} return; }
       S.pdf = pdf; S.n = pdf.numPages; openTimes.doc = Math.round(performance.now() - t0);
+      var dlA = root.querySelector('.pv-dl');
+      if (dlA) dlA.href = S.url;
+      if (opt.onMirror) { try { opt.onMirror(MIRRORS[S.mi].id, S.url); } catch (e) {} }
       totalEl.textContent = S.n;
       return pdf.getPage(1).then(function (p1) {
         var v = p1.getViewport({ scale: 1 });

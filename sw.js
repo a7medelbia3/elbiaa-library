@@ -1,4 +1,4 @@
-const CACHE = 'qaisser-v11';
+const CACHE = 'qaisser-v12';
 const SHELL = ['./', './index.html', './assets/style.css', './assets/app.js', './manifest.webmanifest', './icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './assets/pdfviewer.js'];
 
 self.addEventListener('install', (e) => {
@@ -13,6 +13,8 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  // ملفات الـ PDF وطلبات الـ Range ممنوع الـ SW يلمسها خالص: لا كاش ولا اعتراض — بتروح للشبكة مباشرة
+  if (/\.pdf($|\?)/i.test(url.pathname) || req.headers.get('range')) return;
   if (url.origin !== location.origin) return;
   // لوحة التحكم دايمًا من الشبكة (من غير كاش) عشان التحديثات تبان فورًا
   if (/admin\.html$|\/assets\/admin\./.test(url.pathname)) return;

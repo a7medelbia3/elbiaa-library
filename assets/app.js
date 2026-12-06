@@ -7,13 +7,36 @@ const CONFIG = {
   repo: 'elbiaa-library',
   branch: 'main',
   pdfBranch: 'pdfs-store',       // ملفات الـ PDF بتتخزن على فرع لوحده عشان الموقع يفضل صغير
-  pdfBase: 'https://rawcdn.githack.com/a7medelbia3/elbiaa-library/',
+  /* مرايا ملفات الـ PDF بالترتيب. raw.githubusercontent الأول لأنه بيشتغل على شبكات كتير
+     (منها مصر — rawcdn.githack.com مش بيتحل أصلاً على بعض الشبكات)، ولو مرآة فشلت
+     العارض بينتقل للي بعدها لوحده. max = أكبر حجم مسموح على المرآة (jsDelivr و statically بيرفضوا الكبير). */
+  pdfMirrors: [
+    { id: 'raw',        base: 'https://raw.githubusercontent.com/a7medelbia3/elbiaa-library/', max: 0 },
+    { id: 'jsdelivr',   base: 'https://cdn.jsdelivr.net/gh/a7medelbia3/elbiaa-library@', max: 20 * 1048576 },
+    { id: 'githack',    base: 'https://rawcdn.githack.com/a7medelbia3/elbiaa-library/', max: 0 },
+    { id: 'statically', base: 'https://cdn.statically.io/gh/a7medelbia3/elbiaa-library@', max: 20 * 1048576 }
+  ],
   whatsapp: 'https://wa.me/201025238488',
   autoDiscover: true,          // استكشاف ملفات PDF المرفوعة في مجلد pdfs
   treeCacheMs: 10 * 60 * 1000  // مدة كاش قائمة الملفات
 };
-/* رابط ملف الـ PDF من الـ CDN: يفتح في المتصفح مباشرة حتى على الموبايل */
-const pdfUrl = (b) => CONFIG.pdfBase + (b.ref || CONFIG.pdfBranch) + '/' + encodeURI(b.file);
+/* ---------- مرايا ملفات الـ PDF ----------
+   بنرجّع كل المرايا المتاحة للملف بالترتيب، والمرآة اللي نجحت قبل كده بتتقدم الأول
+   (محفوظة في localStorage) عشان مش نعيد التجربة على كل فتح. */
+const MIRROR_KEY = 'q_pdf_mirror';
+function pdfMirrors(b) {
+  const size = Number(b.size) || 0;
+  let list = CONFIG.pdfMirrors.filter(m => !m.max || size <= m.max);
+  const good = store.get(MIRROR_KEY, null);
+  if (good) {
+    const i = list.findIndex(m => m.id === good);
+    if (i > 0) list = [list[i]].concat(list.slice(0, i), list.slice(i + 1));
+  }
+  const branch = b.ref || CONFIG.pdfBranch;
+  return list.map(m => ({ id: m.id, url: m.base + branch + '/' + encodeURI(b.file) }));
+}
+/* أول مرآة = الرابط الافتراضي (زرار التحميل وفتح في نافذة) */
+const pdfUrl = (b) => pdfMirrors(b)[0].url;
 
 /* ---------- عدّاد الزيارات والتحميلات ----------
    Abacus (abacus.jasoncameron.dev): خدمة عدّ مجانية، من غير حساب ولا تسجيل.
@@ -392,7 +415,8 @@ function renderBook(id) {
   }
   addRecent(b.id);
   countBookView(b.id);
-  const url = pdfUrl(b);
+  const mirrors = pdfMirrors(b);
+  const url = mirrors[0].url;
   const shareUrl = location.href;
   const tags = [
     `<span class="tag green">${esc(stageLabel(b.stage))}</span>`,
@@ -428,7 +452,7 @@ function renderBook(id) {
       </div>
       <div id="pv-root" class="pv-root" dir="rtl"></div>
     </div>`;
-  mountViewer(b, url);
+  mountViewer(b, mirrors);
   const cl = $('#copy-link');
   if (cl) cl.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(shareUrl); toast('تم نسخ الرابط'); }
@@ -546,10 +570,19 @@ function refreshLibrary() {
 /* ---------- routing ---------- */
 /* عارض الـ PDF داخل الصفحة (assets/pdfviewer.js بيتحمّل أول ما حد يفتح ملف) */
 let pvScript = null;
-function mountViewer(b, url) {
+function mountViewer(b, mirrors) {
   const root = $('#pv-root');
   if (!root) return;
-  const go = () => { window._pv = window.QViewer.mount(root, { url, size: b.size, title: b.title, downloadHref: url, dlId: b.id }); };
+  const url = mirrors[0].url;
+  /* لما مرآة تنجح: زراير التحميل/الفتح تتوجّه لنفس المرآة، والمرآة تتفتكر للمرات الجاية */
+  const onMirror = (id, mUrl) => {
+    store.set(MIRROR_KEY, id);
+    const dl = document.querySelector('.book-actions a[data-dl]');
+    const op = document.querySelector('.book-actions a[target="_blank"]');
+    if (dl) dl.href = mUrl;
+    if (op) op.href = mUrl;
+  };
+  const go = () => { window._pv = window.QViewer.mount(root, { url, mirrors, size: b.size, title: b.title, downloadHref: url, dlId: b.id, onMirror }); };
   if (window.QViewer) return go();
   if (!pvScript) pvScript = new Promise((res, rej) => {
     const s = document.createElement('script');
