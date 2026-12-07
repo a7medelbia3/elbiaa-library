@@ -99,9 +99,9 @@ const STAGE_LABELS = {
 };
 const STAGE_ORDER = ['prep1','prep2','prep3','sec1','sec2','sec3','primary','other'];
 const STAGE_COLORS = {
-  prep1:'#2E6B57', prep2:'#2F6377', prep3:'#5E6F35',
-  sec1:'#8A5A2B', sec2:'#7B3A44', sec3:'#3E4A72',
-  primary:'#6B4B7A', other:'#46524C'
+  prep1:'#3B7A6B', prep2:'#3A6F92', prep3:'#6C7F45',
+  sec1:'#9A6B3A', sec2:'#8A4B5C', sec3:'#4A5C8E',
+  primary:'#7A5C8A', other:'#5A6670'
 };
 const SECTION_LABELS = {
   notes:'مذكرات', books:'كتب', summaries:'ملخصات', exams:'امتحانات',
@@ -146,7 +146,7 @@ const fmtSize = (b) => { if (!b) return ''; const mb = b / 1048576; return mb >=
 const fmtDate = (d) => { if (!d) return ''; const t = new Date(d); if (isNaN(t)) return ''; return t.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }); };
 const stageLabel = (s) => STAGE_LABELS[s] || (s ? String(s).replace(/[-_]/g, ' ') : 'عام');
 const sectionLabel = (s) => SECTION_LABELS[s] || (s ? String(s).replace(/[-_]/g, ' ') : 'ملفات');
-const stageColor = (s) => STAGE_COLORS[s] || '#46524C';
+const stageColor = (s) => STAGE_COLORS[s] || '#5A6670';
 const titleFromFile = (p) => {
   const base = decodeURIComponent(String(p).split('/').pop().replace(/\.pdf$/i, ''));
   return base.replace(/[_]+/g, ' ').replace(/\s{2,}/g, ' ').trim();
@@ -371,15 +371,17 @@ function renderHome() {
   /* جوه صف معيّن الهيرو بيصغر: العنوان هو الصف، والسطر بيقول الملفات مقسّمة على
      كام مادة — عشان أول قسم مادة يبان من غير ما المستخدم ينزل نص الشاشة */
   const hero = state.stage === 'all'
-    ? `<section class="hero">
-    <div>
+    ? `<section class="ht">
+    <figure class="ht-photo"><img src="assets/img/teacher.jpg" alt="مستر أحمد البياع" width="900" height="563" fetchpriority="high"></figure>
+    <div class="ht-body">
+      <span class="ht-kicker">إعداد مستر أحمد البياع</span>
       <h1>مكتبة <span>القيصر</span></h1>
-      <p>مذكرات وملخصات وكتب وامتحانات PDF، مرتبة حسب الصف. حمّل أو اقرأ الملف مباشرة من المتصفح.</p>
-    </div>
-    <div class="hero-stats">
-      <div class="stat"><b>${state.books.length}</b><span>ملف</span></div>
-      <div class="stat"><b>${Object.keys(stageCounts()).length}</b><span>صف دراسي</span></div>
-      <div class="stat"><b>${lastDate ? esc(new Date(lastDate).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' })) : '—'}</b><span>آخر إضافة</span></div>
+      <p>مذكرات وملخصات وكتب وامتحانات PDF، مرتبة حسب الصف والمادة. اقرأ الملف أو حمّله مباشرة.</p>
+      <div class="ht-stats">
+        <div class="stat"><b>${state.books.length}</b><span>ملف</span></div>
+        <div class="stat"><b>${Object.keys(stageCounts()).length}</b><span>صف دراسي</span></div>
+        <div class="stat"><b>${lastDate ? esc(new Date(lastDate).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' })) : '—'}</b><span>آخر إضافة</span></div>
+      </div>
     </div>
   </section>`
     : `<section class="hero hero-stage">
@@ -571,7 +573,7 @@ function toast(msg) {
 }
 /* المظهر الافتراضي فاتح. قبل كده كان بيمشي على إعداد النظام، وده اللي كان بيخلي
    الموقع غامق على موبايل المستخدم. اختياره من زرار المظهر بيتحفظ وبيكسب دايمًا. */
-const THEME_COLOR = { light: '#FBF6EC', dark: '#0D1613' };
+const THEME_COLOR = { light: '#F4F6F8', dark: '#0E1620' };
 function applyTheme(t) {
   t = t === 'dark' ? 'dark' : 'light';
   document.documentElement.dataset.theme = t;

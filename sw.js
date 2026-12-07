@@ -1,5 +1,5 @@
-const CACHE = 'qaisser-v13';
-const SHELL = ['./', './index.html', './assets/style.css', './assets/subjects.js', './assets/app.js', './manifest.webmanifest', './icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './assets/pdfviewer.js'];
+const CACHE = 'qaisser-v14';
+const SHELL = ['./', './index.html', './assets/style.css', './assets/fonts.css', './assets/fonts/ibm-plex-sans-arabic-400-ar.woff2', './assets/fonts/ibm-plex-sans-arabic-400-lat.woff2', './assets/fonts/ibm-plex-sans-arabic-600-ar.woff2', './assets/fonts/zain-800-ar.woff2', './assets/fonts/zain-900-ar.woff2', './assets/img/teacher.jpg', './assets/img/teacher-avatar.jpg', './assets/subjects.js', './assets/app.js', './manifest.webmanifest', './icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './assets/pdfviewer.js'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
