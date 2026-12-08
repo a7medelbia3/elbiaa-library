@@ -38,6 +38,29 @@ function pdfMirrors(b) {
 /* أول مرآة = الرابط الافتراضي (زرار التحميل وفتح في نافذة) */
 const pdfUrl = (b) => pdfMirrors(b)[0].url;
 
+/* ---------- إعادة المحاولة عند 429 ----------
+   raw.githubusercontent بيرد 429 (Too Many Requests) لما طلبات الملفات تتزاحم عليه.
+   قبل ما المتصفح ينزّل الملف بنعمل HEAD صغير بإعادة محاولة وتأخير متزايد، ولو الفشل فضل
+   بنكمّل التحميل عادي — الزائر ما بيخسرش حاجة. */
+const RETRY_DELAYS = [700, 1600, 3200, 6000];
+function waitMs(i) { return RETRY_DELAYS[Math.min(i, RETRY_DELAYS.length - 1)]; }
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function probeFile(url, tries) {
+  tries = tries || 4;
+  for (let i = 0; i < tries; i++) {
+    try {
+      const r = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+      if (r.ok || r.status === 206) return true;
+      if (!(r.status === 429 || r.status >= 500)) return true;
+      const ra = Number(r.headers.get('retry-after'));
+      await sleep(ra > 0 ? Math.min(ra * 1000, 8000) : waitMs(i));
+    } catch (e) {
+      await sleep(waitMs(i));
+    }
+  }
+  return false;
+}
+
 /* ---------- عدّاد الزيارات والتحميلات ----------
    Abacus (abacus.jasoncameron.dev): خدمة عدّ مجانية، من غير حساب ولا تسجيل.
    بيسجّل رقم بس — مفيش أي بيانات شخصية عن الزائر. */
@@ -728,6 +751,28 @@ document.addEventListener('DOMContentLoaded', () => {
     const a = e.target && e.target.closest ? e.target.closest('a[data-dl]') : null;
     if (a) countDownload(a.getAttribute('data-dl'));
   }, true);
+  /* التحميل: فحص سريع بإعادة المحاولة قبل ما نسيب المتصفح ينزّل، ولو الفحص فشل بنكمّل التحميل برضه */
+  document.addEventListener('click', (e) => {
+    const a = e.target && e.target.closest ? e.target.closest('a[data-dl]') : null;
+    if (!a || a.dataset.busy === '1') return;
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!/^https?:/i.test(a.href)) return;
+    e.preventDefault();
+    a.dataset.busy = '1';
+    toast('جاري تجهيز التحميل…');
+    probeFile(a.href).then((ok) => {
+      delete a.dataset.busy;
+      if (!ok) toast('السيرفر مشغول — لو التحميل ما بدأش اضغط تاني');
+      const t = document.createElement('a');
+      t.href = a.href;
+      t.download = a.getAttribute('download') || '';
+      t.rel = 'noopener';
+      t.style.display = 'none';
+      document.body.appendChild(t);
+      t.click();
+      t.remove();
+    });
+  });
   const syncHdr = () => document.documentElement.style.setProperty('--hdr', $('#hdr').offsetHeight + 'px');
   syncHdr();
   addEventListener('resize', syncHdr);

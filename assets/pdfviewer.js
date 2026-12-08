@@ -15,6 +15,18 @@
   var libPromise = null;
   var USE_RANGE = false;
 
+  /* ---------- إعادة المحاولة عند 429 ----------
+     raw.githubusercontent بيرد 429 لما طلبات الملفات تتزاحم. بنعيد المحاولة على نفس المرآة
+     بتأخير متزايد قبل ما ننتقل لمرآة تانية، عشان الزائر ما يشوفش فشل من أول محاولة. */
+  var RETRY_DELAYS = [700, 1600, 3200, 6000];
+  var RETRY_TRIES = 2;
+  function waitMs(i) { return RETRY_DELAYS[Math.min(i, RETRY_DELAYS.length - 1)]; }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function isRetryable(err) {
+    var m = String((err && (err.message || err.name)) || err || '');
+    return /429|too many|rate.?limit|Failed to fetch|NetworkError|network|stalled|timeout|Load failed/i.test(m);
+  }
+
   /* ---------- توافق مع المحركات الأقدم ----------
      PDF.js 6 (حتى نسخة legacy) بيستخدم واجهات جافاسكريبت حديثة:
      Promise.withResolvers (كروم 119+) و structuredClone (كروم 98+) و Object.hasOwn و findLast.
@@ -163,17 +175,39 @@
         why = String(raw).replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim().slice(0, 110);
       } catch (x) {}
       setStatus('تعذّر عرض الملف هنا.<br>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-a="retry">إعادة المحاولة</button> ' +
         '<a class="btn btn-primary btn-sm" href="' + esc(opt.downloadHref || MIRRORS[0].url) + '" download>تحميل الملف</a> ' +
         '<a class="btn btn-ghost btn-sm" href="' + esc(opt.downloadHref || MIRRORS[0].url) + '" target="_blank" rel="noopener">فتح في نافذة</a>' +
         (why ? '<span class="pv-why" dir="ltr" style="display:block;margin-top:8px;font-size:11px;line-height:1.5;opacity:.55;word-break:break-word">' + esc(why) + '</span>' : ''), true);
       try { console.warn('pdf viewer failed', e, '| ua=' + navigator.userAgent + ' | pdfjs=' + PDFJS_VER); } catch (x) {}
+      var rb = statusEl.querySelector('[data-a="retry"]');
+      if (rb) rb.addEventListener('click', function () { restart(); });
+    }
+    /* إعادة التحميل من غير ما الزائر يعمل ريفريش للصفحة */
+    function restart() {
+      if (S.destroyed) return;
+      try { if (S.task) { S.task.destroy(); S.task = null; } } catch (e) {}
+      try { if (S.pdf) { S.pdf.destroy(); S.pdf = null; } } catch (e) {}
+      S.loaded = 0; S.wins = [[0, 128 * 1024]]; S.rendering = 0; S.queue = []; S.mi = 0;
+      S.url = MIRRORS[0].url;
+      S.pages.forEach(function (p) { unrender(p); });
+      S.pages = []; pagesEl.innerHTML = ''; S.waiting = true;
+      setStatus('جاري إعادة المحاولة…');
+      start();
     }
 
     /* ---------- التحميل بطلبات Range ---------- */
-    function rangeFetch(begin, endExcl) {
+    function rangeFetch(begin, endExcl, tries) {
+      tries = tries || 0;
       return fetch(S.url, { headers: { Range: 'bytes=' + begin + '-' + (endExcl - 1) } }).then(function (r) {
+        if (r.status === 429 && tries < RETRY_TRIES) {
+          return sleep(waitMs(tries)).then(function () { return rangeFetch(begin, endExcl, tries + 1); });
+        }
         if (r.status !== 206 && !(r.status === 200 && begin === 0)) throw new Error('range ' + r.status);
         return r.arrayBuffer();
+      }, function (err) {
+        if (tries < RETRY_TRIES) return sleep(waitMs(tries)).then(function () { return rangeFetch(begin, endExcl, tries + 1); });
+        throw err;
       });
     }
     function makeSource(lib, headP) {
@@ -427,7 +461,8 @@
       });
     }
     /* لو مرآة علّقت (دومين محجوب بيردش ولا بيفضل معلّق) بننتقل للي بعدها بعد 12 ثانية من غير أي تقدّم */
-    function openNext(i) {
+    function openNext(i, tries) {
+      tries = tries || 0;
       S.mi = Math.min(i, MIRRORS.length - 1);
       S.url = MIRRORS[S.mi].url;
       var last = Date.now(), wd = null;
@@ -442,14 +477,19 @@
         done();
         try { if (S.task) { S.task.destroy(); S.task = null; } } catch (e) {}
         try { if (S.pdf) { S.pdf.destroy(); S.pdf = null; } } catch (e) {}
+        if (isRetryable(err) && tries < RETRY_TRIES) {
+          try { console.warn('pdf mirror busy, retrying:', MIRRORS[S.mi].id, tries + 1, (err && err.message) || err); } catch (e) {}
+          setStatus('السيرفر مشغول… بنعيد المحاولة (' + (tries + 1) + ' من ' + RETRY_TRIES + ')');
+          return sleep(waitMs(tries)).then(function () { return openNext(i, tries + 1); });
+        }
         if (i + 1 < MIRRORS.length) {
           try { console.warn('pdf mirror failed:', MIRRORS[S.mi].id, (err && err.message) || err); } catch (e) {}
-          return openNext(i + 1);
+          return openNext(i + 1, 0);
         }
         throw err;
       });
     }
-    openNext(0).then(function (pdf) {
+    function start() { return openNext(0, 0).then(function (pdf) {
       if (S.destroyed) { try { pdf.destroy(); } catch (e) {} return; }
       S.pdf = pdf; S.n = pdf.numPages; openTimes.doc = Math.round(performance.now() - t0);
       var dlA = root.querySelector('.pv-dl');
@@ -477,6 +517,8 @@
         }, 50);
       });
     }).catch(fail);
+    }
+    start();
 
     return {
       destroy: function () {
