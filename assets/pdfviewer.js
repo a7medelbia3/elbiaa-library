@@ -201,7 +201,10 @@
       tries = tries || 0;
       return fetch(S.url, { headers: { Range: 'bytes=' + begin + '-' + (endExcl - 1) } }).then(function (r) {
         if (r.status === 429 && tries < RETRY_TRIES) {
-          return sleep(waitMs(tries)).then(function () { return rangeFetch(begin, endExcl, tries + 1); });
+          /* لو السيرفر بعت Retry-After بنحترمه (بحد أقصى 8 ثواني) بدل التأخير الثابت */
+          var ra = Number(r.headers.get('retry-after'));
+          var d = ra > 0 ? Math.min(ra * 1000, 8000) : waitMs(tries);
+          return sleep(d).then(function () { return rangeFetch(begin, endExcl, tries + 1); });
         }
         if (r.status !== 206 && !(r.status === 200 && begin === 0)) throw new Error('range ' + r.status);
         return r.arrayBuffer();
