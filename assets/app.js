@@ -859,7 +859,7 @@ function route() {
     renderHome();
   }
 }
-function render() { renderStagebar(); route(); }
+function render() { route(); renderStagebar(); }
 
 /* ---------- init ---------- */
 document.addEventListener('DOMContentLoaded', () => {
