@@ -408,10 +408,10 @@ function heroStages() {
 /* كروت المراحل الثلاث على الهوم */
 function stageCardsHTML() {
   const counts = stageCounts();
-  return `<div class="stagecards" role="list">${GROUPS.map(g => {
+  return `<div class="stagecards">${GROUPS.map(g => {
     const n = g.stages.reduce((t, k) => t + (counts[k] || 0), 0);
     const grades = g.stages.filter(k => counts[k]).length;
-    return `<button class="stagecard" role="listitem" data-group="${g.key}" style="--sc:${g.color}">
+    return `<button type="button" class="stagecard" data-group="${g.key}" style="--sc:${g.color}">
       <span class="sc-k">${esc(g.label)}</span>
       <span class="sc-h">${esc(g.hint)}</span>
       <span class="sc-n">${n ? fileCount(n) : 'فاضي لسه'}${grades ? ` · ${grades} صفوف` : ''}</span>
@@ -423,9 +423,9 @@ function stageCardsHTML() {
 /* كروت الصفوف جوه المرحلة */
 function gradeCardsHTML(group) {
   const counts = stageCounts();
-  return `<div class="stagecards grades" role="list">${group.stages.map(k => {
+  return `<div class="stagecards grades">${group.stages.map(k => {
     const n = counts[k] || 0;
-    return `<button class="stagecard grade" role="listitem" data-grade="${esc(k)}" style="--sc:${stageColor(k)}"${n ? '' : ' disabled'}>
+    return `<button type="button" class="stagecard grade" data-grade="${esc(k)}" style="--sc:${stageColor(k)}"${n ? '' : ' disabled'}>
       <span class="sc-k">${esc(stageLabel(k))}</span>
       <span class="sc-n">${n ? fileCount(n) : 'مفيش ملفات بعد'}</span>
       <span class="sc-go" aria-hidden="true">‹</span>
