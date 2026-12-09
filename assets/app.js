@@ -350,8 +350,8 @@ function renderStagebar() {
     if (state.subject !== 'all' && !state.books.some(b => b.subject === state.subject && (state.stage === 'all' || b.stage === state.stage))) {
       state.subject = 'all'; store.set('q_subject', 'all');
     }
-    if (location.hash && location.hash !== '#/') location.hash = '#/';
-    render();
+    const target = state.stage === 'all' ? '#/' : '#/grade/' + encodeURIComponent(state.stage);
+    if (location.hash === target) render(); else location.hash = target;
   }));
 }
 
@@ -443,7 +443,7 @@ function pagerHTML(total, page) {
   else {
     nums += num(1);
     if (page > 3) nums += '<span class="pg-dots">…</span>';
-    for (let p = Math.max(2, page - 1); p <= Math.min(pages - 1, page + 1); p++) nums += num(p);
+    for (let p = Math.max(2, page - 2); p <= Math.min(pages - 1, page + 2); p++) nums += num(p);
     if (page < pages - 2) nums += '<span class="pg-dots">…</span>';
     nums += num(pages);
   }
@@ -854,7 +854,8 @@ function route() {
     renderHome();
   }
   else {
-    state.group = store.get('q_group', '') || groupOf(store.get('q_stage', 'all'));
+    state.stage = 'all'; store.set('q_stage', 'all');
+    state.group = ''; store.set('q_group', '');
     renderHome();
   }
 }
