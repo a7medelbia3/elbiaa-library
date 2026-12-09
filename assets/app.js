@@ -107,6 +107,22 @@ const STAGE_COLORS = {
   sec1:'#9A6B3A', sec2:'#8A4B5C', sec3:'#4A5C8E',
   primary:'#7A5C8A', other:'#5A6670'
 };
+/* ---------- المراحل الثلاث + الترقيم ----------
+   الهوم بقى بيعرض المراحل (ابتدائي/إعدادي/ثانوي)، والمرحلة بتعرض صفوفها،
+   والصف بيعرض مواده وملفاته. الملفات نفسها بتتقسم 20 في الصفحة. */
+const GROUPS = [
+  { key: 'prim', label: 'ابتدائي', hint: 'من الأول للسادس الابتدائي', color: '#8A6E4B',
+    stages: ['prim1','prim2','prim3','prim4','prim5','prim6'] },
+  { key: 'prep', label: 'إعدادي', hint: 'من الأول للثالث الإعدادي', color: '#3B7A6B',
+    stages: ['prep1','prep2','prep3'] },
+  { key: 'sec', label: 'ثانوي', hint: 'من الأول للثالث الثانوي', color: '#9A6B3A',
+    stages: ['sec1','sec2','sec3'] }
+];
+const groupByKey = (k) => GROUPS.find(g => g.key === k) || null;
+const groupOf = (s) => (GROUPS.find(g => g.stages.indexOf(s) >= 0) || {}).key || '';
+const PER_PAGE = 20;
+const arDigit = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+
 const SECTION_LABELS = {
   notes:'مذكرات', books:'كتب', summaries:'ملخصات', exams:'امتحانات',
   reviews:'مراجعات', models:'نماذج', homework:'واجبات', tests:'اختبارات', other:'ملفات'
@@ -170,6 +186,8 @@ const state = {
   subject: store.get('q_subject', 'all'),
   sort: store.get('q_sort', 'new'),
   view: store.get('q_view', 'grid'),
+  page: 1,
+  group: store.get('q_group', '') || groupOf(store.get('q_stage', 'all')),
   q: ''
 };
 
@@ -325,6 +343,9 @@ function renderStagebar() {
   }
   $$('#stagebar .chip[data-stage]').forEach(el => el.addEventListener('click', () => {
     state.stage = el.dataset.stage; store.set('q_stage', state.stage);
+    state.group = el.dataset.stage === 'all' ? '' : groupOf(el.dataset.stage);
+    store.set('q_group', state.group);
+    state.page = 1;
     /* لو المادة المختارة مش موجودة في الصف الجديد، نرجّع الفلتر لكل المواد */
     if (state.subject !== 'all' && !state.books.some(b => b.subject === state.subject && (state.stage === 'all' || b.stage === state.stage))) {
       state.subject = 'all'; store.set('q_subject', 'all');
@@ -366,32 +387,103 @@ function emptyState(title, text, cta) {
   return `<div class="state"><div class="em">📚</div><h3>${esc(title)}</h3><p>${esc(text)}</p>${cta || ''}</div>`;
 }
 
-function renderHome() {
-  const list = visibleBooks();
-  const base = scopedBooks();
-  const parts = partitionsOf(list);
-  const sections = sectionsPresent();
+function heroStages() {
+  const counts = stageCounts();
   const lastDate = state.books.map(b => b.date).filter(Boolean).sort().pop();
-  /* جوه صف معيّن الهيرو بيصغر: العنوان هو الصف، والسطر بيقول الملفات مقسّمة على
-     كام مادة — عشان أول قسم مادة يبان من غير ما المستخدم ينزل نص الشاشة */
-  const hero = state.stage === 'all'
-    ? `<section class="ht">
+  return `<section class="ht">
     <figure class="ht-photo"><img src="assets/img/teacher.jpg" alt="مستر أحمد البياع" width="900" height="563" fetchpriority="high"></figure>
     <div class="ht-body">
       <span class="ht-kicker">إعداد مستر أحمد البياع</span>
       <h1>مكتبة <span>القيصر</span></h1>
-      <p>مذكرات وملخصات وكتب وامتحانات PDF، مرتبة حسب الصف والمادة. اقرأ الملف أو حمّله مباشرة.</p>
+      <p>مذكرات وملخصات وكتب وامتحانات PDF، مرتبة حسب المرحلة والصف والمادة. اقرأ الملف أو حمّله مباشرة.</p>
       <div class="ht-stats">
         <div class="stat"><b>${state.books.length}</b><span>ملف</span></div>
-        <div class="stat"><b>${Object.keys(stageCounts()).length}</b><span>صف دراسي</span></div>
+        <div class="stat"><b>${Object.keys(counts).length}</b><span>صف دراسي</span></div>
         <div class="stat"><b>${lastDate ? esc(new Date(lastDate).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' })) : '—'}</b><span>آخر إضافة</span></div>
       </div>
     </div>
-  </section>`
+  </section>`;
+}
+
+/* كروت المراحل الثلاث على الهوم */
+function stageCardsHTML() {
+  const counts = stageCounts();
+  return `<div class="stagecards" role="list">${GROUPS.map(g => {
+    const n = g.stages.reduce((t, k) => t + (counts[k] || 0), 0);
+    const grades = g.stages.filter(k => counts[k]).length;
+    return `<button class="stagecard" role="listitem" data-group="${g.key}" style="--sc:${g.color}">
+      <span class="sc-k">${esc(g.label)}</span>
+      <span class="sc-h">${esc(g.hint)}</span>
+      <span class="sc-n">${n ? fileCount(n) : 'فاضي لسه'}${grades ? ` · ${grades} صفوف` : ''}</span>
+      <span class="sc-go" aria-hidden="true">‹</span>
+    </button>`;
+  }).join('')}</div>`;
+}
+
+/* كروت الصفوف جوه المرحلة */
+function gradeCardsHTML(group) {
+  const counts = stageCounts();
+  return `<div class="stagecards grades" role="list">${group.stages.map(k => {
+    const n = counts[k] || 0;
+    return `<button class="stagecard grade" role="listitem" data-grade="${esc(k)}" style="--sc:${stageColor(k)}"${n ? '' : ' disabled'}>
+      <span class="sc-k">${esc(stageLabel(k))}</span>
+      <span class="sc-n">${n ? fileCount(n) : 'مفيش ملفات بعد'}</span>
+      <span class="sc-go" aria-hidden="true">‹</span>
+    </button>`;
+  }).join('')}</div>`;
+}
+
+/* الترقيم: ١ ٢ ٣ … وبيعرض اللي حوالين الصفحة الحالية لو الصفحات كتير */
+function pagerHTML(total, page) {
+  const pages = Math.ceil(total / PER_PAGE);
+  if (pages <= 1) return '';
+  const num = (p) => `<button class="pg" data-page="${p}"${p === page ? ' aria-current="page"' : ''}>${arDigit(p)}</button>`;
+  let nums = '';
+  if (pages <= 7) { for (let p = 1; p <= pages; p++) nums += num(p); }
+  else {
+    nums += num(1);
+    if (page > 3) nums += '<span class="pg-dots">…</span>';
+    for (let p = Math.max(2, page - 1); p <= Math.min(pages - 1, page + 1); p++) nums += num(p);
+    if (page < pages - 2) nums += '<span class="pg-dots">…</span>';
+    nums += num(pages);
+  }
+  return `<nav class="pager" aria-label="التنقل بين الصفحات">
+    <button class="pg nav" data-page="${page - 1}"${page === 1 ? ' disabled' : ''}>السابق</button>
+    <div class="pg-nums">${nums}</div>
+    <button class="pg nav" data-page="${page + 1}"${page === pages ? ' disabled' : ''}>التالي</button>
+  </nav>`;
+}
+
+function renderHome() {
+  const group = groupByKey(state.group);
+  const inGrade = state.stage !== 'all';
+  const list = visibleBooks();
+  const base = scopedBooks();
+  const sections = sectionsPresent();
+  const filtering = state.section !== 'all' || state.subject !== 'all' || !!state.q;
+  const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+  const page = Math.min(Math.max(1, state.page || 1), pages);
+  state.page = page;
+  const pageList = list.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+  const parts = partitionsOf(pageList);
+  const showStages = !inGrade && !group && !filtering;
+  const showGrades = !inGrade && !!group && !filtering;
+  const showList = inGrade || filtering || showStages;
+
+  const hero = showStages || showGrades
+    ? (showStages ? heroStages()
+      : `<section class="hero hero-stage">
+    <div class="crumbs"><button class="linkbtn" data-group="">المراحل</button><span>/</span><span>${esc(group.label)}</span></div>
+    <div>
+      <h1>${esc(group.label)}</h1>
+      <p>${esc(group.hint)} — اختار الصف عشان تشوف مواده وملفاته.</p>
+    </div>
+  </section>`)
     : `<section class="hero hero-stage">
+    <div class="crumbs">${group ? `<button class="linkbtn" data-group="${group.key}">${esc(group.label)}</button><span>/</span>` : `<button class="linkbtn" data-group="">المراحل</button><span>/</span>`}<span>${esc(stageLabel(state.stage))}</span></div>
     <div>
       <h1>${esc(stageLabel(state.stage))}</h1>
-      <p>الملفات مقسّمة على ${matCount(parts.length)}</p>
+      <p>الملفات مقسّمة على ${matCount(partitionsOf(list).length)}</p>
     </div>
   </section>`;
 
@@ -417,11 +509,11 @@ function renderHome() {
     <button class="control" id="refresh" title="تحديث المكتبة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg></button>
   </div>`;
 
-  /* شريط المواد: بيتغير مع الصف والنوع والبحث، وبيظبطه المستخدم بنفسه */
+  /* شريط المواد: بيتغير مع الصف والنوع والبحث */
   const subjCounts = {};
   base.forEach(b => { subjCounts[b.subject] = (subjCounts[b.subject] || 0) + 1; });
   const subjKeys = subjectOrder().filter(k => subjCounts[k]);
-  const rail = subjKeys.length > 1
+  const rail = (showList && subjKeys.length > 1)
     ? `<div class="subjbar" role="group" aria-label="تصفية حسب المادة">
         <span class="subjbar-lab">المادة</span>
         <div class="subjbar-scroll">
@@ -436,7 +528,10 @@ function renderHome() {
   else if (state.error) body = emptyState('مش قادر أحمّل المكتبة', state.error, `<button class="btn btn-primary" id="retry">إعادة المحاولة</button>`);
   else if (!state.books.length) body = emptyState('المكتبة فاضية لسه', 'أول ما ترفع أول ملف PDF هيظهر هنا على طول.');
   else if (!list.length) body = emptyState('مفيش نتائج مطابقة', 'جرّب كلمة بحث تانية أو اختار صف مختلف.', `<button class="btn btn-soft" id="clear-filters">مسح الفلاتر</button>`);
-  else body = parts.map((p, i) => `<section class="subj" data-subj="${esc(p.key)}">
+  else if (showGrades) body = gradeCardsHTML(group);
+  else {
+    const head = showStages ? `<div class="sect-head"><h2>أحدث الملفات</h2><span class="sect-n">${list.length} ملف</span></div>` : '';
+    const cards = parts.map((p, i) => `<section class="subj" data-subj="${esc(p.key)}">
       <div class="subj-head">
         <span class="subj-idx">${arNum(i + 1)}</span>
         <h2 class="subj-name">${esc(p.label)}</h2>
@@ -444,33 +539,70 @@ function renderHome() {
       </div>
       <div class="grid${state.view === 'list' ? ' list' : ''}">${p.books.map(cardHTML).join('')}</div>
     </section>`).join('');
+    body = (showStages ? stageCardsHTML() : '') + head + `<div id="files-top"></div>` + cards + pagerHTML(list.length, page);
+  }
 
   const filtered = state.stage !== 'all' || state.section !== 'all' || state.subject !== 'all' || !!state.q;
-  const countLine = (!state.loading && !state.error && state.books.length)
-    ? `<div class="count-line"><div class="res"><b>${list.length}</b> ملف${state.subject !== 'all' ? ` في ${esc(subjectLabel(state.subject))}` : ''}${state.q ? ` لـ «${esc(state.q)}»` : ''}</div>${filtered ? `<button class="linkbtn" id="clear-filters-2">مسح الفلاتر</button>` : ''}</div>`
+  const countLine = (!state.loading && !state.error && state.books.length && showList)
+    ? `<div class="count-line"><div class="res"><b>${list.length}</b> ملف${state.subject !== 'all' ? ` في ${esc(subjectLabel(state.subject))}` : ''}${state.q ? ` لـ «${esc(state.q)}»` : ''}${list.length > PER_PAGE ? ` · صفحة ${arDigit(page)} من ${arDigit(Math.ceil(list.length / PER_PAGE))}` : ''}</div>${filtered ? `<button class="linkbtn" id="clear-filters-2">مسح الفلاتر</button>` : ''}</div>`
     : '';
 
-  $('#app').innerHTML = hero + toolbar + rail + countLine + body;
+  const showToolbar = showList;
+  $('#app').innerHTML = hero + (showToolbar ? toolbar : '') + rail + countLine + body;
   bindHome();
 }
 
 function bindHome() {
   $$('#app .pill[data-section]').forEach(el => el.addEventListener('click', () => {
-    state.section = el.dataset.section; store.set('q_section', state.section); renderHome();
+    state.section = el.dataset.section; store.set('q_section', state.section); state.page = 1; renderHome();
   }));
   $$('#app .pill[data-subject]').forEach(el => el.addEventListener('click', () => {
-    state.subject = el.dataset.subject; store.set('q_subject', state.subject); renderHome();
+    state.subject = el.dataset.subject; store.set('q_subject', state.subject); state.page = 1; renderHome();
+  }));
+  $$('#app [data-group]').forEach(el => el.addEventListener('click', () => {
+    const g = el.dataset.group || '';
+    state.group = g; store.set('q_group', g);
+    state.stage = 'all'; store.set('q_stage', 'all');
+    state.section = 'all'; store.set('q_section', 'all');
+    state.subject = 'all'; store.set('q_subject', 'all');
+    state.page = 1;
+    const target = g ? '#/stage/' + g : '#/';
+    if (location.hash === target) render(); else location.hash = target;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+  $$('#app [data-grade]').forEach(el => el.addEventListener('click', () => {
+    const k = el.dataset.grade;
+    state.stage = k; store.set('q_stage', k);
+    state.group = groupOf(k); store.set('q_group', state.group);
+    state.section = 'all'; store.set('q_section', 'all');
+    state.subject = 'all'; store.set('q_subject', 'all');
+    state.page = 1;
+    const target = '#/grade/' + encodeURIComponent(k);
+    if (location.hash === target) render(); else location.hash = target;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+  $$('#app .pager .pg[data-page]').forEach(el => el.addEventListener('click', () => {
+    const p = parseInt(el.dataset.page, 10);
+    if (!p || p < 1) return;
+    state.page = p;
+    renderHome();
+    const top = $('#files-top');
+    if (top) { const y = top.getBoundingClientRect().top + window.scrollY - 90; window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); }
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
   }));
   const sort = $('#sort');
-  if (sort) sort.addEventListener('change', () => { state.sort = sort.value; store.set('q_sort', state.sort); renderHome(); });
+  if (sort) sort.addEventListener('change', () => { state.sort = sort.value; store.set('q_sort', state.sort); state.page = 1; renderHome(); });
   $$('#app .view-toggle button').forEach(el => el.addEventListener('click', () => {
     state.view = el.dataset.view; store.set('q_view', state.view); renderHome();
   }));
   const rf = $('#refresh'); if (rf) rf.addEventListener('click', () => refreshLibrary());
   const rt = $('#retry'); if (rt) rt.addEventListener('click', () => loadLibrary(true));
   $$('#clear-filters, #clear-filters-2').forEach(b => b.addEventListener('click', () => {
-    state.stage = 'all'; state.section = 'all'; state.subject = 'all'; state.q = ''; $('#search').value = '';
-    store.set('q_stage', 'all'); store.set('q_section', 'all'); store.set('q_subject', 'all'); render();
+    state.stage = 'all'; state.section = 'all'; state.subject = 'all'; state.q = ''; state.page = 1;
+    if ($('#search')) $('#search').value = '';
+    if ($('#search-clear')) $('#search-clear').hidden = true;
+    store.set('q_stage', 'all'); store.set('q_section', 'all'); store.set('q_subject', 'all');
+    if (location.hash && location.hash !== '#/') location.hash = '#/'; else render();
   }));
   bindFavs();
 }
@@ -701,7 +833,30 @@ function route() {
   if (parts[0] === 'book' && parts[1]) renderBook(decodeURIComponent(parts.slice(1).join('/')));
   else if (parts[0] === 'fav') renderList('fav');
   else if (parts[0] === 'recent') renderList('recent');
-  else renderHome();
+  else if (parts[0] === 'stage' && parts[1]) {
+    const g = groupByKey(decodeURIComponent(parts[1]));
+    if (g) {
+      state.group = g.key; store.set('q_group', g.key);
+      state.stage = 'all'; store.set('q_stage', 'all');
+      state.section = 'all'; store.set('q_section', 'all');
+      state.subject = 'all'; store.set('q_subject', 'all');
+      state.page = 1;
+    }
+    renderHome();
+  }
+  else if (parts[0] === 'grade' && parts[1]) {
+    const k = decodeURIComponent(parts[1]);
+    state.stage = k; store.set('q_stage', k);
+    state.group = groupOf(k); store.set('q_group', state.group);
+    state.section = 'all'; store.set('q_section', 'all');
+    state.subject = 'all'; store.set('q_subject', 'all');
+    state.page = 1;
+    renderHome();
+  }
+  else {
+    state.group = store.get('q_group', '') || groupOf(store.get('q_stage', 'all'));
+    renderHome();
+  }
 }
 function render() { renderStagebar(); route(); }
 
@@ -719,13 +874,13 @@ document.addEventListener('DOMContentLoaded', () => {
   let deb;
   s.addEventListener('input', () => {
     clearTimeout(deb);
-    deb = setTimeout(() => { state.q = s.value; $('#search-clear').hidden = !s.value; if (location.hash && location.hash !== '#/') location.hash = '#/'; else renderHome(); }, 130);
+    deb = setTimeout(() => { state.q = s.value; state.page = 1; $('#search-clear').hidden = !s.value; if (location.hash && location.hash !== '#/') location.hash = '#/'; else renderHome(); }, 130);
   });
   $('#search-form').addEventListener('submit', e => e.preventDefault());
-  $('#search-clear').addEventListener('click', () => { s.value = ''; state.q = ''; $('#search-clear').hidden = true; renderHome(); s.focus(); });
+  $('#search-clear').addEventListener('click', () => { s.value = ''; state.q = ''; state.page = 1; $('#search-clear').hidden = true; renderHome(); s.focus(); });
   document.addEventListener('keydown', e => {
     if (e.key === '/' && document.activeElement !== s) { e.preventDefault(); s.focus(); }
-    if (e.key === 'Escape' && document.activeElement === s) { s.value = ''; state.q = ''; renderHome(); }
+    if (e.key === 'Escape' && document.activeElement === s) { s.value = ''; state.q = ''; state.page = 1; renderHome(); }
   });
   countVisit();
   document.addEventListener('click', (e) => {
@@ -737,7 +892,7 @@ document.addEventListener('DOMContentLoaded', () => {
   addEventListener('resize', syncHdr);
   $('#how-add').addEventListener('click', openHowTo);
   $('#modal-close').addEventListener('click', () => $('#modal').close());
-  window.addEventListener('hashchange', route);
+  window.addEventListener('hashchange', render);
   setupInstall();
   // جوه تطبيق الأندرويد مفيش service worker خالص: عشان التطبيق ما يعلقش على نسخة قديمة من الكاش
   if ('serviceWorker' in navigator && !/ElbiaaLibraryApp/.test(navigator.userAgent)) navigator.serviceWorker.register('sw.js').catch(() => {});

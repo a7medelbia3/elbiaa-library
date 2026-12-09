@@ -535,3 +535,37 @@ html.pv-lock,html.pv-lock body{overflow:hidden}
   .ht-photo::after{background:linear-gradient(270deg,transparent 55%,var(--hero-a) 100%)}
   .ht-stats .stat{flex:0 0 auto; min-width:104px}
 }
+
+/* ---------- المراحل والصفوف والترقيم ---------- */
+.stagecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:16px 0 4px}
+.stagecard{position:relative;display:flex;flex-direction:column;gap:5px;align-items:flex-start;text-align:start;padding:16px 16px 14px;border:1px solid var(--line);border-inline-start:4px solid var(--sc,var(--green));border-radius:var(--radius);background:var(--surface);color:var(--ink);cursor:pointer;font:inherit;box-shadow:var(--shadow-sm);transition:transform .12s ease, box-shadow .12s ease}
+.stagecard:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.stagecard:active{transform:translateY(0)}
+.stagecard:disabled{opacity:.55;cursor:default;transform:none;box-shadow:var(--shadow-sm)}
+.stagecard:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.sc-k{font-family:var(--display);font-weight:800;font-size:1.02rem;line-height:1.25}
+.sc-h{font-size:12.5px;color:var(--ink-3);line-height:1.5}
+.sc-n{font-size:12px;color:var(--ink-2);font-weight:600;opacity:.85}
+.sc-go{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);font-size:1.35rem;line-height:1;color:var(--sc,var(--green));opacity:.55}
+.stagecards.grades{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.stagecards.grades .stagecard{padding:14px 15px;gap:3px}
+.sect-head{display:flex;align-items:baseline;gap:8px;margin:20px 0 6px}
+.sect-head h2{margin:0;font-family:var(--display);font-size:1.02rem}
+.sect-n{font-size:12.5px;color:var(--ink-3)}
+.pager{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:24px 0 10px}
+.pg-nums{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.pg{min-width:38px;height:38px;padding:0 10px;border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.pg:hover{border-color:var(--green);color:var(--green)}
+.pg[aria-current="page"]{background:var(--green);border-color:var(--green);color:var(--on-primary)}
+.pg[aria-current="page"]:hover{color:var(--on-primary)}
+.pg:disabled{opacity:.45;cursor:default;border-color:var(--line);color:var(--ink-3)}
+.pg.nav{font-weight:700;padding:0 14px}
+.pg-dots{align-self:center;opacity:.55;padding:0 2px;font-size:14px}
+@media (max-width:560px){
+  .stagecards{grid-template-columns:1fr 1fr;gap:8px}
+  .stagecards.grades{grid-template-columns:1fr 1fr}
+  .stagecard{padding:13px 12px 12px}
+  .sc-go{display:none}
+  .pg{min-width:34px;height:34px;padding:0 8px;font-size:13px}
+  .pg.nav{padding:0 10px}
+}
