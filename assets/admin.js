@@ -43,6 +43,12 @@ async function statGet(key) {
 }
 
 export const STAGES = [
+  { slug: 'prim1', label: 'الأول الابتدائي' },
+  { slug: 'prim2', label: 'الثاني الابتدائي' },
+  { slug: 'prim3', label: 'الثالث الابتدائي' },
+  { slug: 'prim4', label: 'الرابع الابتدائي' },
+  { slug: 'prim5', label: 'الخامس الابتدائي' },
+  { slug: 'prim6', label: 'السادس الابتدائي' },
   { slug: 'prep1', label: 'الأول الإعدادي' },
   { slug: 'prep2', label: 'الثاني الإعدادي' },
   { slug: 'prep3', label: 'الثالث الإعدادي' },

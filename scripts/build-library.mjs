@@ -8,8 +8,10 @@
  */
 const REPO = 'https://api.github.com/repos/a7medelbia3/elbiaa-library';
 const PDF_BRANCH = 'pdfs-store';
-const STAGE_ORDER = ['prep1', 'prep2', 'prep3', 'sec1', 'sec2', 'sec3', 'primary', 'other'];
+const STAGE_ORDER = ['prim1', 'prim2', 'prim3', 'prim4', 'prim5', 'prim6', 'prep1', 'prep2', 'prep3', 'sec1', 'sec2', 'sec3', 'primary', 'other'];
 const STAGE_LABELS = {
+  prim1: 'الأول الابتدائي', prim2: 'الثاني الابتدائي', prim3: 'الثالث الابتدائي',
+  prim4: 'الرابع الابتدائي', prim5: 'الخامس الابتدائي', prim6: 'السادس الابتدائي',
   prep1: 'الأول الإعدادي', prep2: 'الثاني الإعدادي', prep3: 'الثالث الإعدادي',
   sec1: 'الأول الثانوي', sec2: 'الثاني الثانوي', sec3: 'الثالث الثانوي',
   primary: 'المرحلة الابتدائية', other: 'عام'

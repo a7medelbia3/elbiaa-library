@@ -93,12 +93,16 @@ function countDownload(id) {
 }
 
 const STAGE_LABELS = {
+  prim1: 'الأول الابتدائي', prim2: 'الثاني الابتدائي', prim3: 'الثالث الابتدائي',
+  prim4: 'الرابع الابتدائي', prim5: 'الخامس الابتدائي', prim6: 'السادس الابتدائي',
   prep1: 'الأول الإعدادي', prep2: 'الثاني الإعدادي', prep3: 'الثالث الإعدادي',
   sec1: 'الأول الثانوي', sec2: 'الثاني الثانوي', sec3: 'الثالث الثانوي',
   primary: 'المرحلة الابتدائية', other: 'عام'
 };
-const STAGE_ORDER = ['prep1','prep2','prep3','sec1','sec2','sec3','primary','other'];
+const STAGE_ORDER = ['prim1','prim2','prim3','prim4','prim5','prim6','prep1','prep2','prep3','sec1','sec2','sec3','primary','other'];
 const STAGE_COLORS = {
+  prim1:'#8A6E4B', prim2:'#4E7A6B', prim3:'#9A5B72',
+  prim4:'#6A7A3F', prim5:'#4A6E8C', prim6:'#7A4B8C',
   prep1:'#3B7A6B', prep2:'#3A6F92', prep3:'#6C7F45',
   sec1:'#9A6B3A', sec2:'#8A4B5C', sec3:'#4A5C8E',
   primary:'#7A5C8A', other:'#5A6670'
@@ -654,7 +658,7 @@ function openHowTo() {
       <li>اسم الملف هو اللي هيظهر كعنوان، فسمّيه زي ما تحب يظهر للطلبة.</li>
       <li>خلاص. الصفحة بتحدّث نفسها، ولو مش ظاهر اضغط زر التحديث في المكتبة.</li>
     </ol>
-    <p>الصفوف: <code>prep1</code> <code>prep2</code> <code>prep3</code> <code>sec1</code> <code>sec2</code> <code>sec3</code></p>`;
+    <p>الصفوف: <code>prim1</code>–<code>prim6</code> (ابتدائي) <code>prep1</code> <code>prep2</code> <code>prep3</code> <code>sec1</code> <code>sec2</code> <code>sec3</code></p>`;
   d.showModal();
 }
 function refreshLibrary() {
