@@ -18,7 +18,11 @@ const CONFIG = {
   ],
   whatsapp: 'https://wa.me/201025238488',
   autoDiscover: true,          // استكشاف ملفات PDF المرفوعة في مجلد pdfs
-  treeCacheMs: 10 * 60 * 1000  // مدة كاش قائمة الملفات
+  treeCacheMs: 10 * 60 * 1000, // مدة كاش قائمة الملفات
+  /* فهرس التحميل السريع: عدّادات + أحدث ٣٠ ملف (صغير)، وملف لكل صف.
+     بيتولّد من library.json بـ node scripts/build-index.mjs */
+  indexUrl: 'data/index.json',
+  stageUrl: (s) => 'data/s/' + encodeURIComponent(s) + '.json'
 };
 /* ---------- مرايا ملفات الـ PDF ----------
    بنرجّع كل المرايا المتاحة للملف بالترتيب، والمرآة اللي نجحت قبل كده بتتقدم الأول
@@ -181,6 +185,10 @@ const store = {
 
 const state = {
   books: [], loading: true, error: '',
+  /* counts/total بتيجي من data/index.json قبل ما الفهرس الكامل يوصل،
+     عشان العدّاد وأول الملفات يظهروا فورًا. allLoaded بتتحول true لما
+     library.json كله يوصل، وساعتها العدّادات بتتحسب من الملفات نفسها. */
+  counts: null, total: 0, allLoaded: false, loadedStages: {}, version: '',
   stage: store.get('q_stage', 'all'),
   section: store.get('q_section', 'all'),
   subject: store.get('q_subject', 'all'),
@@ -209,13 +217,26 @@ function normalize(b) {
   };
 }
 
-async function fetchManifest() {
-  const r = await fetch('library.json?ts=' + Date.now(), { cache: 'no-store' });
+async function fetchIndex() {
+  const r = await fetch(CONFIG.indexUrl, { cache: 'no-cache' });
+  if (!r.ok) throw new Error('index ' + r.status);
+  return r.json();
+}
+async function fetchManifest(v, force) {
+  const url = 'library.json' + (v ? '?v=' + encodeURIComponent(v) : '');
+  const r = await fetch(url, { cache: force ? 'reload' : 'default' });
   if (!r.ok) throw new Error('manifest ' + r.status);
   const j = await r.json();
   return (j.books || []).map(normalize);
 }
-
+async function fetchStageFile(stage, v, force) {
+  const r = await fetch(CONFIG.stageUrl(stage) + (v ? '?v=' + encodeURIComponent(v) : ''), { cache: force ? 'reload' : 'default' });
+  if (!r.ok) throw new Error('stage ' + r.status);
+  const j = await r.json();
+  return (j.books || []).map(normalize);
+}
+/* استكشاف ملفات اتحطت في مجلد pdfs من غير ما تتضاف للفهرس.
+   بقى في الخلفية وبكاش يوم كامل — مش على مسار أول رسم. */
 async function fetchTree(force) {
   const cached = store.get('q_tree', null);
   if (!force && cached && cached.at && (Date.now() - cached.at) < CONFIG.treeCacheMs) return cached.books;
@@ -247,27 +268,68 @@ function mergeBooks(primary, extra) {
   return Array.from(byFile.values());
 }
 
+/* تطبيق فهرس التحميل السريع: العدّادات + أحدث ٣٠ ملف، من غير انتظار الفهرس الكامل */
+function applyIndex(idx) {
+  state.version = String(idx.v || '');
+  state.total = Number(idx.count) || 0;
+  state.counts = idx.stages || {};
+  state.sectionsAll = idx.sections || {};
+  state.allLoaded = false;
+  state.loadedStages = {};
+  const latest = (idx.latest || []).map(normalize);
+  latest.forEach(b => { state.loadedStages[b.stage] = true; });
+  state.books = latest;
+}
+
+let allPromise = null;
+function loadAll(force) {
+  if (state.allLoaded && !force) return Promise.resolve();
+  if (allPromise && !force) return allPromise;
+  allPromise = fetchManifest(state.version, force).then(books => {
+    state.books = books; state.allLoaded = true; state.counts = null; allPromise = null;
+    render();
+  }).catch(() => {
+    allPromise = null;
+    if (!state.books.length) { state.error = 'تعذر تحميل قائمة الملفات. تأكد من الاتصال بالإنترنت ثم أعد المحاولة.'; render(); }
+  });
+  return allPromise;
+}
+function loadStage(stage, force) {
+  if (!stage || stage === 'all' || state.loadedStages[stage]) return Promise.resolve();
+  return fetchStageFile(stage, state.version, force).then(list => {
+    state.books = state.books.filter(b => b.stage !== stage).concat(list);
+    state.loadedStages[stage] = true;
+    render();
+  }).catch(() => loadAll(force));
+}
+/* أي تفاعل محتاج بيانات أكتر من اللي اتحمّل (صفحة تانية، بحث، ترتيب) بينادي هنا */
+function ensureData() {
+  if (state.allLoaded) return Promise.resolve();
+  if (state.q || state.sort !== 'new') return loadAll();
+  if (state.stage && state.stage !== 'all' && !state.loadedStages[state.stage]) return loadStage(state.stage);
+  return Promise.resolve();
+}
+
 async function loadLibrary(force) {
   state.loading = true; state.error = '';
+  if (force) { state.allLoaded = false; allPromise = null; state.books = []; }
   render();
-  let books = [];
-  try {
-    books = await fetchManifest();
-  } catch (e) {
-    state.error = '';
-  }
+  let idx = null;
+  try { idx = await fetchIndex(); } catch (e) { idx = null; }
+  if (idx) { applyIndex(idx); state.loading = false; render(); }
+  // الصف اللي المستخدم واقف عليه الأول، وبعده الفهرس الكامل في الخلفية
+  if (idx && state.stage && state.stage !== 'all') { try { await loadStage(state.stage, force); } catch (e) {} }
+  loadAll(force).then(() => { state.loading = false; render(); });
+  // استكشاف الملفات الجديدة: في الخلفية وبعد الرسم، ومش بيوقف الصفحة
   if (CONFIG.autoDiscover) {
-    try {
-      const extra = await fetchTree(force);
-      books = mergeBooks(books, extra);
-    } catch (e) {
-      if (!books.length) state.error = 'تعذر تحميل قائمة الملفات. تأكد من الاتصال بالإنترنت ثم أعد المحاولة.';
-    }
+    setTimeout(() => {
+      fetchTree(force).then(extra => {
+        if (!extra || !extra.length) return;
+        const merged = mergeBooks(state.books, extra);
+        if (merged.length !== state.books.length) { state.books = merged; render(); }
+      }).catch(() => {});
+    }, 4000);
   }
-  state.books = books;
-  state.loading = false;
-  if (!books.length && !state.error) state.error = '';
-  render();
 }
 
 /* ---------- filtering ---------- */
@@ -299,11 +361,20 @@ function visibleBooks() {
 
 /* ---------- views ---------- */
 function stageCounts() {
+  if (!state.allLoaded && state.counts) {
+    const c = {};
+    Object.keys(state.counts).forEach(k => { c[k] = state.counts[k].n || 0; });
+    return c;
+  }
   const c = {};
   state.books.forEach(b => { c[b.stage] = (c[b.stage] || 0) + 1; });
   return c;
 }
+function totalBooks() {
+  return (!state.allLoaded && state.total) ? state.total : state.books.length;
+}
 function sectionsPresent() {
+  if (!state.allLoaded && state.sectionsAll) return Object.keys(state.sectionsAll);
   const set = new Set(state.books.map(b => b.section));
   return Array.from(set);
 }
@@ -324,7 +395,7 @@ function renderStagebar() {
   const counts = stageCounts();
   const stages = STAGE_ORDER.filter(s => counts[s]).concat(Object.keys(counts).filter(s => !STAGE_ORDER.includes(s)));
   const chips = [
-    `<button class="chip" data-stage="all" aria-pressed="${state.stage === 'all'}">كل الصفوف <span class="n">${state.books.length}</span></button>`,
+    `<button class="chip" data-stage="all" aria-pressed="${state.stage === 'all'}">كل الصفوف <span class="n">${totalBooks()}</span></button>`,
     ...stages.map(s => `<button class="chip" data-stage="${esc(s)}" aria-pressed="${state.stage === s}">${esc(stageLabel(s))} <span class="n">${counts[s]}</span></button>`)
   ];
   const links = [
@@ -343,6 +414,7 @@ function renderStagebar() {
   }
   $$('#stagebar .chip[data-stage]').forEach(el => el.addEventListener('click', () => {
     state.stage = el.dataset.stage; store.set('q_stage', state.stage);
+    ensureData();
     state.group = el.dataset.stage === 'all' ? '' : groupOf(el.dataset.stage);
     store.set('q_group', state.group);
     state.page = 1;
@@ -397,7 +469,7 @@ function heroStages() {
       <h1>مكتبة <span>القيصر</span></h1>
       <p>مذكرات وملخصات وكتب وامتحانات PDF، مرتبة حسب المرحلة والصف والمادة. اقرأ الملف أو حمّله مباشرة.</p>
       <div class="ht-stats">
-        <div class="stat"><b>${state.books.length}</b><span>ملف</span></div>
+        <div class="stat"><b>${totalBooks()}</b><span>ملف</span></div>
         <div class="stat"><b>${Object.keys(counts).length}</b><span>صف دراسي</span></div>
         <div class="stat"><b>${lastDate ? esc(new Date(lastDate).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' })) : '—'}</b><span>آخر إضافة</span></div>
       </div>
@@ -461,7 +533,9 @@ function renderHome() {
   const base = scopedBooks();
   const sections = sectionsPresent();
   const filtering = state.section !== 'all' || state.subject !== 'all' || !!state.q;
-  const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+  /* قبل ما الفهرس الكامل يوصل، العدد والصفحات بيتحسبوا من عدّاد الفهرس */
+  const totalForPages = (state.allLoaded || filtering) ? list.length : totalBooks();
+  const pages = Math.max(1, Math.ceil(totalForPages / PER_PAGE));
   const page = Math.min(Math.max(1, state.page || 1), pages);
   state.page = page;
   const pageList = list.slice((page - 1) * PER_PAGE, page * PER_PAGE);
@@ -530,7 +604,7 @@ function renderHome() {
   else if (!list.length) body = emptyState('مفيش نتائج مطابقة', 'جرّب كلمة بحث تانية أو اختار صف مختلف.', `<button class="btn btn-soft" id="clear-filters">مسح الفلاتر</button>`);
   else if (showGrades) body = gradeCardsHTML(group);
   else {
-    const head = showStages ? `<div class="sect-head"><h2>أحدث الملفات</h2><span class="sect-n">${list.length} ملف</span></div>` : '';
+    const head = showStages ? `<div class="sect-head"><h2>أحدث الملفات</h2><span class="sect-n">${totalForPages} ملف</span></div>` : '';
     const cards = parts.map((p, i) => `<section class="subj" data-subj="${esc(p.key)}">
       <div class="subj-head">
         <span class="subj-idx">${arNum(i + 1)}</span>
@@ -544,7 +618,7 @@ function renderHome() {
 
   const filtered = state.stage !== 'all' || state.section !== 'all' || state.subject !== 'all' || !!state.q;
   const countLine = (!state.loading && !state.error && state.books.length && showList)
-    ? `<div class="count-line"><div class="res"><b>${list.length}</b> ملف${state.subject !== 'all' ? ` في ${esc(subjectLabel(state.subject))}` : ''}${state.q ? ` لـ «${esc(state.q)}»` : ''}${list.length > PER_PAGE ? ` · صفحة ${arDigit(page)} من ${arDigit(Math.ceil(list.length / PER_PAGE))}` : ''}</div>${filtered ? `<button class="linkbtn" id="clear-filters-2">مسح الفلاتر</button>` : ''}</div>`
+    ? `<div class="count-line"><div class="res"><b>${totalForPages}</b> ملف${state.subject !== 'all' ? ` في ${esc(subjectLabel(state.subject))}` : ''}${state.q ? ` لـ «${esc(state.q)}»` : ''}${totalForPages > PER_PAGE ? ` · صفحة ${arDigit(page)} من ${arDigit(Math.ceil(totalForPages / PER_PAGE))}` : ''}</div>${filtered ? `<button class="linkbtn" id="clear-filters-2">مسح الفلاتر</button>` : ''}</div>`
     : '';
 
   const showToolbar = showList;
@@ -554,12 +628,15 @@ function renderHome() {
 
 function bindHome() {
   $$('#app .pill[data-section]').forEach(el => el.addEventListener('click', () => {
+    ensureData();
     state.section = el.dataset.section; store.set('q_section', state.section); state.page = 1; renderHome();
   }));
   $$('#app .pill[data-subject]').forEach(el => el.addEventListener('click', () => {
+    ensureData();
     state.subject = el.dataset.subject; store.set('q_subject', state.subject); state.page = 1; renderHome();
   }));
   $$('#app [data-group]').forEach(el => el.addEventListener('click', () => {
+    ensureData();
     const g = el.dataset.group || '';
     state.group = g; store.set('q_group', g);
     state.stage = 'all'; store.set('q_stage', 'all');
@@ -571,6 +648,7 @@ function bindHome() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }));
   $$('#app [data-grade]').forEach(el => el.addEventListener('click', () => {
+    ensureData();
     const k = el.dataset.grade;
     state.stage = k; store.set('q_stage', k);
     state.group = groupOf(k); store.set('q_group', state.group);
@@ -584,6 +662,7 @@ function bindHome() {
   $$('#app .pager .pg[data-page]').forEach(el => el.addEventListener('click', () => {
     const p = parseInt(el.dataset.page, 10);
     if (!p || p < 1) return;
+    ensureData();
     state.page = p;
     renderHome();
     const top = $('#files-top');
@@ -591,7 +670,7 @@ function bindHome() {
     else window.scrollTo({ top: 0, behavior: 'smooth' });
   }));
   const sort = $('#sort');
-  if (sort) sort.addEventListener('change', () => { state.sort = sort.value; store.set('q_sort', state.sort); state.page = 1; renderHome(); });
+  if (sort) sort.addEventListener('change', () => { ensureData(); state.sort = sort.value; store.set('q_sort', state.sort); state.page = 1; renderHome(); });
   $$('#app .view-toggle button').forEach(el => el.addEventListener('click', () => {
     state.view = el.dataset.view; store.set('q_view', state.view); renderHome();
   }));
@@ -617,6 +696,7 @@ function bindFavs() {
 }
 
 function renderList(kind) {
+  ensureData();
   const ids = kind === 'fav' ? store.get('q_favs', []) : store.get('q_recent', []);
   const books = ids.map(id => state.books.find(b => b.id === id)).filter(Boolean);
   const title = kind === 'fav' ? 'المفضلة' : 'آخر ما قرأت';
@@ -632,6 +712,12 @@ function renderList(kind) {
 
 function renderBook(id) {
   const b = state.books.find(x => x.id === id);
+  /* رابط مباشر لملف لسه ما اتحمّلش: نحمّل الفهرس الكامل ونجرب تاني */
+  if (!b && !state.allLoaded) {
+    if (!state.loading) { $('#app').innerHTML = skeleton(2); }
+    loadAll().then(() => renderBook(id));
+    return;
+  }
   if (!b) {
     $('#app').innerHTML = state.loading ? skeleton(2)
       : `<div class="crumbs"><a href="#/">الرئيسية</a><span>/</span><span>ملف غير موجود</span></div>${emptyState('الملف مش موجود', 'يمكن الرابط قديم أو الملف اتشال.', `<a class="btn btn-primary" href="#/">ارجع للمكتبة</a>`)}`;
@@ -796,6 +882,7 @@ function openHowTo() {
 function refreshLibrary() {
   store.del('q_tree');
   toast('جاري تحديث المكتبة…');
+  state.allLoaded = false; allPromise = null;
   loadLibrary(true);
 }
 
@@ -859,7 +946,10 @@ function route() {
     renderHome();
   }
 }
-function render() { route(); renderStagebar(); }
+function render() {
+  route(); renderStagebar();
+  if (!state.allLoaded && state.stage && state.stage !== 'all') loadStage(state.stage);
+}
 
 /* ---------- init ---------- */
 document.addEventListener('DOMContentLoaded', () => {
@@ -875,7 +965,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let deb;
   s.addEventListener('input', () => {
     clearTimeout(deb);
-    deb = setTimeout(() => { state.q = s.value; state.page = 1; $('#search-clear').hidden = !s.value; if (location.hash && location.hash !== '#/') location.hash = '#/'; else renderHome(); }, 130);
+    deb = setTimeout(() => { ensureData(); state.q = s.value; state.page = 1; $('#search-clear').hidden = !s.value; if (location.hash && location.hash !== '#/') location.hash = '#/'; else renderHome(); }, 130);
   });
   $('#search-form').addEventListener('submit', e => e.preventDefault());
   $('#search-clear').addEventListener('click', () => { s.value = ''; state.q = ''; state.page = 1; $('#search-clear').hidden = true; renderHome(); s.focus(); });
