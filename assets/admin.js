@@ -340,12 +340,49 @@ export async function uploadPdfs(gh, items, { stage, section, onStep = () => {} 
   onStep('بحفظ الفهرس…');
   const commit = await gh.commit({
     message: 'لوحة التحكم: تحديث الفهرس',
-    adds: [{ path: 'library.json', blobSha: idxBlob.sha }]
+    adds: [{ path: 'library.json', blobSha: idxBlob.sha }, ...await fastIndexAdds(gh, nextIndex)]
   });
   return { commit, index: nextIndex, added };
 }
 
 /**
+/* ---------- فهرس التحميل السريع ----------
+   نفس اللي بيعمله scripts/build-index.mjs: data/index.json (عدّادات + أحدث ٣٠ ملف)
+   وdata/s/<stage>.json لكل صف. لازم يتكتب مع library.json في نفس الكوميت،
+   وإلا الصفحة هتعرض عدّاد قديم لحد ما الفهرس الكامل يوصل. */
+export function buildFastIndex(index) {
+  const books = (index && index.books) || [];
+  const v = String((index && index.updated) || books.length);
+  const stages = {}; const sections = {}; const byStage = {};
+  for (const b of books) {
+    const s = b.stage || 'other';
+    const sec = b.section || 'other';
+    const st = (stages[s] = stages[s] || { n: 0, sections: {}, subjects: {} });
+    st.n++;
+    st.sections[sec] = (st.sections[sec] || 0) + 1;
+    sections[sec] = (sections[sec] || 0) + 1;
+    (byStage[s] = byStage[s] || []).push(b);
+  }
+  const latest = books.slice()
+    .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
+    .slice(0, 30);
+  const files = {
+    'data/index.json': JSON.stringify({ v, updated: (index && index.updated) || null, count: books.length, stages, sections, subjects: {}, latest })
+  };
+  for (const [s, list] of Object.entries(byStage)) {
+    files['data/s/' + s + '.json'] = JSON.stringify({ v, stage: s, count: list.length, books: list });
+  }
+  return files;
+}
+async function fastIndexAdds(gh, index) {
+  const adds = [];
+  for (const [path, text] of Object.entries(buildFastIndex(index))) {
+    const blob = await gh.createBlob(text);
+    adds.push({ path, blobSha: blob.sha });
+  }
+  return adds;
+}
+
  * تعديل بيانات ملفات (العنوان، الوصف، الصف، النوع) — بيكتب في library.json بس.
  * edits: { 'pdfs/…/x.pdf': { title, desc, stage, section } }
  */
@@ -358,7 +395,7 @@ export async function saveEdits(gh, edits, { onStep = () => {} } = {}) {
   const idxBlob = await gh.createBlob(indexBlobText(nextIndex));
   const commit = await gh.commit({
     message: 'لوحة التحكم: تعديل بيانات ' + Object.keys(edits).length + ' ملف',
-    adds: [{ path: 'library.json', blobSha: idxBlob.sha }]
+    adds: [{ path: 'library.json', blobSha: idxBlob.sha }, ...await fastIndexAdds(gh, nextIndex)]
   });
   return { commit, index: nextIndex };
 }
@@ -378,7 +415,7 @@ export async function deleteFiles(gh, paths, { onStep = () => {} } = {}) {
   const idxBlob = await gh.createBlob(indexBlobText(nextIndex));
   const commit = await gh.commit({
     message: 'لوحة التحكم: تحديث الفهرس',
-    adds: [{ path: 'library.json', blobSha: idxBlob.sha }]
+    adds: [{ path: 'library.json', blobSha: idxBlob.sha }, ...await fastIndexAdds(gh, nextIndex)]
   });
   return { commit, index: nextIndex };
 }
