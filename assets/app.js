@@ -587,7 +587,8 @@ function renderHome() {
   const subjCounts = {};
   base.forEach(b => { subjCounts[b.subject] = (subjCounts[b.subject] || 0) + 1; });
   const subjKeys = subjectOrder().filter(k => subjCounts[k]);
-  const rail = (showList && subjKeys.length > 1)
+  /* شريط المواد بيظهر بعد ما البيانات الكاملة توصل، لأن عدّاده بيتحسب من الملفات نفسها */
+  const rail = (showList && subjKeys.length > 1 && (state.allLoaded || state.subject !== 'all'))
     ? `<div class="subjbar" role="group" aria-label="تصفية حسب المادة">
         <span class="subjbar-lab">المادة</span>
         <div class="subjbar-scroll">
