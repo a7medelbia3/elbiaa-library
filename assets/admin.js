@@ -6,10 +6,10 @@
 export const REPO = { owner: 'a7medelbia3', repo: 'elbiaa-library', branch: 'main', pdfBranch: 'pdfs-store' };
 const API = 'https://api.github.com';
 
-/* روابط الـ PDF: الملفات على فرع pdfs-store، وتتخدم من CDN بيفتح في المتصفح مباشرة.
-   نفس القاعدة في app.js — أي تعديل هنا لازم يتعدل هناك. */
+/* روابط الـ PDF: الملفات على فرع pdfs-store، وبتتفتح من raw.githubusercontent الأول
+   لأن rawcdn.githack.com مش بيتحل على شبكات كتير (منها مصر). نفس ترتيب app.js — أي تعديل هنا لازم يتعدل هناك. */
 export function pdfUrl(b) {
-  return 'https://rawcdn.githack.com/' + REPO.owner + '/' + REPO.repo + '/' + (b.ref || REPO.pdfBranch) + '/' + encodeURI(b.file);
+  return 'https://raw.githubusercontent.com/' + REPO.owner + '/' + REPO.repo + '/' + (b.ref || REPO.pdfBranch) + '/' + encodeURI(b.file);
 }
 
 /* ---------- عدّاد الزيارات (Abacus — نفس إعدادات app.js) ---------- */
@@ -383,6 +383,7 @@ async function fastIndexAdds(gh, index) {
   return adds;
 }
 
+/**
  * تعديل بيانات ملفات (العنوان، الوصف، الصف، النوع) — بيكتب في library.json بس.
  * edits: { 'pdfs/…/x.pdf': { title, desc, stage, section } }
  */
