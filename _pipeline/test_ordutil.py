@@ -1,4 +1,4 @@
-import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import sys; sys.path.insert(0,'/tmp')
 from ordutil import parts, ords, ordinal_ok, best_dup
 FAIL=[]
 def ck(name,cond):
