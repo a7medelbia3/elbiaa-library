@@ -1,0 +1,9 @@
+#!/bin/sh
+# بوابة النشر لمكتبة القيصر: الـ push بيتوقف لو فحص الواجهة فشل.
+# التفعيل مرة واحدة في كل نسخة من المستودع:
+#   git config core.hooksPath scripts/git-hooks
+node scripts/check-frontend.mjs || {
+  echo ""
+  echo "الـ push اتوقف: فحص الواجهة فشل. شغّل: node scripts/check-frontend.mjs --all"
+  exit 1
+}
