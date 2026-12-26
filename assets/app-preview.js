@@ -243,9 +243,12 @@ async function fetchStageFile(stage, v, force) {
       const secs = Object.keys(meta.sections || {});
       const parts = await Promise.all(secs.map(sec => fetch(CONFIG.sectionUrl(stage, sec) + q, { cache })
         .then(r => (r.ok ? r.json() : null)).catch(() => null)));
-      const books = [];
-      parts.forEach(p => { if (p && p.books) books.push.apply(books, p.books); });
-      if (books.length) return books.map(normalize);
+      /* لو أي قسم فشل منرجعش قائمة ناقصة: بنقع على ملف الصف القديم كامل */
+      if (secs.length && parts.every(p => p && Array.isArray(p.books))) {
+        const books = [];
+        parts.forEach(p => { books.push.apply(books, p.books); });
+        if (books.length) return books.map(normalize);
+      }
     }
   } catch (e) {}
   const r = await fetch(CONFIG.stageUrl(stage) + q, { cache });
