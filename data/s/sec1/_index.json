@@ -1,1 +1,1 @@
-{"v": "2026-12-25T23:56:09.782456Z", "stage": "sec1", "count": 541, "sections": {"books": {"n": 41, "bytes": 22671}, "exams": {"n": 205, "bytes": 122187}, "homework": {"n": 66, "bytes": 39669}, "notes": {"n": 106, "bytes": 54050}, "reviews": {"n": 119, "bytes": 66488}, "summaries": {"n": 4, "bytes": 1932}}}
+{"v": "2026-12-25T23:56:09.782456Z", "stage": "sec1", "count": 541, "sections": {"books": {"n": 41}, "exams": {"n": 205}, "homework": {"n": 66}, "notes": {"n": 106}, "reviews": {"n": 119}, "summaries": {"n": 4}}}

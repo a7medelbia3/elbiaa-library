@@ -371,6 +371,14 @@ export function buildFastIndex(index) {
   };
   for (const [s, list] of Object.entries(byStage)) {
     files['data/s/' + s + '.json'] = JSON.stringify({ v, stage: s, count: list.length, books: list });
+    /* نفس الصف مقسوم على الأقسام: data/s/<stage>/_index.json + <section>.json */
+    const bySec = {}; const meta = { v, stage: s, count: list.length, sections: {} };
+    for (const b of list) { const sec = b.section || 'other'; (bySec[sec] = bySec[sec] || []).push(b); }
+    for (const [sec, sl] of Object.entries(bySec)) {
+      files['data/s/' + s + '/' + sec + '.json'] = JSON.stringify({ v, stage: s, section: sec, count: sl.length, books: sl });
+      meta.sections[sec] = { n: sl.length };
+    }
+    files['data/s/' + s + '/_index.json'] = JSON.stringify(meta);
   }
   return files;
 }

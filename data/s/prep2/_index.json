@@ -1,1 +1,1 @@
-{"v": "2026-12-25T23:56:09.782456Z", "stage": "prep2", "count": 381, "sections": {"books": {"n": 15, "bytes": 7728}, "exams": {"n": 145, "bytes": 89552}, "homework": {"n": 11, "bytes": 6622}, "notes": {"n": 84, "bytes": 43819}, "reviews": {"n": 120, "bytes": 68393}, "summaries": {"n": 6, "bytes": 3009}}}
+{"v": "2026-12-25T23:56:09.782456Z", "stage": "prep2", "count": 381, "sections": {"books": {"n": 15}, "exams": {"n": 145}, "homework": {"n": 11}, "notes": {"n": 84}, "reviews": {"n": 120}, "summaries": {"n": 6}}}

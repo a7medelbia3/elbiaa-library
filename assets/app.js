@@ -22,7 +22,10 @@ const CONFIG = {
   /* فهرس التحميل السريع: عدّادات + أحدث ٣٠ ملف (صغير)، وملف لكل صف.
      بيتولّد من library.json بـ node scripts/build-index.mjs */
   indexUrl: 'data/index.json',
-  stageUrl: (s) => 'data/s/' + encodeURIComponent(s) + '.json'
+  stageUrl: (s) => 'data/s/' + encodeURIComponent(s) + '.json',
+  /* معاينة: ملفات الصف مقسومة على الأقسام — data/s/<stage>/_index.json + <section>.json */
+  stageIndexUrl: (s) => 'data/s/' + encodeURIComponent(s) + '/_index.json',
+  sectionUrl: (s, sec) => 'data/s/' + encodeURIComponent(s) + '/' + encodeURIComponent(sec) + '.json'
 };
 /* ---------- مرايا ملفات الـ PDF ----------
    بنرجّع كل المرايا المتاحة للملف بالترتيب، والمرآة اللي نجحت قبل كده بتتقدم الأول
@@ -230,7 +233,25 @@ async function fetchManifest(v, force) {
   return (j.books || []).map(normalize);
 }
 async function fetchStageFile(stage, v, force) {
-  const r = await fetch(CONFIG.stageUrl(stage) + (v ? '?v=' + encodeURIComponent(v) : ''), { cache: force ? 'reload' : 'default' });
+  const q = v ? '?v=' + encodeURIComponent(v) : '';
+  const cache = force ? 'reload' : 'default';
+  /* نسخة المعاينة: بنقرا ملف الصف مقسوم على الأقسام، وبنرجع للملف القديم لو مش موجود */
+  try {
+    const ir = await fetch(CONFIG.stageIndexUrl(stage) + q, { cache });
+    if (ir.ok) {
+      const meta = await ir.json();
+      const secs = Object.keys(meta.sections || {});
+      const parts = await Promise.all(secs.map(sec => fetch(CONFIG.sectionUrl(stage, sec) + q, { cache })
+        .then(r => (r.ok ? r.json() : null)).catch(() => null)));
+      /* لو أي قسم فشل منرجعش قائمة ناقصة: بنقع على ملف الصف القديم كامل */
+      if (secs.length && parts.every(p => p && Array.isArray(p.books))) {
+        const books = [];
+        parts.forEach(p => { books.push.apply(books, p.books); });
+        if (books.length) return books.map(normalize);
+      }
+    }
+  } catch (e) {}
+  const r = await fetch(CONFIG.stageUrl(stage) + q, { cache });
   if (!r.ok) throw new Error('stage ' + r.status);
   const j = await r.json();
   return (j.books || []).map(normalize);

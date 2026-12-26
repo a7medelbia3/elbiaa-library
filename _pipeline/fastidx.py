@@ -25,7 +25,18 @@ def build_fast_index(lib):
         }, ensure_ascii=False),
     }
     for s, lst in by_stage.items():
+        # ملف الصف كامل (مسار احتياطي للنسخة القديمة من الموقع)
         files['data/s/%s.json' % s] = json.dumps({'v': v, 'stage': s, 'count': len(lst), 'books': lst}, ensure_ascii=False)
+        # نفس الصف مقسوم على الأقسام: data/s/<stage>/_index.json + <section>.json
+        by_sec = {}
+        for b in lst:
+            by_sec.setdefault(b.get('section') or 'other', []).append(b)
+        meta = {'v': v, 'stage': s, 'count': len(lst), 'sections': {}}
+        for sec, sl in by_sec.items():
+            files['data/s/%s/%s.json' % (s, sec)] = json.dumps(
+                {'v': v, 'stage': s, 'section': sec, 'count': len(sl), 'books': sl}, ensure_ascii=False)
+            meta['sections'][sec] = {'n': len(sl)}
+        files['data/s/%s/_index.json' % s] = json.dumps(meta, ensure_ascii=False)
     return files
 
 
