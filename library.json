@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-28T18:54:02.869663Z",
-  "count": 3782,
+  "updated": "2026-12-28T19:45:13.542248Z",
+  "count": 3783,
   "stages": [
     {
       "slug": "prep1",
@@ -2367,6 +2367,18 @@
       "ref": null,
       "pages": 7,
       "size": 6731253,
+      "date": "2026-12-28",
+      "desc": ""
+    },
+    {
+      "id": "مراجعات-الصف-الرابع-الابتدائي-math",
+      "title": "مراجعات الصف الرابع الابتدائي Math",
+      "stage": "prim4",
+      "section": "notes",
+      "file": "pdfs/prim4/notes/مراجعات الصف الرابع الابتدائي Math.pdf",
+      "ref": null,
+      "pages": 57,
+      "size": 1245669,
       "date": "2026-12-28",
       "desc": ""
     },
